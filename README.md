@@ -1,4 +1,4 @@
-# Code for "Can models predict how funny people find an image?"
+# Code for "Can models predict how funny people find images?"
 
 Daniel Rosario and Vincent Honrubia. Final project for PHYSICS/NEURO 240 (Harvard, Fall 2026).
 
