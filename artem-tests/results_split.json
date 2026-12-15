@@ -1,0 +1,139 @@
+{
+  "funny_or_not_accuracy": {
+    "value": 0.711,
+    "95% interval": [
+      0.682,
+      0.74
+    ]
+  },
+  "funny_or_not_auc": {
+    "value": 0.781,
+    "95% interval": [
+      0.753,
+      0.81
+    ]
+  },
+  "funny_test_images": 352,
+  "all_images_r": {
+    "value": 0.528,
+    "95% interval": [
+      0.478,
+      0.575
+    ]
+  },
+  "funny_only_r": {
+    "value": 0.356,
+    "95% interval": [
+      0.257,
+      0.453
+    ]
+  },
+  "funny_only_rmse": {
+    "value": 1.291
+  },
+  "funny_only_rmse_if_you_always_guess_the_average": {
+    "value": 1.389
+  },
+  "funny_only_error_cut": {
+    "value": 0.07,
+    "95% interval": [
+      0.031,
+      0.11
+    ]
+  },
+  "accuracy_if_you_only_know_which_images_were_edited": {
+    "value": 0.904
+  },
+  "how_often_model_says_funny": {
+    "unedited, people said funny": {
+      "images": 330,
+      "model says funny": 0.685
+    },
+    "unedited, people said not funny": {
+      "images": 46,
+      "model says funny": 0.674
+    },
+    "edited, people said funny": {
+      "images": 22,
+      "model says funny": 0.455
+    },
+    "edited, people said not funny": {
+      "images": 308,
+      "model says funny": 0.185
+    }
+  },
+  "unedited_only_auc": {
+    "value": 0.538,
+    "95% interval": [
+      0.452,
+      0.619
+    ]
+  },
+  "unedited_training_images": 1265,
+  "unedited_test_r_normal_training": {
+    "value": 0.242,
+    "95% interval": [
+      0.147,
+      0.331
+    ]
+  },
+  "unedited_test_r_unedited_training": {
+    "value": 0.377,
+    "95% interval": [
+      0.288,
+      0.463
+    ]
+  },
+  "unedited_test_r_gain": {
+    "value": 0.135,
+    "95% interval": [
+      0.059,
+      0.216
+    ]
+  },
+  "pairs_original_scored_higher_normal_training": {
+    "value": 0.953,
+    "95% interval": [
+      0.93,
+      0.977
+    ]
+  },
+  "pairs_average_score_drop_normal_training": {
+    "value": 0.747
+  },
+  "pairs_original_scored_higher_unedited_training": {
+    "value": 0.87,
+    "95% interval": [
+      0.831,
+      0.907
+    ]
+  },
+  "pairs_average_score_drop_unedited_training": {
+    "value": 0.266
+  },
+  "pairs_average_score_drop_people": {
+    "value": 2.311
+  },
+  "pairs_with_shuffled_ratings": {
+    "average": 0.5,
+    "highest of 5000": 0.774
+  },
+  "all_images_funny_or_not_accuracy": {
+    "value": 0.75
+  },
+  "all_images_unedited_only_auc": {
+    "value": 0.73
+  },
+  "all_images_funny_only_r": {
+    "value": 0.374
+  },
+  "all_images_funny_only_error_cut": {
+    "value": 0.072
+  },
+  "settings": {
+    "logistic C": 0.003,
+    "funny-only ridge alpha": 3000.0,
+    "unedited-only ridge alpha": 10000.0,
+    "bootstrap": "5000 resamples of scenes"
+  }
+}

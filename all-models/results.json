@@ -1,0 +1,227 @@
+{
+  "people": {
+    "sd": 1.891,
+    "pair_drop": 2.311,
+    "pair_drop_interval": [
+      2.085,
+      2.543
+    ],
+    "original_rated_higher_pct": 85.4,
+    "funny_images": 352,
+    "pairs": 301
+  },
+  "models": {
+    "CLIP + ridge": {
+      "mae": 1.355,
+      "rmse": 1.659,
+      "r": 0.507,
+      "r_interval": [
+        0.455,
+        0.558
+      ],
+      "sd": 0.654,
+      "lowest": 2.82,
+      "highest": 6.58,
+      "funny_or_not_accuracy": 66.7,
+      "funny_or_not_interval": [
+        63.0,
+        70.3
+      ],
+      "r_among_funny": 0.292,
+      "r_among_funny_interval": [
+        0.198,
+        0.38
+      ],
+      "pair_drop": 0.6,
+      "pair_drop_interval": [
+        0.536,
+        0.668
+      ],
+      "original_scored_higher_pct": 91.4,
+      "drops_vs_people_spearman": 0.33,
+      "drops_vs_people_interval": [
+        0.23,
+        0.425
+      ]
+    },
+    "SigLIP 2 + ridge": {
+      "mae": 1.331,
+      "rmse": 1.633,
+      "r": 0.528,
+      "r_interval": [
+        0.474,
+        0.576
+      ],
+      "sd": 0.713,
+      "lowest": 2.43,
+      "highest": 6.53,
+      "funny_or_not_accuracy": 70.1,
+      "funny_or_not_interval": [
+        66.6,
+        73.4
+      ],
+      "r_among_funny": 0.282,
+      "r_among_funny_interval": [
+        0.179,
+        0.379
+      ],
+      "pair_drop": 0.747,
+      "pair_drop_interval": [
+        0.678,
+        0.817
+      ],
+      "original_scored_higher_pct": 95.3,
+      "drops_vs_people_spearman": 0.261,
+      "drops_vs_people_interval": [
+        0.155,
+        0.362
+      ]
+    },
+    "GPT-6.1 Terra (no reasoning)": {
+      "mae": 1.431,
+      "rmse": 1.857,
+      "r": 0.577,
+      "r_interval": [
+        0.523,
+        0.624
+      ],
+      "sd": 2.111,
+      "lowest": 1.0,
+      "highest": 8.0,
+      "funny_or_not_accuracy": 73.9,
+      "funny_or_not_interval": [
+        70.5,
+        76.9
+      ],
+      "r_among_funny": 0.416,
+      "r_among_funny_interval": [
+        0.325,
+        0.506
+      ],
+      "pair_drop": 2.568,
+      "pair_drop_interval": [
+        2.346,
+        2.791
+      ],
+      "original_scored_higher_pct": 85.4,
+      "drops_vs_people_spearman": 0.383,
+      "drops_vs_people_interval": [
+        0.284,
+        0.479
+      ]
+    },
+    "GPT-6.1 Terra (medium reasoning)": {
+      "mae": 1.491,
+      "rmse": 1.9,
+      "r": 0.563,
+      "r_interval": [
+        0.51,
+        0.612
+      ],
+      "sd": 2.121,
+      "lowest": 1.0,
+      "highest": 7.5,
+      "funny_or_not_accuracy": 71.5,
+      "funny_or_not_interval": [
+        68.4,
+        75.4
+      ],
+      "r_among_funny": 0.385,
+      "r_among_funny_interval": [
+        0.29,
+        0.479
+      ],
+      "pair_drop": 2.489,
+      "pair_drop_interval": [
+        2.257,
+        2.72
+      ],
+      "original_scored_higher_pct": 80.7,
+      "drops_vs_people_spearman": 0.352,
+      "drops_vs_people_interval": [
+        0.246,
+        0.451
+      ]
+    },
+    "GPT-6.2 Sol": {
+      "mae": 1.281,
+      "rmse": 1.626,
+      "r": 0.631,
+      "r_interval": [
+        0.586,
+        0.673
+      ],
+      "sd": 1.796,
+      "lowest": 1.0,
+      "highest": 8.0,
+      "funny_or_not_accuracy": 78.3,
+      "funny_or_not_interval": [
+        74.9,
+        81.2
+      ],
+      "r_among_funny": 0.392,
+      "r_among_funny_interval": [
+        0.301,
+        0.481
+      ],
+      "pair_drop": 2.519,
+      "pair_drop_interval": [
+        2.34,
+        2.7
+      ],
+      "original_scored_higher_pct": 90.4,
+      "drops_vs_people_spearman": 0.419,
+      "drops_vs_people_interval": [
+        0.318,
+        0.513
+      ]
+    },
+    "Claude Opus 5.5": {
+      "mae": 1.344,
+      "rmse": 1.703,
+      "r": 0.58,
+      "r_interval": [
+        0.53,
+        0.627
+      ],
+      "sd": 1.818,
+      "lowest": 1.0,
+      "highest": 7.5,
+      "funny_or_not_accuracy": 75.1,
+      "funny_or_not_interval": [
+        71.8,
+        78.2
+      ],
+      "r_among_funny": 0.374,
+      "r_among_funny_interval": [
+        0.278,
+        0.463
+      ],
+      "pair_drop": 2.256,
+      "pair_drop_interval": [
+        2.062,
+        2.452
+      ],
+      "original_scored_higher_pct": 84.4,
+      "drops_vs_people_spearman": 0.349,
+      "drops_vs_people_interval": [
+        0.243,
+        0.447
+      ]
+    }
+  },
+  "fade": {
+    "SigLIP 2 + ridge": {
+      "pairs_with_a_clear_rise": 165,
+      "median_share_of_rise_in_steepest_fifth": 0.59,
+      "steady_rise_would_give": 0.2,
+      "shuffled_ratings_readouts": 0.612
+    },
+    "CLIP + ridge": {
+      "pairs_with_a_clear_rise": 134,
+      "median_share_of_rise_in_steepest_fifth": 0.577,
+      "steady_rise_would_give": 0.2,
+      "shuffled_ratings_readouts": 0.591
+    }
+  }
+}

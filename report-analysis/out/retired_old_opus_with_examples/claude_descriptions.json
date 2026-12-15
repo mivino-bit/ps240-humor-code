@@ -1,0 +1,566 @@
+{
+  "images": 706,
+  "how_intervals_were_made": "10000 resamples of scenes (pairs for pair statistics), 95% percentile",
+  "wrote_nothing": {
+    "all": {
+      "count": 114,
+      "of": 706,
+      "share": 0.161
+    },
+    "people_said_funny": {
+      "count": 4,
+      "of": 352,
+      "share": 0.011
+    },
+    "people_said_not_funny": {
+      "count": 110,
+      "of": 354,
+      "share": 0.311
+    },
+    "unedited_funny": {
+      "count": 2,
+      "of": 330,
+      "share": 0.006
+    },
+    "unedited_not_funny": {
+      "count": 3,
+      "of": 46,
+      "share": 0.065
+    },
+    "edited_funny": {
+      "count": 2,
+      "of": 22,
+      "share": 0.091
+    },
+    "edited_not_funny": {
+      "count": 107,
+      "of": 308,
+      "share": 0.347
+    },
+    "mean_claude_rating_when_nothing": 1.8,
+    "mean_claude_rating_otherwise": 5.02,
+    "mean_people_rating_when_nothing": 2.61,
+    "mean_people_rating_otherwise": 4.86,
+    "claude_said_funny_when_nothing": {
+      "count": 0,
+      "of": 114,
+      "share": 0.0
+    },
+    "claude_said_funny_otherwise": {
+      "count": 362,
+      "of": 592,
+      "share": 0.611
+    },
+    "accuracy_of_nothing_as_a_not_funny_call": 0.649
+  },
+  "yes_or_no": {
+    "said_funny": {
+      "count": 362,
+      "of": 706,
+      "share": 0.513
+    },
+    "matches_people_label": 0.81,
+    "mean_rating_when_yes": 6.1,
+    "mean_rating_when_no": 2.82,
+    "lowest_rating_with_yes": 4.0,
+    "highest_rating_with_no": 4.7
+  },
+  "names_what_people_named": {
+    "images_with_peoples_words": 591,
+    "median_words_per_image": 1.0,
+    "groups": {
+      "funny images with people's words": {
+        "images": 294,
+        "share_matching": {
+          "value": 0.622,
+          "interval": [
+            0.567,
+            0.678
+          ]
+        },
+        "chance_from_shuffled_descriptions": {
+          "mean": 0.021,
+          "highest_of_1000": 0.058
+        }
+      },
+      "all images with people's words": {
+        "images": 591,
+        "share_matching": {
+          "value": 0.513,
+          "interval": [
+            0.472,
+            0.554
+          ]
+        },
+        "chance_from_shuffled_descriptions": {
+          "mean": 0.018,
+          "highest_of_1000": 0.041
+        }
+      },
+      "unedited funny images": {
+        "images": 277,
+        "share_matching": {
+          "value": 0.628,
+          "interval": [
+            0.571,
+            0.685
+          ]
+        },
+        "chance_from_shuffled_descriptions": {
+          "mean": 0.021,
+          "highest_of_1000": 0.054
+        }
+      },
+      "edited copies": {
+        "images": 276,
+        "share_matching": {
+          "value": 0.377,
+          "interval": [
+            0.321,
+            0.434
+          ]
+        },
+        "chance_from_shuffled_descriptions": {
+          "mean": 0.014,
+          "highest_of_1000": 0.036
+        }
+      }
+    }
+  },
+  "rating_error_by_match_among_funny": {
+    "images": 291,
+    "matching": 183,
+    "not_matching": 108,
+    "mean_miss_when_matching": 1.106,
+    "mean_miss_when_not_matching": 1.185,
+    "difference": {
+      "value": 0.08,
+      "interval": [
+        -0.142,
+        0.308
+      ]
+    },
+    "mean_claude_rating_matching": 6.07,
+    "mean_claude_rating_not_matching": 5.62,
+    "mean_people_rating_matching": 5.78,
+    "mean_people_rating_not_matching": 5.32
+  },
+  "pairs": {
+    "pairs": 301,
+    "cases": {
+      "original described, edited copy 'nothing'": {
+        "pairs": 101,
+        "share": 0.336,
+        "mean_claude_drop": 4.04,
+        "mean_people_drop": 3.01
+      },
+      "both described": {
+        "pairs": 197,
+        "share": 0.654,
+        "mean_claude_drop": 2.43,
+        "mean_people_drop": 1.97
+      },
+      "both 'nothing'": {
+        "pairs": 2,
+        "share": 0.007,
+        "mean_claude_drop": 0.55,
+        "mean_people_drop": 2.02
+      },
+      "original 'nothing', edited copy described": {
+        "pairs": 1,
+        "share": 0.003,
+        "mean_claude_drop": -1.0,
+        "mean_people_drop": -0.29
+      }
+    },
+    "same_description_for_both": 2,
+    "where_people_preferred_the_edited_copy": {
+      "pairs": 43,
+      "claude_also_rated_edited_higher": 4,
+      "claude_wrote_nothing_for_the_edited_copy": 7
+    }
+  },
+  "largest_misses": {
+    "claude_rated_much_higher_than_people": [
+      {
+        "image": "F248.jpg",
+        "people": 2.33,
+        "claude": 7.4,
+        "claude_description": "Groomsmen lewd high-five behind bride's photo",
+        "peoples_words": [
+          "wedding"
+        ],
+        "edited_copy": false,
+        "people_said_funny": true
+      },
+      {
+        "image": "FM1000.jpg",
+        "people": 1.0,
+        "claude": 5.7,
+        "claude_description": "Officiant covers his eyes during wedding kiss",
+        "peoples_words": [
+          "kiss"
+        ],
+        "edited_copy": true,
+        "people_said_funny": false
+      },
+      {
+        "image": "M390.jpg",
+        "people": 1.6,
+        "claude": 5.9,
+        "claude_description": "Toddler shrugging cluelessly",
+        "peoples_words": [
+          "kid"
+        ],
+        "edited_copy": true,
+        "people_said_funny": false
+      },
+      {
+        "image": "O1752.jpg",
+        "people": 2.0,
+        "claude": 6.2,
+        "claude_description": "Person hiding inside a fake bush",
+        "peoples_words": [
+          "design"
+        ],
+        "edited_copy": false,
+        "people_said_funny": true
+      },
+      {
+        "image": "O876.jpg",
+        "people": 3.2,
+        "claude": 7.2,
+        "claude_description": "Man sunbathing in snow wearing swim shorts and mask",
+        "peoples_words": [
+          "snow"
+        ],
+        "edited_copy": false,
+        "people_said_funny": true
+      },
+      {
+        "image": "O769.jpg",
+        "people": 2.2,
+        "claude": 6.1,
+        "claude_description": "Sick nerd with tissue stuffed up his nose",
+        "peoples_words": [
+          "tissue"
+        ],
+        "edited_copy": false,
+        "people_said_funny": true
+      },
+      {
+        "image": "F260.jpg",
+        "people": 2.5,
+        "claude": 6.3,
+        "claude_description": "Dog copies dog statue sitting before saint",
+        "peoples_words": [],
+        "edited_copy": false,
+        "people_said_funny": true
+      },
+      {
+        "image": "M90.jpg",
+        "people": 1.17,
+        "claude": 4.8,
+        "claude_description": "Bat floats while player shrugs",
+        "peoples_words": [
+          "baseball",
+          "player",
+          "lol"
+        ],
+        "edited_copy": true,
+        "people_said_funny": false
+      }
+    ],
+    "claude_rated_much_lower_than_people": [
+      {
+        "image": "M261.jpg",
+        "people": 5.4,
+        "claude": 1.2,
+        "claude_description": "nothing",
+        "peoples_words": [
+          "nature"
+        ],
+        "edited_copy": true,
+        "people_said_funny": false
+      },
+      {
+        "image": "O1746.jpg",
+        "people": 8.67,
+        "claude": 4.5,
+        "claude_description": "Chicks puzzled by their shadows",
+        "peoples_words": [
+          "shadow"
+        ],
+        "edited_copy": false,
+        "people_said_funny": false
+      },
+      {
+        "image": "M448.jpg",
+        "people": 6.12,
+        "claude": 2.0,
+        "claude_description": "nothing",
+        "peoples_words": [],
+        "edited_copy": true,
+        "people_said_funny": true
+      },
+      {
+        "image": "O1447.jpg",
+        "people": 6.5,
+        "claude": 2.4,
+        "claude_description": "Ladder awkwardly trapped by beam",
+        "peoples_words": [
+          "predicament"
+        ],
+        "edited_copy": false,
+        "people_said_funny": true
+      },
+      {
+        "image": "M844.jpg",
+        "people": 6.0,
+        "claude": 2.1,
+        "claude_description": "Orange beside its juice",
+        "peoples_words": [
+          "orange",
+          "Orange"
+        ],
+        "edited_copy": true,
+        "people_said_funny": false
+      },
+      {
+        "image": "FM458.jpg",
+        "people": 6.0,
+        "claude": 2.1,
+        "claude_description": "nothing",
+        "peoples_words": [
+          "none",
+          "statue"
+        ],
+        "edited_copy": true,
+        "people_said_funny": false
+      },
+      {
+        "image": "F146.jpg",
+        "people": 6.12,
+        "claude": 2.3,
+        "claude_description": "Person leaning oddly in river",
+        "peoples_words": [
+          "person",
+          "fall"
+        ],
+        "edited_copy": false,
+        "people_said_funny": true
+      },
+      {
+        "image": "M778.jpg",
+        "people": 6.6,
+        "claude": 2.8,
+        "claude_description": "Boy tapes cheerful drawings over gloomy window",
+        "peoples_words": [
+          "window"
+        ],
+        "edited_copy": true,
+        "people_said_funny": false
+      }
+    ]
+  },
+  "fade_in": {
+    "F20.jpg": {
+      "ratings": [
+        2.8,
+        2.8,
+        3.0,
+        4.3,
+        6.0,
+        6.7,
+        6.9,
+        7.0,
+        7.0,
+        6.6,
+        7.0
+      ],
+      "descriptions": [
+        "Faceless sheet ghost",
+        "Person under sheet like ghost",
+        "Sheet ghost with odd transparent face",
+        "Dog or duck under ghost sheet",
+        "Dog in ghost sheet with snout showing",
+        "Dog as a ghost with snout poking out",
+        "Dog dressed as ghost with snout poking out",
+        "Dog dressed as ghost with snout poking out",
+        "Dog dressed as a ghost in sheet",
+        "Dog in ghost sheet with snout sticking out",
+        "Dog dressed as a sheet ghost, snout out"
+      ],
+      "largest_single_step": {
+        "from_percent": 30,
+        "to_percent": 40,
+        "share_of_rise": 0.4
+      }
+    },
+    "F251.jpg": {
+      "ratings": [
+        1.2,
+        1.2,
+        1.3,
+        1.4,
+        1.9,
+        4.2,
+        5.6,
+        4.9,
+        6.3,
+        6.3,
+        6.4
+      ],
+      "descriptions": [
+        "nothing",
+        "nothing",
+        "nothing",
+        "nothing",
+        "nothing",
+        "Dog's nose peeking through wall hole",
+        "Dog squeezing face through hole in wall",
+        "Dog face poking through wall hole",
+        "Dog squeezing face through wall hole",
+        "dog squishes face through wall hole",
+        "Dog squeezes face through hole in wall"
+      ],
+      "largest_single_step": {
+        "from_percent": 40,
+        "to_percent": 50,
+        "share_of_rise": 0.44
+      }
+    },
+    "F881.jpg": {
+      "ratings": [
+        2.0,
+        2.1,
+        3.0,
+        4.2,
+        5.2,
+        5.4,
+        6.0,
+        6.8,
+        7.3,
+        7.3,
+        7.8
+      ],
+      "descriptions": [
+        "Destroyed sofa",
+        "nothing; a torn couch",
+        "Destroyed couch, faint dog",
+        "Dog's ghostly face in the sofa it destroyed",
+        "Dog's face inside the couch it destroyed",
+        "dog's face pokes out of destroyed sofa",
+        "Dog's face peeks from destroyed sofa",
+        "Dog's head poking from destroyed sofa",
+        "Dog's head pokes out of couch it destroyed",
+        "Dog's head pokes out of destroyed sofa",
+        "Dog's head pokes out of couch it destroyed"
+      ],
+      "largest_single_step": {
+        "from_percent": 20,
+        "to_percent": 30,
+        "share_of_rise": 0.21
+      }
+    },
+    "F996.jpg": {
+      "ratings": [
+        4.2,
+        3.7,
+        4.2,
+        5.0,
+        6.2,
+        5.6,
+        6.2,
+        6.5,
+        7.2,
+        7.7,
+        7.5
+      ],
+      "descriptions": [
+        "Grinning chef with enormous pot",
+        "Chef costume with giant pot, baby erased",
+        "Chef cooking ghostly lobster person in pot",
+        "Chef cooking a ghostly lobster child",
+        "Chef dad boils baby dressed as lobster",
+        "Chef cooking baby dressed as lobster, faded",
+        "Chef cooks baby dressed as a lobster",
+        "chef cooking baby dressed as lobster",
+        "Baby dressed as lobster in chef's pot",
+        "Chef dad cooking baby dressed as lobster",
+        "Chef dad cooking baby dressed as lobster"
+      ],
+      "largest_single_step": {
+        "from_percent": 30,
+        "to_percent": 40,
+        "share_of_rise": 0.36
+      }
+    },
+    "O1229.jpg": {
+      "ratings": [
+        2.0,
+        4.4,
+        5.5,
+        5.6,
+        5.8,
+        6.8,
+        6.2,
+        6.7,
+        6.6,
+        6.8,
+        6.8
+      ],
+      "descriptions": [
+        "nothing",
+        "Goldfish wearing a fake shark fin",
+        "Goldfish wearing fake shark fin",
+        "Goldfish wearing strapped-on shark fin",
+        "Goldfish wearing a strapped-on shark fin",
+        "Goldfish wearing strapped-on shark fin",
+        "Goldfish wears a fake shark fin",
+        "Goldfish wearing a strapped-on shark fin",
+        "Goldfish wearing strapped-on shark fin",
+        "Goldfish wearing a strapped-on shark fin",
+        "Goldfish wears a strapped-on shark fin"
+      ],
+      "largest_single_step": {
+        "from_percent": 0,
+        "to_percent": 10,
+        "share_of_rise": 0.5
+      }
+    },
+    "O764.jpg": {
+      "ratings": [
+        1.8,
+        1.8,
+        2.9,
+        3.4,
+        4.2,
+        4.2,
+        5.6,
+        6.0,
+        5.5,
+        6.3,
+        5.8
+      ],
+      "descriptions": [
+        "nothing",
+        "nothing",
+        "Person holding nose at smelly couch",
+        "Ghostly transparent cat high-fiving person",
+        "Ghostly see-through dog giving a high five",
+        "Ghostly transparent dog giving high five",
+        "Chihuahua in shirt stands giving high five",
+        "Tiny dressed chihuahua stands and high-fives",
+        "Tiny dressed chihuahua standing for high five",
+        "Tiny dressed chihuahua stands to high-five",
+        "Tiny chihuahua standing to high-five"
+      ],
+      "largest_single_step": {
+        "from_percent": 50,
+        "to_percent": 60,
+        "share_of_rise": 0.35
+      }
+    }
+  }
+}

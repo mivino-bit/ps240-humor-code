@@ -1,0 +1,401 @@
+{
+  "how_intervals_were_made": "10000 resamples of scenes, 95% percentile",
+  "api_runs": {
+    "GPT-6.1 Terra (no reasoning)": {
+      "mae": 1.379,
+      "rmse": 1.756,
+      "pearson_r": 0.601,
+      "spearman_rho": 0.61,
+      "mean_error": -0.435,
+      "sd": 1.92,
+      "distinct_values": 16
+    },
+    "GPT-6.1 Terra (medium reasoning)": {
+      "mae": 1.434,
+      "rmse": 1.797,
+      "pearson_r": 0.578,
+      "spearman_rho": 0.585,
+      "mean_error": -0.618,
+      "sd": 1.78,
+      "distinct_values": 16
+    },
+    "GPT-6.2 Sol": {
+      "mae": 1.255,
+      "rmse": 1.597,
+      "pearson_r": 0.635,
+      "spearman_rho": 0.641,
+      "mean_error": -0.332,
+      "sd": 1.76,
+      "distinct_values": 54
+    },
+    "GPT-6.2 Sol (high reasoning)": {
+      "mae": 1.254,
+      "rmse": 1.592,
+      "pearson_r": 0.639,
+      "spearman_rho": 0.646,
+      "mean_error": -0.296,
+      "sd": 1.78,
+      "distinct_values": 54
+    }
+  },
+  "second_runs_through_codex": {
+    "GPT-6.1 Terra (no reasoning)": {
+      "mae": 1.431,
+      "rmse": 1.857,
+      "pearson_r": 0.577,
+      "spearman_rho": 0.582,
+      "mean_error": -0.169,
+      "sd": 2.11,
+      "distinct_values": 17
+    },
+    "GPT-6.1 Terra (medium reasoning)": {
+      "mae": 1.491,
+      "rmse": 1.9,
+      "pearson_r": 0.563,
+      "spearman_rho": 0.573,
+      "mean_error": -0.227,
+      "sd": 2.12,
+      "distinct_values": 15
+    },
+    "GPT-6.2 Sol": {
+      "mae": 1.281,
+      "rmse": 1.626,
+      "pearson_r": 0.631,
+      "spearman_rho": 0.634,
+      "mean_error": -0.365,
+      "sd": 1.8,
+      "distinct_values": 45
+    }
+  },
+  "reasoning_effort": {
+    "Terra medium minus Terra none (API)": {
+      "mae": {
+        "value": 0.056,
+        "interval": [
+          0.01,
+          0.102
+        ]
+      },
+      "rmse": {
+        "value": 0.041,
+        "interval": [
+          -0.005,
+          0.087
+        ]
+      },
+      "pearson_r": {
+        "value": -0.023,
+        "interval": [
+          -0.045,
+          -0.002
+        ]
+      }
+    },
+    "Sol high minus Sol medium (API)": {
+      "mae": {
+        "value": -0.0,
+        "interval": [
+          -0.034,
+          0.032
+        ]
+      },
+      "rmse": {
+        "value": -0.006,
+        "interval": [
+          -0.042,
+          0.029
+        ]
+      },
+      "pearson_r": {
+        "value": 0.003,
+        "interval": [
+          -0.013,
+          0.02
+        ]
+      }
+    },
+    "Terra medium minus Terra none (Codex reruns)": {
+      "mae": {
+        "value": 0.061,
+        "interval": [
+          0.016,
+          0.104
+        ]
+      },
+      "rmse": {
+        "value": 0.042,
+        "interval": [
+          -0.005,
+          0.089
+        ]
+      },
+      "pearson_r": {
+        "value": -0.014,
+        "interval": [
+          -0.034,
+          0.006
+        ]
+      }
+    }
+  },
+  "reasoning_tokens": {
+    "GPT-6.1 Terra (no reasoning)": {
+      "total": 0,
+      "images_with_any": 0,
+      "median": 0.0,
+      "mean": 0.0,
+      "max": 0
+    },
+    "GPT-6.1 Terra (medium reasoning)": {
+      "total": 18394,
+      "images_with_any": 674,
+      "median": 22.0,
+      "mean": 26.1,
+      "max": 435,
+      "spearman_tokens_vs_peoples_rating": {
+        "value": -0.169,
+        "interval": [
+          -0.245,
+          -0.092
+        ]
+      },
+      "spearman_tokens_vs_size_of_miss": {
+        "value": -0.005,
+        "interval": [
+          -0.079,
+          0.069
+        ]
+      },
+      "pearson_tokens_vs_peoples_rating": -0.217,
+      "pearson_tokens_vs_size_of_miss": -0.022,
+      "mean_miss_images_with_tokens": 1.439,
+      "mean_miss_images_without": 1.326,
+      "mean_peoples_rating_images_with_tokens": 4.46,
+      "mean_peoples_rating_images_without": 5.14,
+      "share_edited_copies_with_tokens": 0.476,
+      "share_edited_copies_without": 0.281
+    },
+    "GPT-6.2 Sol": {
+      "total": 183,
+      "images_with_any": 7,
+      "median": 0.0,
+      "mean": 0.3,
+      "max": 52
+    },
+    "GPT-6.2 Sol (high reasoning)": {
+      "total": 3761,
+      "images_with_any": 124,
+      "median": 0.0,
+      "mean": 5.3,
+      "max": 135,
+      "spearman_tokens_vs_peoples_rating": {
+        "value": -0.29,
+        "interval": [
+          -0.359,
+          -0.218
+        ]
+      },
+      "spearman_tokens_vs_size_of_miss": {
+        "value": 0.006,
+        "interval": [
+          -0.069,
+          0.08
+        ]
+      },
+      "pearson_tokens_vs_peoples_rating": -0.253,
+      "pearson_tokens_vs_size_of_miss": -0.001,
+      "mean_miss_images_with_tokens": 1.265,
+      "mean_miss_images_without": 1.252,
+      "mean_peoples_rating_images_with_tokens": 3.26,
+      "mean_peoples_rating_images_without": 4.76,
+      "share_edited_copies_with_tokens": 0.831,
+      "share_edited_copies_without": 0.39
+    }
+  },
+  "sol_high_where_it_reasoned": {
+    "images": 124,
+    "mean_change_in_rating_there": 0.481,
+    "mean_change_elsewhere": 0.267,
+    "miss_medium_there": 1.239,
+    "miss_high_there": 1.265,
+    "miss_medium_elsewhere": 1.258,
+    "miss_high_elsewhere": 1.252,
+    "improvement_there": {
+      "value": -0.026,
+      "interval": [
+        -0.136,
+        0.082
+      ]
+    }
+  },
+  "two_runs_of_the_same_setting": {
+    "GPT-6.1 Terra (no reasoning)": {
+      "pearson_r_between_the_runs": {
+        "value": 0.913,
+        "interval": [
+          0.897,
+          0.928
+        ]
+      },
+      "mean_absolute_difference": {
+        "value": 0.618,
+        "interval": [
+          0.566,
+          0.669
+        ]
+      },
+      "share_identical": 0.363,
+      "share_within_one_point": 0.885,
+      "mean_difference_codex_minus_api": {
+        "value": 0.265,
+        "interval": [
+          0.196,
+          0.333
+        ]
+      },
+      "codex_minus_api": {
+        "mae": {
+          "value": 0.052,
+          "interval": [
+            -0.002,
+            0.108
+          ]
+        },
+        "rmse": {
+          "value": 0.101,
+          "interval": [
+            0.04,
+            0.165
+          ]
+        },
+        "pearson_r": {
+          "value": -0.024,
+          "interval": [
+            -0.049,
+            -0.0
+          ]
+        }
+      }
+    },
+    "GPT-6.1 Terra (medium reasoning)": {
+      "pearson_r_between_the_runs": {
+        "value": 0.908,
+        "interval": [
+          0.891,
+          0.923
+        ]
+      },
+      "mean_absolute_difference": {
+        "value": 0.697,
+        "interval": [
+          0.643,
+          0.752
+        ]
+      },
+      "share_identical": 0.303,
+      "share_within_one_point": 0.829,
+      "mean_difference_codex_minus_api": {
+        "value": 0.392,
+        "interval": [
+          0.322,
+          0.461
+        ]
+      },
+      "codex_minus_api": {
+        "mae": {
+          "value": 0.057,
+          "interval": [
+            -0.006,
+            0.12
+          ]
+        },
+        "rmse": {
+          "value": 0.102,
+          "interval": [
+            0.036,
+            0.171
+          ]
+        },
+        "pearson_r": {
+          "value": -0.015,
+          "interval": [
+            -0.042,
+            0.011
+          ]
+        }
+      }
+    },
+    "GPT-6.2 Sol": {
+      "pearson_r_between_the_runs": {
+        "value": 0.956,
+        "interval": [
+          0.948,
+          0.963
+        ]
+      },
+      "mean_absolute_difference": {
+        "value": 0.339,
+        "interval": [
+          0.308,
+          0.369
+        ]
+      },
+      "share_identical": 0.404,
+      "share_within_one_point": 0.982,
+      "mean_difference_codex_minus_api": {
+        "value": -0.033,
+        "interval": [
+          -0.072,
+          0.006
+        ]
+      },
+      "codex_minus_api": {
+        "mae": {
+          "value": 0.027,
+          "interval": [
+            -0.007,
+            0.06
+          ]
+        },
+        "rmse": {
+          "value": 0.029,
+          "interval": [
+            -0.006,
+            0.064
+          ]
+        },
+        "pearson_r": {
+          "value": -0.004,
+          "interval": [
+            -0.02,
+            0.012
+          ]
+        }
+      }
+    },
+    "Sol medium against Sol high (both API, different effort)": {
+      "pearson_r_between_the_runs": {
+        "value": 0.963,
+        "interval": [
+          0.957,
+          0.969
+        ]
+      },
+      "mean_absolute_difference": {
+        "value": 0.304,
+        "interval": [
+          0.276,
+          0.333
+        ]
+      },
+      "share_identical": 0.402,
+      "share_within_one_point": 0.979
+    }
+  },
+  "agreement_between_different_models": {
+    "Sol and Claude": 0.914,
+    "Sol and Terra (none)": 0.921,
+    "SigLIP 2 and CLIP readouts": 0.816,
+    "Claude and SigLIP 2 readout": 0.68
+  }
+}

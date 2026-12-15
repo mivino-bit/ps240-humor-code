@@ -1,0 +1,349 @@
+{
+  "how_intervals_were_made": "10000 resamples of scenes, 95% percentile",
+  "images": {
+    "funny": 352,
+    "not_funny": 354,
+    "unedited_funny": 330,
+    "unedited_not_funny": 46,
+    "edited_funny": 22,
+    "edited_not_funny": 308
+  },
+  "ratings": {
+    "People's own mean rating": {
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.749,
+        "interval": [
+          0.716,
+          0.777
+        ]
+      },
+      "auc_all_images": {
+        "value": 0.838,
+        "interval": [
+          0.812,
+          0.865
+        ]
+      },
+      "auc_unedited_images_only": {
+        "value": 0.728,
+        "interval": [
+          0.65,
+          0.799
+        ]
+      },
+      "auc_edited_copies_only": {
+        "value": 0.779,
+        "interval": [
+          0.674,
+          0.87
+        ]
+      },
+      "mean_rating_funny": 5.59,
+      "mean_rating_not_funny": 3.4,
+      "gap_in_means": 2.19,
+      "gap_in_pooled_sds": 1.42,
+      "mean_rating_unedited_not_funny": 4.45,
+      "mean_rating_edited_not_funny": 3.25
+    },
+    "CLIP + ridge": {
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.667,
+        "interval": [
+          0.638,
+          0.697
+        ]
+      },
+      "auc_all_images": {
+        "value": 0.727,
+        "interval": [
+          0.699,
+          0.756
+        ]
+      },
+      "auc_unedited_images_only": {
+        "value": 0.521,
+        "interval": [
+          0.439,
+          0.601
+        ]
+      },
+      "auc_edited_copies_only": {
+        "value": 0.67,
+        "interval": [
+          0.545,
+          0.787
+        ]
+      },
+      "mean_rating_funny": 4.85,
+      "mean_rating_not_funny": 4.33,
+      "gap_in_means": 0.52,
+      "gap_in_pooled_sds": 0.87,
+      "mean_rating_unedited_not_funny": 4.81,
+      "mean_rating_edited_not_funny": 4.26,
+      "auc_minus_auc_of_peoples_rating": {
+        "value": -0.111,
+        "interval": [
+          -0.143,
+          -0.078
+        ]
+      },
+      "auc_minus_auc_of_peoples_rating_unedited_only": {
+        "value": -0.207,
+        "interval": [
+          -0.304,
+          -0.106
+        ]
+      }
+    },
+    "SigLIP 2 + ridge": {
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.701,
+        "interval": [
+          0.671,
+          0.73
+        ]
+      },
+      "auc_all_images": {
+        "value": 0.763,
+        "interval": [
+          0.735,
+          0.791
+        ]
+      },
+      "auc_unedited_images_only": {
+        "value": 0.521,
+        "interval": [
+          0.439,
+          0.602
+        ]
+      },
+      "auc_edited_copies_only": {
+        "value": 0.694,
+        "interval": [
+          0.571,
+          0.806
+        ]
+      },
+      "mean_rating_funny": 4.92,
+      "mean_rating_not_funny": 4.27,
+      "gap_in_means": 0.65,
+      "gap_in_pooled_sds": 1.02,
+      "mean_rating_unedited_not_funny": 4.91,
+      "mean_rating_edited_not_funny": 4.17,
+      "auc_minus_auc_of_peoples_rating": {
+        "value": -0.075,
+        "interval": [
+          -0.108,
+          -0.042
+        ]
+      },
+      "auc_minus_auc_of_peoples_rating_unedited_only": {
+        "value": -0.206,
+        "interval": [
+          -0.305,
+          -0.103
+        ]
+      }
+    },
+    "GPT-6.1 Terra (no reasoning)": {
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.759,
+        "interval": [
+          0.728,
+          0.789
+        ]
+      },
+      "auc_all_images": {
+        "value": 0.838,
+        "interval": [
+          0.812,
+          0.864
+        ]
+      },
+      "auc_unedited_images_only": {
+        "value": 0.737,
+        "interval": [
+          0.666,
+          0.804
+        ]
+      },
+      "auc_edited_copies_only": {
+        "value": 0.703,
+        "interval": [
+          0.598,
+          0.803
+        ]
+      },
+      "mean_rating_funny": 5.2,
+      "mean_rating_not_funny": 2.93,
+      "gap_in_means": 2.27,
+      "gap_in_pooled_sds": 1.47,
+      "mean_rating_unedited_not_funny": 3.93,
+      "mean_rating_edited_not_funny": 2.78,
+      "auc_minus_auc_of_peoples_rating": {
+        "value": 0.0,
+        "interval": [
+          -0.029,
+          0.03
+        ]
+      },
+      "auc_minus_auc_of_peoples_rating_unedited_only": {
+        "value": 0.01,
+        "interval": [
+          -0.079,
+          0.1
+        ]
+      }
+    },
+    "GPT-6.1 Terra (medium reasoning)": {
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.738,
+        "interval": [
+          0.709,
+          0.768
+        ]
+      },
+      "auc_all_images": {
+        "value": 0.827,
+        "interval": [
+          0.801,
+          0.854
+        ]
+      },
+      "auc_unedited_images_only": {
+        "value": 0.746,
+        "interval": [
+          0.675,
+          0.812
+        ]
+      },
+      "auc_edited_copies_only": {
+        "value": 0.713,
+        "interval": [
+          0.604,
+          0.812
+        ]
+      },
+      "mean_rating_funny": 4.89,
+      "mean_rating_not_funny": 2.86,
+      "gap_in_means": 2.03,
+      "gap_in_pooled_sds": 1.39,
+      "mean_rating_unedited_not_funny": 3.63,
+      "mean_rating_edited_not_funny": 2.75,
+      "auc_minus_auc_of_peoples_rating": {
+        "value": -0.011,
+        "interval": [
+          -0.042,
+          0.02
+        ]
+      },
+      "auc_minus_auc_of_peoples_rating_unedited_only": {
+        "value": 0.018,
+        "interval": [
+          -0.064,
+          0.101
+        ]
+      }
+    },
+    "GPT-6.2 Sol": {
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.783,
+        "interval": [
+          0.759,
+          0.818
+        ]
+      },
+      "auc_all_images": {
+        "value": 0.877,
+        "interval": [
+          0.853,
+          0.9
+        ]
+      },
+      "auc_unedited_images_only": {
+        "value": 0.764,
+        "interval": [
+          0.701,
+          0.823
+        ]
+      },
+      "auc_edited_copies_only": {
+        "value": 0.74,
+        "interval": [
+          0.622,
+          0.847
+        ]
+      },
+      "mean_rating_funny": 5.31,
+      "mean_rating_not_funny": 3.01,
+      "gap_in_means": 2.3,
+      "gap_in_pooled_sds": 1.72,
+      "mean_rating_unedited_not_funny": 4.17,
+      "mean_rating_edited_not_funny": 2.84,
+      "auc_minus_auc_of_peoples_rating": {
+        "value": 0.038,
+        "interval": [
+          0.01,
+          0.067
+        ]
+      },
+      "auc_minus_auc_of_peoples_rating_unedited_only": {
+        "value": 0.037,
+        "interval": [
+          -0.05,
+          0.125
+        ]
+      }
+    },
+    "Claude Opus 5.5": {
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.81,
+        "interval": [
+          0.784,
+          0.844
+        ]
+      },
+      "auc_all_images": {
+        "value": 0.906,
+        "interval": [
+          0.884,
+          0.926
+        ]
+      },
+      "auc_unedited_images_only": {
+        "value": 0.779,
+        "interval": [
+          0.716,
+          0.838
+        ]
+      },
+      "auc_edited_copies_only": {
+        "value": 0.746,
+        "interval": [
+          0.64,
+          0.843
+        ]
+      },
+      "mean_rating_funny": 5.84,
+      "mean_rating_not_funny": 3.17,
+      "gap_in_means": 2.67,
+      "gap_in_pooled_sds": 1.97,
+      "mean_rating_unedited_not_funny": 4.63,
+      "mean_rating_edited_not_funny": 2.95,
+      "auc_minus_auc_of_peoples_rating": {
+        "value": 0.067,
+        "interval": [
+          0.04,
+          0.094
+        ]
+      },
+      "auc_minus_auc_of_peoples_rating_unedited_only": {
+        "value": 0.051,
+        "interval": [
+          -0.034,
+          0.137
+        ]
+      }
+    }
+  }
+}

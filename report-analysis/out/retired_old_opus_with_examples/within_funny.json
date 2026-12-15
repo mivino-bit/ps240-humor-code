@@ -1,0 +1,6011 @@
+{
+  "how_intervals_were_made": "10000 bootstrap resamples of scenes (an original and its edited copy stay together); percentile 95% intervals; same resamples as paper_numbers.py",
+  "settings": {
+    "scene_resamples": 10000,
+    "residual_shuffles": 10000,
+    "simulated_test_sets_per_noise_level": 2000,
+    "raters_per_mean_assumed_in_step_5": 7,
+    "sd_of_one_rating_tried": [
+      0.0,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.25
+    ],
+    "seeds": {
+      "scene_resamples": 240,
+      "shuffles": 2401,
+      "simulation": 2402,
+      "formula_check": 2403,
+      "cross_validation_folds": 0
+    }
+  },
+  "people": {
+    "images": {
+      "all": 706,
+      "funny": 352,
+      "not_funny": 354
+    },
+    "rating_sd": {
+      "all": {
+        "value": 1.891,
+        "interval": [
+          1.811,
+          1.967
+        ]
+      },
+      "funny": {
+        "value": 1.382,
+        "interval": [
+          1.272,
+          1.485
+        ]
+      },
+      "not_funny": {
+        "value": 1.688,
+        "interval": [
+          1.591,
+          1.78
+        ]
+      }
+    },
+    "u": {
+      "funny": {
+        "value": 0.731,
+        "interval": [
+          0.677,
+          0.78
+        ]
+      },
+      "not_funny": {
+        "value": 0.893,
+        "interval": [
+          0.845,
+          0.938
+        ]
+      },
+      "unedited": {
+        "value": 0.768,
+        "interval": [
+          0.714,
+          0.818
+        ]
+      },
+      "edited": {
+        "value": 0.892,
+        "interval": [
+          0.844,
+          0.936
+        ]
+      }
+    },
+    "images_by_edit_status": {
+      "unedited": 376,
+      "edited": 330
+    },
+    "rating_sd_by_edit_status": {
+      "unedited": {
+        "value": 1.451,
+        "interval": [
+          1.339,
+          1.559
+        ]
+      },
+      "edited": {
+        "value": 1.686,
+        "interval": [
+          1.594,
+          1.77
+        ]
+      }
+    },
+    "rating_mean": {
+      "funny": 5.589,
+      "not_funny": 3.402
+    },
+    "gap_between_group_means": {
+      "value": 2.187,
+      "interval": [
+        1.97,
+        2.4
+      ]
+    },
+    "share_rated_2_or_less": {
+      "funny": 0.009,
+      "not_funny": 0.305
+    },
+    "images_with_a_mean_of_exactly_1": {
+      "funny": 0,
+      "not_funny": 47
+    },
+    "label_by_edit": {
+      "unedited and funny": 330,
+      "unedited and not funny": 46,
+      "edited and funny": 22,
+      "edited and not funny": 308
+    },
+    "rating_variance_inside_groups_pooled": 2.381,
+    "scenes_with_two_funny_images": 0,
+    "scenes_with_two_not_funny_images": 1
+  },
+  "comparison_with_paper_numbers_json": "all 24 values and intervals match",
+  "formula_check": {
+    "images_per_simulation": 1000000,
+    "largest_gap_when_assumptions_hold": 0.003,
+    "cases": [
+      {
+        "peoples_ratings": "bell-shaped",
+        "group": "upper half of people's ratings",
+        "assumptions_hold": true,
+        "r_all_images": 0.299,
+        "u": 0.604,
+        "r_in_group_simulated": 0.189,
+        "r_in_group_formula": 0.186
+      },
+      {
+        "peoples_ratings": "bell-shaped",
+        "group": "noisy label: rating plus unrelated noise above zero",
+        "assumptions_hold": true,
+        "r_all_images": 0.299,
+        "u": 0.826,
+        "r_in_group_simulated": 0.251,
+        "r_in_group_formula": 0.251
+      },
+      {
+        "peoples_ratings": "the 706 real ratings, drawn with repeats",
+        "group": "real funny label",
+        "assumptions_hold": true,
+        "r_all_images": 0.301,
+        "u": 0.732,
+        "r_in_group_simulated": 0.226,
+        "r_in_group_formula": 0.225
+      },
+      {
+        "peoples_ratings": "the 706 real ratings, drawn with repeats",
+        "group": "real not-funny label",
+        "assumptions_hold": true,
+        "r_all_images": 0.301,
+        "u": 0.892,
+        "r_in_group_simulated": 0.27,
+        "r_in_group_formula": 0.271
+      },
+      {
+        "peoples_ratings": "bell-shaped",
+        "group": "upper half of people's ratings",
+        "assumptions_hold": true,
+        "r_all_images": 0.499,
+        "u": 0.602,
+        "r_in_group_simulated": 0.327,
+        "r_in_group_formula": 0.328
+      },
+      {
+        "peoples_ratings": "bell-shaped",
+        "group": "noisy label: rating plus unrelated noise above zero",
+        "assumptions_hold": true,
+        "r_all_images": 0.499,
+        "u": 0.825,
+        "r_in_group_simulated": 0.428,
+        "r_in_group_formula": 0.429
+      },
+      {
+        "peoples_ratings": "the 706 real ratings, drawn with repeats",
+        "group": "real funny label",
+        "assumptions_hold": true,
+        "r_all_images": 0.501,
+        "u": 0.73,
+        "r_in_group_simulated": 0.389,
+        "r_in_group_formula": 0.39
+      },
+      {
+        "peoples_ratings": "the 706 real ratings, drawn with repeats",
+        "group": "real not-funny label",
+        "assumptions_hold": true,
+        "r_all_images": 0.501,
+        "u": 0.891,
+        "r_in_group_simulated": 0.459,
+        "r_in_group_formula": 0.459
+      },
+      {
+        "peoples_ratings": "bell-shaped",
+        "group": "upper half of people's ratings",
+        "assumptions_hold": true,
+        "r_all_images": 0.699,
+        "u": 0.604,
+        "r_in_group_simulated": 0.509,
+        "r_in_group_formula": 0.509
+      },
+      {
+        "peoples_ratings": "bell-shaped",
+        "group": "noisy label: rating plus unrelated noise above zero",
+        "assumptions_hold": true,
+        "r_all_images": 0.699,
+        "u": 0.827,
+        "r_in_group_simulated": 0.629,
+        "r_in_group_formula": 0.629
+      },
+      {
+        "peoples_ratings": "the 706 real ratings, drawn with repeats",
+        "group": "real funny label",
+        "assumptions_hold": true,
+        "r_all_images": 0.7,
+        "u": 0.73,
+        "r_in_group_simulated": 0.582,
+        "r_in_group_formula": 0.582
+      },
+      {
+        "peoples_ratings": "the 706 real ratings, drawn with repeats",
+        "group": "real not-funny label",
+        "assumptions_hold": true,
+        "r_all_images": 0.7,
+        "u": 0.892,
+        "r_in_group_simulated": 0.658,
+        "r_in_group_formula": 0.658
+      },
+      {
+        "peoples_ratings": "bell-shaped",
+        "group": "noisy label; the run adds a step of 0.5 at the label",
+        "assumptions_hold": false,
+        "r_all_images": 0.613,
+        "u": 0.825,
+        "r_in_group_simulated": 0.458,
+        "r_in_group_formula": 0.539
+      },
+      {
+        "peoples_ratings": "bell-shaped, measured with noise (reliability 0.75)",
+        "group": "label from other raters; the run is a straight line in true funniness",
+        "assumptions_hold": false,
+        "r_all_images": 0.65,
+        "u": 0.872,
+        "r_in_group_simulated": 0.562,
+        "r_in_group_formula": 0.598
+      }
+    ]
+  },
+  "formula_vs_shuffle_null_largest_gap": 0.001,
+  "step_5_formula_vs_simulation_largest_gap": {
+    "correlations": 0.003,
+    "step_in_run_sds": 0.004
+  },
+  "runs": {
+    "CLIP + ridge": {
+      "correlations": {
+        "pearson": {
+          "all_images": {
+            "value": 0.507,
+            "interval": [
+              0.457,
+              0.558
+            ]
+          },
+          "funny_images": {
+            "value": 0.292,
+            "interval": [
+              0.202,
+              0.38
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.438,
+            "interval": [
+              0.357,
+              0.515
+            ]
+          }
+        },
+        "spearman": {
+          "all_images": {
+            "value": 0.499,
+            "interval": [
+              0.443,
+              0.553
+            ]
+          },
+          "funny_images": {
+            "value": 0.298,
+            "interval": [
+              0.2,
+              0.391
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.424,
+            "interval": [
+              0.332,
+              0.509
+            ]
+          }
+        }
+      },
+      "range_restriction": {
+        "funny_images": {
+          "observed_r": {
+            "value": 0.292,
+            "interval": [
+              0.202,
+              0.38
+            ]
+          },
+          "expected_r": {
+            "value": 0.395,
+            "interval": [
+              0.348,
+              0.443
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.104,
+            "interval": [
+              -0.171,
+              -0.036
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.216,
+            "interval": [
+              0.149,
+              0.288
+            ]
+          },
+          "drop_expected": {
+            "value": 0.112,
+            "interval": [
+              0.088,
+              0.139
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.519,
+            "interval": [
+              0.379,
+              0.759
+            ]
+          }
+        },
+        "not_funny_images": {
+          "observed_r": {
+            "value": 0.438,
+            "interval": [
+              0.357,
+              0.515
+            ]
+          },
+          "expected_r": {
+            "value": 0.465,
+            "interval": [
+              0.414,
+              0.516
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.027,
+            "interval": [
+              -0.083,
+              0.028
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.069,
+            "interval": [
+              0.014,
+              0.127
+            ]
+          },
+          "drop_expected": {
+            "value": 0.042,
+            "interval": [
+              0.024,
+              0.062
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.607,
+            "interval": [
+              0.281,
+              2.313
+            ]
+          }
+        },
+        "unedited_images": {
+          "observed_r": {
+            "value": 0.276,
+            "interval": [
+              0.189,
+              0.362
+            ]
+          },
+          "expected_r": {
+            "value": 0.412,
+            "interval": [
+              0.364,
+              0.46
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.135,
+            "interval": [
+              -0.199,
+              -0.073
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.231,
+            "interval": [
+              0.165,
+              0.3
+            ]
+          },
+          "drop_expected": {
+            "value": 0.095,
+            "interval": [
+              0.072,
+              0.122
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.414,
+            "interval": [
+              0.306,
+              0.579
+            ]
+          }
+        },
+        "edited_images": {
+          "observed_r": {
+            "value": 0.425,
+            "interval": [
+              0.335,
+              0.508
+            ]
+          },
+          "expected_r": {
+            "value": 0.465,
+            "interval": [
+              0.414,
+              0.516
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.04,
+            "interval": [
+              -0.102,
+              0.02
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.083,
+            "interval": [
+              0.021,
+              0.147
+            ]
+          },
+          "drop_expected": {
+            "value": 0.042,
+            "interval": [
+              0.024,
+              0.063
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.515,
+            "interval": [
+              0.254,
+              1.725
+            ]
+          }
+        }
+      },
+      "shuffle_test": {
+        "funny": {
+          "observed": 0.292,
+          "null_mean": 0.395,
+          "null_95_range": [
+            0.309,
+            0.476
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0096,
+          "p_two_sided": 0.0194
+        },
+        "not_funny": {
+          "observed": 0.438,
+          "null_mean": 0.465,
+          "null_95_range": [
+            0.389,
+            0.537
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.2312,
+          "p_two_sided": 0.4626
+        },
+        "unedited": {
+          "observed": 0.276,
+          "null_mean": 0.412,
+          "null_95_range": [
+            0.332,
+            0.489
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.001,
+          "p_two_sided": 0.0022
+        },
+        "edited": {
+          "observed": 0.425,
+          "null_mean": 0.465,
+          "null_95_range": [
+            0.385,
+            0.539
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.1595,
+          "p_two_sided": 0.3192
+        },
+        "funny_spearman": {
+          "observed": 0.298,
+          "null_mean": 0.375,
+          "null_95_range": [
+            0.287,
+            0.46
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0434,
+          "p_two_sided": 0.087
+        }
+      },
+      "step_at_label": {
+        "step_in_rating_points": {
+          "value": 0.206,
+          "interval": [
+            0.12,
+            0.289
+          ]
+        },
+        "step_in_run_sds": {
+          "value": 0.315,
+          "interval": [
+            0.184,
+            0.445
+          ]
+        },
+        "step_as_share_of_gap_between_groups": {
+          "value": 0.395,
+          "interval": [
+            0.247,
+            0.524
+          ]
+        },
+        "run_sd": 0.654,
+        "gap_between_group_means": {
+          "value": 0.521,
+          "interval": [
+            0.455,
+            0.589
+          ]
+        },
+        "mean_rating": {
+          "funny": 4.85,
+          "not_funny": 4.33
+        },
+        "share_rated_2_or_less": {
+          "funny": 0.0,
+          "not_funny": 0.0
+        },
+        "slope_all_images": {
+          "value": 0.176,
+          "interval": [
+            0.155,
+            0.197
+          ]
+        },
+        "slope_inside_groups_pooled": {
+          "value": 0.144,
+          "interval": [
+            0.117,
+            0.172
+          ]
+        },
+        "slope_funny_images": {
+          "value": 0.127,
+          "interval": [
+            0.087,
+            0.17
+          ]
+        },
+        "slope_not_funny_images": {
+          "value": 0.155,
+          "interval": [
+            0.123,
+            0.188
+          ]
+        },
+        "slope_funny_minus_not_funny": {
+          "value": -0.028,
+          "interval": [
+            -0.076,
+            0.021
+          ]
+        },
+        "slope_between_groups": {
+          "value": 0.238,
+          "interval": [
+            0.209,
+            0.27
+          ]
+        },
+        "slope_funny_over_slope_all": {
+          "value": 0.725,
+          "interval": [
+            0.53,
+            0.908
+          ]
+        },
+        "slope_not_funny_over_slope_all": {
+          "value": 0.884,
+          "interval": [
+            0.748,
+            1.017
+          ]
+        },
+        "slope_funny_over_slope_between": {
+          "value": 0.534,
+          "interval": [
+            0.363,
+            0.727
+          ]
+        },
+        "slope_not_funny_over_slope_between": {
+          "value": 0.652,
+          "interval": [
+            0.5,
+            0.825
+          ]
+        },
+        "step_with_cubic_in_peoples_rating": {
+          "value": 0.208,
+          "interval": [
+            0.122,
+            0.291
+          ]
+        },
+        "with_edited_copy_term": {
+          "step": {
+            "value": -0.019,
+            "interval": [
+              -0.139,
+              0.098
+            ]
+          },
+          "edited_copy_term": {
+            "value": -0.31,
+            "interval": [
+              -0.426,
+              -0.195
+            ]
+          }
+        },
+        "cross_validated_10_fold_over_scenes": {
+          "r2_line": {
+            "value": 0.255,
+            "interval": [
+              0.203,
+              0.306
+            ]
+          },
+          "r2_line_plus_step": {
+            "value": 0.27,
+            "interval": [
+              0.221,
+              0.318
+            ]
+          },
+          "r2_gain_from_step": {
+            "value": 0.015,
+            "interval": [
+              0.001,
+              0.029
+            ]
+          }
+        }
+      },
+      "rater_noise": {
+        "straight_line_rater_by_sd_of_one_rating": {
+          "0": {
+            "noise_sd_of_a_mean_rating": 0.0,
+            "reliability_of_mean_ratings": {
+              "all": 1.0,
+              "funny": 1.0,
+              "not_funny": 1.0
+            },
+            "r_among_funny": {
+              "observed": 0.292,
+              "straight_line_rater_formula": 0.395,
+              "straight_line_rater_simulated_mean": 0.396,
+              "simulated_95_range": [
+                0.309,
+                0.479
+              ],
+              "share_of_simulations_at_or_below_observed": 0.011,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.52
+            },
+            "r_among_not_funny": {
+              "observed": 0.438,
+              "straight_line_rater_formula": 0.465,
+              "straight_line_rater_simulated_mean": 0.465,
+              "simulated_95_range": [
+                0.385,
+                0.545
+              ],
+              "share_of_simulations_at_or_below_observed": 0.251,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.61
+            },
+            "step_at_label": {
+              "observed": 0.206,
+              "straight_line_rater_formula": 0.0,
+              "straight_line_rater_simulated_mean": 0.0,
+              "simulated_95_range": [
+                -0.105,
+                0.102
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.0,
+              "share_of_observed_step_expected": 0.0
+            },
+            "r_all_simulated_mean": 0.508
+          },
+          "1": {
+            "noise_sd_of_a_mean_rating": 0.38,
+            "reliability_of_mean_ratings": {
+              "all": 0.96,
+              "funny": 0.93,
+              "not_funny": 0.95
+            },
+            "r_among_funny": {
+              "observed": 0.292,
+              "straight_line_rater_formula": 0.383,
+              "straight_line_rater_simulated_mean": 0.384,
+              "simulated_95_range": [
+                0.297,
+                0.467
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0185,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.58
+            },
+            "r_among_not_funny": {
+              "observed": 0.438,
+              "straight_line_rater_formula": 0.461,
+              "straight_line_rater_simulated_mean": 0.462,
+              "simulated_95_range": [
+                0.379,
+                0.537
+              ],
+              "share_of_simulations_at_or_below_observed": 0.273,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.66
+            },
+            "step_at_label": {
+              "observed": 0.206,
+              "straight_line_rater_formula": 0.024,
+              "straight_line_rater_simulated_mean": 0.022,
+              "simulated_95_range": [
+                -0.079,
+                0.13
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9995,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.037,
+              "share_of_observed_step_expected": 0.12
+            },
+            "r_all_simulated_mean": 0.507
+          },
+          "1.5": {
+            "noise_sd_of_a_mean_rating": 0.57,
+            "reliability_of_mean_ratings": {
+              "all": 0.91,
+              "funny": 0.83,
+              "not_funny": 0.89
+            },
+            "r_among_funny": {
+              "observed": 0.292,
+              "straight_line_rater_formula": 0.367,
+              "straight_line_rater_simulated_mean": 0.368,
+              "simulated_95_range": [
+                0.285,
+                0.454
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0405,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.65
+            },
+            "r_among_not_funny": {
+              "observed": 0.438,
+              "straight_line_rater_formula": 0.456,
+              "straight_line_rater_simulated_mean": 0.456,
+              "simulated_95_range": [
+                0.379,
+                0.531
+              ],
+              "share_of_simulations_at_or_below_observed": 0.318,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.74
+            },
+            "step_at_label": {
+              "observed": 0.206,
+              "straight_line_rater_formula": 0.057,
+              "straight_line_rater_simulated_mean": 0.055,
+              "simulated_95_range": [
+                -0.043,
+                0.154
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9985,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.087,
+              "share_of_observed_step_expected": 0.28
+            },
+            "r_all_simulated_mean": 0.508
+          },
+          "2": {
+            "noise_sd_of_a_mean_rating": 0.76,
+            "reliability_of_mean_ratings": {
+              "all": 0.84,
+              "funny": 0.7,
+              "not_funny": 0.8
+            },
+            "r_among_funny": {
+              "observed": 0.292,
+              "straight_line_rater_formula": 0.34,
+              "straight_line_rater_simulated_mean": 0.34,
+              "simulated_95_range": [
+                0.253,
+                0.431
+              ],
+              "share_of_simulations_at_or_below_observed": 0.14,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.78
+            },
+            "r_among_not_funny": {
+              "observed": 0.438,
+              "straight_line_rater_formula": 0.448,
+              "straight_line_rater_simulated_mean": 0.447,
+              "simulated_95_range": [
+                0.367,
+                0.521
+              ],
+              "share_of_simulations_at_or_below_observed": 0.4,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.86
+            },
+            "step_at_label": {
+              "observed": 0.206,
+              "straight_line_rater_formula": 0.11,
+              "straight_line_rater_simulated_mean": 0.111,
+              "simulated_95_range": [
+                0.014,
+                0.21
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9695,
+              "observed_is": "inside the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.168,
+              "share_of_observed_step_expected": 0.53
+            },
+            "r_all_simulated_mean": 0.507
+          },
+          "2.5": {
+            "noise_sd_of_a_mean_rating": 0.94,
+            "reliability_of_mean_ratings": {
+              "all": 0.75,
+              "funny": 0.53,
+              "not_funny": 0.69
+            },
+            "r_among_funny": {
+              "observed": 0.292,
+              "straight_line_rater_formula": 0.297,
+              "straight_line_rater_simulated_mean": 0.298,
+              "simulated_95_range": [
+                0.206,
+                0.391
+              ],
+              "share_of_simulations_at_or_below_observed": 0.4615,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.98
+            },
+            "r_among_not_funny": {
+              "observed": 0.438,
+              "straight_line_rater_formula": 0.435,
+              "straight_line_rater_simulated_mean": 0.435,
+              "simulated_95_range": [
+                0.361,
+                0.512
+              ],
+              "share_of_simulations_at_or_below_observed": 0.5335,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.04
+            },
+            "step_at_label": {
+              "observed": 0.206,
+              "straight_line_rater_formula": 0.192,
+              "straight_line_rater_simulated_mean": 0.19,
+              "simulated_95_range": [
+                0.09,
+                0.288
+              ],
+              "share_of_simulations_at_or_below_observed": 0.6065,
+              "observed_is": "inside the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.293,
+              "share_of_observed_step_expected": 0.93
+            },
+            "r_all_simulated_mean": 0.508
+          },
+          "3": {
+            "noise_sd_of_a_mean_rating": 1.13,
+            "reliability_of_mean_ratings": {
+              "all": 0.64,
+              "funny": 0.33,
+              "not_funny": 0.55
+            },
+            "r_among_funny": {
+              "observed": 0.292,
+              "straight_line_rater_formula": 0.225,
+              "straight_line_rater_simulated_mean": 0.224,
+              "simulated_95_range": [
+                0.123,
+                0.316
+              ],
+              "share_of_simulations_at_or_below_observed": 0.912,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.31
+            },
+            "r_among_not_funny": {
+              "observed": 0.438,
+              "straight_line_rater_formula": 0.415,
+              "straight_line_rater_simulated_mean": 0.415,
+              "simulated_95_range": [
+                0.332,
+                0.494
+              ],
+              "share_of_simulations_at_or_below_observed": 0.7225,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.33
+            },
+            "step_at_label": {
+              "observed": 0.206,
+              "straight_line_rater_formula": 0.324,
+              "straight_line_rater_simulated_mean": 0.323,
+              "simulated_95_range": [
+                0.229,
+                0.417
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0075,
+              "observed_is": "below the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.495,
+              "share_of_observed_step_expected": 1.57
+            },
+            "r_all_simulated_mean": 0.507
+          },
+          "3.25": {
+            "noise_sd_of_a_mean_rating": 1.23,
+            "reliability_of_mean_ratings": {
+              "all": 0.58,
+              "funny": 0.21,
+              "not_funny": 0.47
+            },
+            "r_among_funny": {
+              "observed": 0.292,
+              "straight_line_rater_formula": 0.169,
+              "straight_line_rater_simulated_mean": 0.166,
+              "simulated_95_range": [
+                0.066,
+                0.267
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9965,
+              "observed_is": "above the simulated range",
+              "share_of_observed_drop_expected": 1.57
+            },
+            "r_among_not_funny": {
+              "observed": 0.438,
+              "straight_line_rater_formula": 0.401,
+              "straight_line_rater_simulated_mean": 0.4,
+              "simulated_95_range": [
+                0.317,
+                0.478
+              ],
+              "share_of_simulations_at_or_below_observed": 0.8325,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.53
+            },
+            "step_at_label": {
+              "observed": 0.206,
+              "straight_line_rater_formula": 0.421,
+              "straight_line_rater_simulated_mean": 0.421,
+              "simulated_95_range": [
+                0.327,
+                0.515
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.644,
+              "share_of_observed_step_expected": 2.04
+            },
+            "r_all_simulated_mean": 0.506
+          }
+        },
+        "sd_of_one_rating_needed": {
+          "to_match_r_among_funny": {
+            "value": 2.55,
+            "interval": [
+              1.618,
+              3.12
+            ]
+          },
+          "to_match_step": {
+            "value": 2.57,
+            "interval": [
+              2.002,
+              2.989
+            ]
+          },
+          "step_minus_r_among_funny": {
+            "value": 0.02,
+            "interval": [
+              -0.557,
+              0.847
+            ]
+          }
+        },
+        "noise_sd_of_a_mean_rating_needed": {
+          "to_match_r_among_funny": 0.96,
+          "to_match_step": 0.97
+        }
+      }
+    },
+    "SigLIP 2 + ridge": {
+      "correlations": {
+        "pearson": {
+          "all_images": {
+            "value": 0.528,
+            "interval": [
+              0.477,
+              0.575
+            ]
+          },
+          "funny_images": {
+            "value": 0.282,
+            "interval": [
+              0.18,
+              0.378
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.432,
+            "interval": [
+              0.35,
+              0.506
+            ]
+          }
+        },
+        "spearman": {
+          "all_images": {
+            "value": 0.516,
+            "interval": [
+              0.463,
+              0.568
+            ]
+          },
+          "funny_images": {
+            "value": 0.278,
+            "interval": [
+              0.176,
+              0.372
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.405,
+            "interval": [
+              0.313,
+              0.493
+            ]
+          }
+        }
+      },
+      "range_restriction": {
+        "funny_images": {
+          "observed_r": {
+            "value": 0.282,
+            "interval": [
+              0.18,
+              0.378
+            ]
+          },
+          "expected_r": {
+            "value": 0.413,
+            "interval": [
+              0.368,
+              0.459
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.131,
+            "interval": [
+              -0.21,
+              -0.056
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.245,
+            "interval": [
+              0.168,
+              0.326
+            ]
+          },
+          "drop_expected": {
+            "value": 0.114,
+            "interval": [
+              0.09,
+              0.141
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.466,
+            "interval": [
+              0.337,
+              0.676
+            ]
+          }
+        },
+        "not_funny_images": {
+          "observed_r": {
+            "value": 0.432,
+            "interval": [
+              0.35,
+              0.506
+            ]
+          },
+          "expected_r": {
+            "value": 0.485,
+            "interval": [
+              0.435,
+              0.533
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.053,
+            "interval": [
+              -0.113,
+              0.004
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.096,
+            "interval": [
+              0.038,
+              0.158
+            ]
+          },
+          "drop_expected": {
+            "value": 0.043,
+            "interval": [
+              0.024,
+              0.063
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.447,
+            "interval": [
+              0.234,
+              1.091
+            ]
+          }
+        },
+        "unedited_images": {
+          "observed_r": {
+            "value": 0.242,
+            "interval": [
+              0.149,
+              0.333
+            ]
+          },
+          "expected_r": {
+            "value": 0.43,
+            "interval": [
+              0.386,
+              0.474
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.188,
+            "interval": [
+              -0.257,
+              -0.12
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.285,
+            "interval": [
+              0.216,
+              0.359
+            ]
+          },
+          "drop_expected": {
+            "value": 0.097,
+            "interval": [
+              0.073,
+              0.124
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.341,
+            "interval": [
+              0.253,
+              0.469
+            ]
+          }
+        },
+        "edited_images": {
+          "observed_r": {
+            "value": 0.432,
+            "interval": [
+              0.341,
+              0.513
+            ]
+          },
+          "expected_r": {
+            "value": 0.484,
+            "interval": [
+              0.435,
+              0.533
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.052,
+            "interval": [
+              -0.12,
+              0.01
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.095,
+            "interval": [
+              0.03,
+              0.166
+            ]
+          },
+          "drop_expected": {
+            "value": 0.043,
+            "interval": [
+              0.025,
+              0.064
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.451,
+            "interval": [
+              0.23,
+              1.28
+            ]
+          }
+        }
+      },
+      "shuffle_test": {
+        "funny": {
+          "observed": 0.282,
+          "null_mean": 0.413,
+          "null_95_range": [
+            0.33,
+            0.492
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0012,
+          "p_two_sided": 0.0026
+        },
+        "not_funny": {
+          "observed": 0.432,
+          "null_mean": 0.485,
+          "null_95_range": [
+            0.411,
+            0.555
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0772,
+          "p_two_sided": 0.1546
+        },
+        "unedited": {
+          "observed": 0.242,
+          "null_mean": 0.43,
+          "null_95_range": [
+            0.351,
+            0.504
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "edited": {
+          "observed": 0.432,
+          "null_mean": 0.485,
+          "null_95_range": [
+            0.406,
+            0.556
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0905,
+          "p_two_sided": 0.1812
+        },
+        "funny_spearman": {
+          "observed": 0.278,
+          "null_mean": 0.389,
+          "null_95_range": [
+            0.303,
+            0.473
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0059,
+          "p_two_sided": 0.012
+        }
+      },
+      "step_at_label": {
+        "step_in_rating_points": {
+          "value": 0.318,
+          "interval": [
+            0.223,
+            0.411
+          ]
+        },
+        "step_in_run_sds": {
+          "value": 0.446,
+          "interval": [
+            0.311,
+            0.581
+          ]
+        },
+        "step_as_share_of_gap_between_groups": {
+          "value": 0.492,
+          "interval": [
+            0.366,
+            0.604
+          ]
+        },
+        "run_sd": 0.713,
+        "gap_between_group_means": {
+          "value": 0.646,
+          "interval": [
+            0.572,
+            0.721
+          ]
+        },
+        "mean_rating": {
+          "funny": 4.92,
+          "not_funny": 4.27
+        },
+        "share_rated_2_or_less": {
+          "funny": 0.0,
+          "not_funny": 0.0
+        },
+        "slope_all_images": {
+          "value": 0.199,
+          "interval": [
+            0.176,
+            0.222
+          ]
+        },
+        "slope_inside_groups_pooled": {
+          "value": 0.15,
+          "interval": [
+            0.12,
+            0.18
+          ]
+        },
+        "slope_funny_images": {
+          "value": 0.128,
+          "interval": [
+            0.081,
+            0.174
+          ]
+        },
+        "slope_not_funny_images": {
+          "value": 0.165,
+          "interval": [
+            0.129,
+            0.201
+          ]
+        },
+        "slope_funny_minus_not_funny": {
+          "value": -0.037,
+          "interval": [
+            -0.095,
+            0.018
+          ]
+        },
+        "slope_between_groups": {
+          "value": 0.295,
+          "interval": [
+            0.261,
+            0.333
+          ]
+        },
+        "slope_funny_over_slope_all": {
+          "value": 0.642,
+          "interval": [
+            0.431,
+            0.834
+          ]
+        },
+        "slope_not_funny_over_slope_all": {
+          "value": 0.831,
+          "interval": [
+            0.687,
+            0.965
+          ]
+        },
+        "slope_funny_over_slope_between": {
+          "value": 0.432,
+          "interval": [
+            0.271,
+            0.602
+          ]
+        },
+        "slope_not_funny_over_slope_between": {
+          "value": 0.559,
+          "interval": [
+            0.424,
+            0.71
+          ]
+        },
+        "step_with_cubic_in_peoples_rating": {
+          "value": 0.32,
+          "interval": [
+            0.225,
+            0.414
+          ]
+        },
+        "with_edited_copy_term": {
+          "step": {
+            "value": -0.024,
+            "interval": [
+              -0.165,
+              0.11
+            ]
+          },
+          "edited_copy_term": {
+            "value": -0.47,
+            "interval": [
+              -0.602,
+              -0.339
+            ]
+          }
+        },
+        "cross_validated_10_fold_over_scenes": {
+          "r2_line": {
+            "value": 0.276,
+            "interval": [
+              0.222,
+              0.325
+            ]
+          },
+          "r2_line_plus_step": {
+            "value": 0.308,
+            "interval": [
+              0.258,
+              0.354
+            ]
+          },
+          "r2_gain_from_step": {
+            "value": 0.032,
+            "interval": [
+              0.012,
+              0.053
+            ]
+          }
+        }
+      },
+      "rater_noise": {
+        "straight_line_rater_by_sd_of_one_rating": {
+          "0": {
+            "noise_sd_of_a_mean_rating": 0.0,
+            "reliability_of_mean_ratings": {
+              "all": 1.0,
+              "funny": 1.0,
+              "not_funny": 1.0
+            },
+            "r_among_funny": {
+              "observed": 0.282,
+              "straight_line_rater_formula": 0.413,
+              "straight_line_rater_simulated_mean": 0.414,
+              "simulated_95_range": [
+                0.333,
+                0.497
+              ],
+              "share_of_simulations_at_or_below_observed": 0.001,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.47
+            },
+            "r_among_not_funny": {
+              "observed": 0.432,
+              "straight_line_rater_formula": 0.485,
+              "straight_line_rater_simulated_mean": 0.485,
+              "simulated_95_range": [
+                0.409,
+                0.556
+              ],
+              "share_of_simulations_at_or_below_observed": 0.079,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.45
+            },
+            "step_at_label": {
+              "observed": 0.318,
+              "straight_line_rater_formula": 0.0,
+              "straight_line_rater_simulated_mean": -0.001,
+              "simulated_95_range": [
+                -0.108,
+                0.102
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.0,
+              "share_of_observed_step_expected": 0.0
+            },
+            "r_all_simulated_mean": 0.528
+          },
+          "1": {
+            "noise_sd_of_a_mean_rating": 0.38,
+            "reliability_of_mean_ratings": {
+              "all": 0.96,
+              "funny": 0.93,
+              "not_funny": 0.95
+            },
+            "r_among_funny": {
+              "observed": 0.282,
+              "straight_line_rater_formula": 0.401,
+              "straight_line_rater_simulated_mean": 0.401,
+              "simulated_95_range": [
+                0.315,
+                0.477
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0075,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.52
+            },
+            "r_among_not_funny": {
+              "observed": 0.432,
+              "straight_line_rater_formula": 0.481,
+              "straight_line_rater_simulated_mean": 0.481,
+              "simulated_95_range": [
+                0.403,
+                0.557
+              ],
+              "share_of_simulations_at_or_below_observed": 0.1015,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.49
+            },
+            "step_at_label": {
+              "observed": 0.318,
+              "straight_line_rater_formula": 0.027,
+              "straight_line_rater_simulated_mean": 0.027,
+              "simulated_95_range": [
+                -0.077,
+                0.135
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.038,
+              "share_of_observed_step_expected": 0.09
+            },
+            "r_all_simulated_mean": 0.527
+          },
+          "1.5": {
+            "noise_sd_of_a_mean_rating": 0.57,
+            "reliability_of_mean_ratings": {
+              "all": 0.91,
+              "funny": 0.83,
+              "not_funny": 0.89
+            },
+            "r_among_funny": {
+              "observed": 0.282,
+              "straight_line_rater_formula": 0.384,
+              "straight_line_rater_simulated_mean": 0.385,
+              "simulated_95_range": [
+                0.292,
+                0.468
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0165,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.59
+            },
+            "r_among_not_funny": {
+              "observed": 0.432,
+              "straight_line_rater_formula": 0.476,
+              "straight_line_rater_simulated_mean": 0.475,
+              "simulated_95_range": [
+                0.395,
+                0.547
+              ],
+              "share_of_simulations_at_or_below_observed": 0.133,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.54
+            },
+            "step_at_label": {
+              "observed": 0.318,
+              "straight_line_rater_formula": 0.065,
+              "straight_line_rater_simulated_mean": 0.065,
+              "simulated_95_range": [
+                -0.046,
+                0.173
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.091,
+              "share_of_observed_step_expected": 0.2
+            },
+            "r_all_simulated_mean": 0.528
+          },
+          "2": {
+            "noise_sd_of_a_mean_rating": 0.76,
+            "reliability_of_mean_ratings": {
+              "all": 0.84,
+              "funny": 0.7,
+              "not_funny": 0.8
+            },
+            "r_among_funny": {
+              "observed": 0.282,
+              "straight_line_rater_formula": 0.356,
+              "straight_line_rater_simulated_mean": 0.354,
+              "simulated_95_range": [
+                0.267,
+                0.436
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0525,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.7
+            },
+            "r_among_not_funny": {
+              "observed": 0.432,
+              "straight_line_rater_formula": 0.467,
+              "straight_line_rater_simulated_mean": 0.467,
+              "simulated_95_range": [
+                0.394,
+                0.541
+              ],
+              "share_of_simulations_at_or_below_observed": 0.1695,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.63
+            },
+            "step_at_label": {
+              "observed": 0.318,
+              "straight_line_rater_formula": 0.124,
+              "straight_line_rater_simulated_mean": 0.124,
+              "simulated_95_range": [
+                0.019,
+                0.232
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.174,
+              "share_of_observed_step_expected": 0.39
+            },
+            "r_all_simulated_mean": 0.527
+          },
+          "2.5": {
+            "noise_sd_of_a_mean_rating": 0.94,
+            "reliability_of_mean_ratings": {
+              "all": 0.75,
+              "funny": 0.53,
+              "not_funny": 0.69
+            },
+            "r_among_funny": {
+              "observed": 0.282,
+              "straight_line_rater_formula": 0.312,
+              "straight_line_rater_simulated_mean": 0.312,
+              "simulated_95_range": [
+                0.218,
+                0.401
+              ],
+              "share_of_simulations_at_or_below_observed": 0.2555,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.88
+            },
+            "r_among_not_funny": {
+              "observed": 0.432,
+              "straight_line_rater_formula": 0.454,
+              "straight_line_rater_simulated_mean": 0.454,
+              "simulated_95_range": [
+                0.378,
+                0.525
+              ],
+              "share_of_simulations_at_or_below_observed": 0.273,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.77
+            },
+            "step_at_label": {
+              "observed": 0.318,
+              "straight_line_rater_formula": 0.217,
+              "straight_line_rater_simulated_mean": 0.217,
+              "simulated_95_range": [
+                0.11,
+                0.323
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9685,
+              "observed_is": "inside the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.305,
+              "share_of_observed_step_expected": 0.68
+            },
+            "r_all_simulated_mean": 0.527
+          },
+          "3": {
+            "noise_sd_of_a_mean_rating": 1.13,
+            "reliability_of_mean_ratings": {
+              "all": 0.64,
+              "funny": 0.33,
+              "not_funny": 0.55
+            },
+            "r_among_funny": {
+              "observed": 0.282,
+              "straight_line_rater_formula": 0.238,
+              "straight_line_rater_simulated_mean": 0.239,
+              "simulated_95_range": [
+                0.144,
+                0.329
+              ],
+              "share_of_simulations_at_or_below_observed": 0.8125,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.18
+            },
+            "r_among_not_funny": {
+              "observed": 0.432,
+              "straight_line_rater_formula": 0.434,
+              "straight_line_rater_simulated_mean": 0.435,
+              "simulated_95_range": [
+                0.358,
+                0.509
+              ],
+              "share_of_simulations_at_or_below_observed": 0.453,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.97
+            },
+            "step_at_label": {
+              "observed": 0.318,
+              "straight_line_rater_formula": 0.367,
+              "straight_line_rater_simulated_mean": 0.364,
+              "simulated_95_range": [
+                0.26,
+                0.463
+              ],
+              "share_of_simulations_at_or_below_observed": 0.1755,
+              "observed_is": "inside the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.515,
+              "share_of_observed_step_expected": 1.15
+            },
+            "r_all_simulated_mean": 0.528
+          },
+          "3.25": {
+            "noise_sd_of_a_mean_rating": 1.23,
+            "reliability_of_mean_ratings": {
+              "all": 0.58,
+              "funny": 0.21,
+              "not_funny": 0.47
+            },
+            "r_among_funny": {
+              "observed": 0.282,
+              "straight_line_rater_formula": 0.179,
+              "straight_line_rater_simulated_mean": 0.18,
+              "simulated_95_range": [
+                0.078,
+                0.279
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9815,
+              "observed_is": "above the simulated range",
+              "share_of_observed_drop_expected": 1.42
+            },
+            "r_among_not_funny": {
+              "observed": 0.432,
+              "straight_line_rater_formula": 0.42,
+              "straight_line_rater_simulated_mean": 0.419,
+              "simulated_95_range": [
+                0.338,
+                0.496
+              ],
+              "share_of_simulations_at_or_below_observed": 0.613,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.12
+            },
+            "step_at_label": {
+              "observed": 0.318,
+              "straight_line_rater_formula": 0.477,
+              "straight_line_rater_simulated_mean": 0.476,
+              "simulated_95_range": [
+                0.377,
+                0.573
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0015,
+              "observed_is": "below the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.669,
+              "share_of_observed_step_expected": 1.5
+            },
+            "r_all_simulated_mean": 0.527
+          }
+        },
+        "sd_of_one_rating_needed": {
+          "to_match_r_among_funny": {
+            "value": 2.74,
+            "interval": [
+              1.924,
+              3.282
+            ]
+          },
+          "to_match_step": {
+            "value": 2.86,
+            "interval": [
+              2.44,
+              3.204
+            ]
+          },
+          "step_minus_r_among_funny": {
+            "value": 0.13,
+            "interval": [
+              -0.367,
+              0.843
+            ]
+          }
+        },
+        "noise_sd_of_a_mean_rating_needed": {
+          "to_match_r_among_funny": 1.03,
+          "to_match_step": 1.08
+        }
+      }
+    },
+    "GPT-6.1 Terra (no reasoning)": {
+      "correlations": {
+        "pearson": {
+          "all_images": {
+            "value": 0.601,
+            "interval": [
+              0.554,
+              0.645
+            ]
+          },
+          "funny_images": {
+            "value": 0.425,
+            "interval": [
+              0.335,
+              0.508
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.372,
+            "interval": [
+              0.278,
+              0.46
+            ]
+          }
+        },
+        "spearman": {
+          "all_images": {
+            "value": 0.61,
+            "interval": [
+              0.562,
+              0.654
+            ]
+          },
+          "funny_images": {
+            "value": 0.424,
+            "interval": [
+              0.334,
+              0.508
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.372,
+            "interval": [
+              0.276,
+              0.462
+            ]
+          }
+        }
+      },
+      "range_restriction": {
+        "funny_images": {
+          "observed_r": {
+            "value": 0.425,
+            "interval": [
+              0.335,
+              0.508
+            ]
+          },
+          "expected_r": {
+            "value": 0.482,
+            "interval": [
+              0.435,
+              0.526
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.057,
+            "interval": [
+              -0.129,
+              0.012
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.176,
+            "interval": [
+              0.104,
+              0.253
+            ]
+          },
+          "drop_expected": {
+            "value": 0.119,
+            "interval": [
+              0.094,
+              0.147
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.676,
+            "interval": [
+              0.468,
+              1.113
+            ]
+          }
+        },
+        "not_funny_images": {
+          "observed_r": {
+            "value": 0.372,
+            "interval": [
+              0.278,
+              0.46
+            ]
+          },
+          "expected_r": {
+            "value": 0.557,
+            "interval": [
+              0.512,
+              0.601
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.185,
+            "interval": [
+              -0.251,
+              -0.123
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.229,
+            "interval": [
+              0.162,
+              0.302
+            ]
+          },
+          "drop_expected": {
+            "value": 0.044,
+            "interval": [
+              0.024,
+              0.064
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.191,
+            "interval": [
+              0.116,
+              0.287
+            ]
+          }
+        },
+        "unedited_images": {
+          "observed_r": {
+            "value": 0.432,
+            "interval": [
+              0.346,
+              0.511
+            ]
+          },
+          "expected_r": {
+            "value": 0.5,
+            "interval": [
+              0.453,
+              0.543
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.068,
+            "interval": [
+              -0.134,
+              -0.005
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.169,
+            "interval": [
+              0.101,
+              0.242
+            ]
+          },
+          "drop_expected": {
+            "value": 0.101,
+            "interval": [
+              0.077,
+              0.128
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.597,
+            "interval": [
+              0.418,
+              0.952
+            ]
+          }
+        },
+        "edited_images": {
+          "observed_r": {
+            "value": 0.378,
+            "interval": [
+              0.277,
+              0.473
+            ]
+          },
+          "expected_r": {
+            "value": 0.557,
+            "interval": [
+              0.511,
+              0.6
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.178,
+            "interval": [
+              -0.252,
+              -0.109
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.222,
+            "interval": [
+              0.147,
+              0.303
+            ]
+          },
+          "drop_expected": {
+            "value": 0.044,
+            "interval": [
+              0.025,
+              0.065
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.198,
+            "interval": [
+              0.121,
+              0.304
+            ]
+          }
+        }
+      },
+      "shuffle_test": {
+        "funny": {
+          "observed": 0.425,
+          "null_mean": 0.481,
+          "null_95_range": [
+            0.406,
+            0.55
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0685,
+          "p_two_sided": 0.1372
+        },
+        "not_funny": {
+          "observed": 0.372,
+          "null_mean": 0.557,
+          "null_95_range": [
+            0.492,
+            0.617
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "unedited": {
+          "observed": 0.432,
+          "null_mean": 0.499,
+          "null_95_range": [
+            0.432,
+            0.564
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0247,
+          "p_two_sided": 0.0496
+        },
+        "edited": {
+          "observed": 0.378,
+          "null_mean": 0.557,
+          "null_95_range": [
+            0.488,
+            0.618
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "funny_spearman": {
+          "observed": 0.424,
+          "null_mean": 0.448,
+          "null_95_range": [
+            0.368,
+            0.523
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.2663,
+          "p_two_sided": 0.5327
+        }
+      },
+      "step_at_label": {
+        "step_in_rating_points": {
+          "value": 1.408,
+          "interval": [
+            1.151,
+            1.663
+          ]
+        },
+        "step_in_run_sds": {
+          "value": 0.733,
+          "interval": [
+            0.601,
+            0.863
+          ]
+        },
+        "step_as_share_of_gap_between_groups": {
+          "value": 0.62,
+          "interval": [
+            0.535,
+            0.697
+          ]
+        },
+        "run_sd": 1.92,
+        "gap_between_group_means": {
+          "value": 2.271,
+          "interval": [
+            2.071,
+            2.472
+          ]
+        },
+        "mean_rating": {
+          "funny": 5.2,
+          "not_funny": 2.93
+        },
+        "share_rated_2_or_less": {
+          "funny": 0.04,
+          "not_funny": 0.367
+        },
+        "slope_all_images": {
+          "value": 0.61,
+          "interval": [
+            0.559,
+            0.662
+          ]
+        },
+        "slope_inside_groups_pooled": {
+          "value": 0.395,
+          "interval": [
+            0.326,
+            0.462
+          ]
+        },
+        "slope_funny_images": {
+          "value": 0.489,
+          "interval": [
+            0.38,
+            0.6
+          ]
+        },
+        "slope_not_funny_images": {
+          "value": 0.332,
+          "interval": [
+            0.246,
+            0.416
+          ]
+        },
+        "slope_funny_minus_not_funny": {
+          "value": 0.158,
+          "interval": [
+            0.021,
+            0.296
+          ]
+        },
+        "slope_between_groups": {
+          "value": 1.038,
+          "interval": [
+            0.939,
+            1.147
+          ]
+        },
+        "slope_funny_over_slope_all": {
+          "value": 0.802,
+          "interval": [
+            0.642,
+            0.958
+          ]
+        },
+        "slope_not_funny_over_slope_all": {
+          "value": 0.543,
+          "interval": [
+            0.422,
+            0.655
+          ]
+        },
+        "slope_funny_over_slope_between": {
+          "value": 0.471,
+          "interval": [
+            0.353,
+            0.599
+          ]
+        },
+        "slope_not_funny_over_slope_between": {
+          "value": 0.319,
+          "interval": [
+            0.232,
+            0.412
+          ]
+        },
+        "step_with_cubic_in_peoples_rating": {
+          "value": 1.392,
+          "interval": [
+            1.132,
+            1.649
+          ]
+        },
+        "with_edited_copy_term": {
+          "step": {
+            "value": 0.773,
+            "interval": [
+              0.437,
+              1.116
+            ]
+          },
+          "edited_copy_term": {
+            "value": -0.873,
+            "interval": [
+              -1.201,
+              -0.54
+            ]
+          }
+        },
+        "cross_validated_10_fold_over_scenes": {
+          "r2_line": {
+            "value": 0.359,
+            "interval": [
+              0.303,
+              0.412
+            ]
+          },
+          "r2_line_plus_step": {
+            "value": 0.448,
+            "interval": [
+              0.395,
+              0.497
+            ]
+          },
+          "r2_gain_from_step": {
+            "value": 0.088,
+            "interval": [
+              0.055,
+              0.122
+            ]
+          }
+        }
+      },
+      "rater_noise": {
+        "straight_line_rater_by_sd_of_one_rating": {
+          "0": {
+            "noise_sd_of_a_mean_rating": 0.0,
+            "reliability_of_mean_ratings": {
+              "all": 1.0,
+              "funny": 1.0,
+              "not_funny": 1.0
+            },
+            "r_among_funny": {
+              "observed": 0.425,
+              "straight_line_rater_formula": 0.482,
+              "straight_line_rater_simulated_mean": 0.48,
+              "simulated_95_range": [
+                0.401,
+                0.554
+              ],
+              "share_of_simulations_at_or_below_observed": 0.08,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.68
+            },
+            "r_among_not_funny": {
+              "observed": 0.372,
+              "straight_line_rater_formula": 0.557,
+              "straight_line_rater_simulated_mean": 0.556,
+              "simulated_95_range": [
+                0.488,
+                0.619
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.19
+            },
+            "step_at_label": {
+              "observed": 1.408,
+              "straight_line_rater_formula": 0.0,
+              "straight_line_rater_simulated_mean": 0.006,
+              "simulated_95_range": [
+                -0.28,
+                0.291
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.0,
+              "share_of_observed_step_expected": 0.0
+            },
+            "r_all_simulated_mean": 0.6
+          },
+          "1": {
+            "noise_sd_of_a_mean_rating": 0.38,
+            "reliability_of_mean_ratings": {
+              "all": 0.96,
+              "funny": 0.93,
+              "not_funny": 0.95
+            },
+            "r_among_funny": {
+              "observed": 0.425,
+              "straight_line_rater_formula": 0.468,
+              "straight_line_rater_simulated_mean": 0.468,
+              "simulated_95_range": [
+                0.387,
+                0.539
+              ],
+              "share_of_simulations_at_or_below_observed": 0.138,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.75
+            },
+            "r_among_not_funny": {
+              "observed": 0.372,
+              "straight_line_rater_formula": 0.553,
+              "straight_line_rater_simulated_mean": 0.553,
+              "simulated_95_range": [
+                0.484,
+                0.616
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.21
+            },
+            "step_at_label": {
+              "observed": 1.408,
+              "straight_line_rater_formula": 0.083,
+              "straight_line_rater_simulated_mean": 0.089,
+              "simulated_95_range": [
+                -0.195,
+                0.371
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.043,
+              "share_of_observed_step_expected": 0.06
+            },
+            "r_all_simulated_mean": 0.601
+          },
+          "1.5": {
+            "noise_sd_of_a_mean_rating": 0.57,
+            "reliability_of_mean_ratings": {
+              "all": 0.91,
+              "funny": 0.83,
+              "not_funny": 0.89
+            },
+            "r_among_funny": {
+              "observed": 0.425,
+              "straight_line_rater_formula": 0.45,
+              "straight_line_rater_simulated_mean": 0.45,
+              "simulated_95_range": [
+                0.372,
+                0.526
+              ],
+              "share_of_simulations_at_or_below_observed": 0.2675,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.86
+            },
+            "r_among_not_funny": {
+              "observed": 0.372,
+              "straight_line_rater_formula": 0.548,
+              "straight_line_rater_simulated_mean": 0.548,
+              "simulated_95_range": [
+                0.482,
+                0.612
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.23
+            },
+            "step_at_label": {
+              "observed": 1.408,
+              "straight_line_rater_formula": 0.198,
+              "straight_line_rater_simulated_mean": 0.195,
+              "simulated_95_range": [
+                -0.089,
+                0.482
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.103,
+              "share_of_observed_step_expected": 0.14
+            },
+            "r_all_simulated_mean": 0.601
+          },
+          "2": {
+            "noise_sd_of_a_mean_rating": 0.76,
+            "reliability_of_mean_ratings": {
+              "all": 0.84,
+              "funny": 0.7,
+              "not_funny": 0.8
+            },
+            "r_among_funny": {
+              "observed": 0.425,
+              "straight_line_rater_formula": 0.42,
+              "straight_line_rater_simulated_mean": 0.42,
+              "simulated_95_range": [
+                0.333,
+                0.499
+              ],
+              "share_of_simulations_at_or_below_observed": 0.537,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.03
+            },
+            "r_among_not_funny": {
+              "observed": 0.372,
+              "straight_line_rater_formula": 0.539,
+              "straight_line_rater_simulated_mean": 0.538,
+              "simulated_95_range": [
+                0.47,
+                0.601
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.27
+            },
+            "step_at_label": {
+              "observed": 1.408,
+              "straight_line_rater_formula": 0.381,
+              "straight_line_rater_simulated_mean": 0.383,
+              "simulated_95_range": [
+                0.108,
+                0.651
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.199,
+              "share_of_observed_step_expected": 0.27
+            },
+            "r_all_simulated_mean": 0.6
+          },
+          "2.5": {
+            "noise_sd_of_a_mean_rating": 0.94,
+            "reliability_of_mean_ratings": {
+              "all": 0.75,
+              "funny": 0.53,
+              "not_funny": 0.69
+            },
+            "r_among_funny": {
+              "observed": 0.425,
+              "straight_line_rater_formula": 0.372,
+              "straight_line_rater_simulated_mean": 0.374,
+              "simulated_95_range": [
+                0.289,
+                0.454
+              ],
+              "share_of_simulations_at_or_below_observed": 0.8785,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.3
+            },
+            "r_among_not_funny": {
+              "observed": 0.372,
+              "straight_line_rater_formula": 0.526,
+              "straight_line_rater_simulated_mean": 0.526,
+              "simulated_95_range": [
+                0.46,
+                0.592
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.33
+            },
+            "step_at_label": {
+              "observed": 1.408,
+              "straight_line_rater_formula": 0.667,
+              "straight_line_rater_simulated_mean": 0.663,
+              "simulated_95_range": [
+                0.393,
+                0.933
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.347,
+              "share_of_observed_step_expected": 0.47
+            },
+            "r_all_simulated_mean": 0.601
+          },
+          "3": {
+            "noise_sd_of_a_mean_rating": 1.13,
+            "reliability_of_mean_ratings": {
+              "all": 0.64,
+              "funny": 0.33,
+              "not_funny": 0.55
+            },
+            "r_among_funny": {
+              "observed": 0.425,
+              "straight_line_rater_formula": 0.292,
+              "straight_line_rater_simulated_mean": 0.292,
+              "simulated_95_range": [
+                0.197,
+                0.381
+              ],
+              "share_of_simulations_at_or_below_observed": 0.996,
+              "observed_is": "above the simulated range",
+              "share_of_observed_drop_expected": 1.75
+            },
+            "r_among_not_funny": {
+              "observed": 0.372,
+              "straight_line_rater_formula": 0.507,
+              "straight_line_rater_simulated_mean": 0.508,
+              "simulated_95_range": [
+                0.436,
+                0.574
+              ],
+              "share_of_simulations_at_or_below_observed": 0.001,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.41
+            },
+            "step_at_label": {
+              "observed": 1.408,
+              "straight_line_rater_formula": 1.126,
+              "straight_line_rater_simulated_mean": 1.119,
+              "simulated_95_range": [
+                0.877,
+                1.362
+              ],
+              "share_of_simulations_at_or_below_observed": 0.987,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.586,
+              "share_of_observed_step_expected": 0.8
+            },
+            "r_all_simulated_mean": 0.601
+          },
+          "3.25": {
+            "noise_sd_of_a_mean_rating": 1.23,
+            "reliability_of_mean_ratings": {
+              "all": 0.58,
+              "funny": 0.21,
+              "not_funny": 0.47
+            },
+            "r_among_funny": {
+              "observed": 0.425,
+              "straight_line_rater_formula": 0.227,
+              "straight_line_rater_simulated_mean": 0.226,
+              "simulated_95_range": [
+                0.129,
+                0.319
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "share_of_observed_drop_expected": 2.12
+            },
+            "r_among_not_funny": {
+              "observed": 0.372,
+              "straight_line_rater_formula": 0.494,
+              "straight_line_rater_simulated_mean": 0.494,
+              "simulated_95_range": [
+                0.422,
+                0.563
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0005,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.47
+            },
+            "step_at_label": {
+              "observed": 1.408,
+              "straight_line_rater_formula": 1.464,
+              "straight_line_rater_simulated_mean": 1.462,
+              "simulated_95_range": [
+                1.235,
+                1.7
+              ],
+              "share_of_simulations_at_or_below_observed": 0.326,
+              "observed_is": "inside the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.762,
+              "share_of_observed_step_expected": 1.04
+            },
+            "r_all_simulated_mean": 0.601
+          }
+        },
+        "sd_of_one_rating_needed": {
+          "to_match_r_among_funny": {
+            "value": 1.93,
+            "interval": [
+              0.0,
+              2.728
+            ]
+          },
+          "to_match_step": {
+            "value": 3.21,
+            "interval": [
+              2.935,
+              3.466
+            ]
+          },
+          "step_minus_r_among_funny": {
+            "value": 1.28,
+            "interval": [
+              0.538,
+              3.153
+            ]
+          }
+        },
+        "noise_sd_of_a_mean_rating_needed": {
+          "to_match_r_among_funny": 0.73,
+          "to_match_step": 1.21
+        }
+      }
+    },
+    "GPT-6.1 Terra (medium reasoning)": {
+      "correlations": {
+        "pearson": {
+          "all_images": {
+            "value": 0.578,
+            "interval": [
+              0.529,
+              0.623
+            ]
+          },
+          "funny_images": {
+            "value": 0.416,
+            "interval": [
+              0.327,
+              0.5
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.334,
+            "interval": [
+              0.234,
+              0.428
+            ]
+          }
+        },
+        "spearman": {
+          "all_images": {
+            "value": 0.585,
+            "interval": [
+              0.534,
+              0.631
+            ]
+          },
+          "funny_images": {
+            "value": 0.406,
+            "interval": [
+              0.312,
+              0.493
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.342,
+            "interval": [
+              0.243,
+              0.434
+            ]
+          }
+        }
+      },
+      "range_restriction": {
+        "funny_images": {
+          "observed_r": {
+            "value": 0.416,
+            "interval": [
+              0.327,
+              0.5
+            ]
+          },
+          "expected_r": {
+            "value": 0.46,
+            "interval": [
+              0.412,
+              0.505
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.043,
+            "interval": [
+              -0.118,
+              0.029
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.161,
+            "interval": [
+              0.088,
+              0.24
+            ]
+          },
+          "drop_expected": {
+            "value": 0.118,
+            "interval": [
+              0.093,
+              0.146
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.732,
+            "interval": [
+              0.491,
+              1.31
+            ]
+          }
+        },
+        "not_funny_images": {
+          "observed_r": {
+            "value": 0.334,
+            "interval": [
+              0.234,
+              0.428
+            ]
+          },
+          "expected_r": {
+            "value": 0.534,
+            "interval": [
+              0.488,
+              0.578
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.2,
+            "interval": [
+              -0.27,
+              -0.133
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.244,
+            "interval": [
+              0.173,
+              0.32
+            ]
+          },
+          "drop_expected": {
+            "value": 0.044,
+            "interval": [
+              0.024,
+              0.064
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.179,
+            "interval": [
+              0.109,
+              0.271
+            ]
+          }
+        },
+        "unedited_images": {
+          "observed_r": {
+            "value": 0.429,
+            "interval": [
+              0.347,
+              0.505
+            ]
+          },
+          "expected_r": {
+            "value": 0.477,
+            "interval": [
+              0.429,
+              0.523
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.048,
+            "interval": [
+              -0.114,
+              0.016
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.148,
+            "interval": [
+              0.082,
+              0.219
+            ]
+          },
+          "drop_expected": {
+            "value": 0.1,
+            "interval": [
+              0.076,
+              0.127
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.675,
+            "interval": [
+              0.458,
+              1.191
+            ]
+          }
+        },
+        "edited_images": {
+          "observed_r": {
+            "value": 0.346,
+            "interval": [
+              0.239,
+              0.444
+            ]
+          },
+          "expected_r": {
+            "value": 0.534,
+            "interval": [
+              0.487,
+              0.579
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.187,
+            "interval": [
+              -0.264,
+              -0.116
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.231,
+            "interval": [
+              0.155,
+              0.313
+            ]
+          },
+          "drop_expected": {
+            "value": 0.044,
+            "interval": [
+              0.025,
+              0.065
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.19,
+            "interval": [
+              0.114,
+              0.296
+            ]
+          }
+        }
+      },
+      "shuffle_test": {
+        "funny": {
+          "observed": 0.416,
+          "null_mean": 0.459,
+          "null_95_range": [
+            0.38,
+            0.53
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.1352,
+          "p_two_sided": 0.2706
+        },
+        "not_funny": {
+          "observed": 0.334,
+          "null_mean": 0.534,
+          "null_95_range": [
+            0.466,
+            0.598
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "unedited": {
+          "observed": 0.429,
+          "null_mean": 0.477,
+          "null_95_range": [
+            0.406,
+            0.545
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0941,
+          "p_two_sided": 0.1884
+        },
+        "edited": {
+          "observed": 0.346,
+          "null_mean": 0.534,
+          "null_95_range": [
+            0.463,
+            0.599
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "funny_spearman": {
+          "observed": 0.406,
+          "null_mean": 0.428,
+          "null_95_range": [
+            0.348,
+            0.507
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.2864,
+          "p_two_sided": 0.5729
+        }
+      },
+      "step_at_label": {
+        "step_in_rating_points": {
+          "value": 1.267,
+          "interval": [
+            1.025,
+            1.505
+          ]
+        },
+        "step_in_run_sds": {
+          "value": 0.713,
+          "interval": [
+            0.582,
+            0.845
+          ]
+        },
+        "step_as_share_of_gap_between_groups": {
+          "value": 0.624,
+          "interval": [
+            0.535,
+            0.704
+          ]
+        },
+        "run_sd": 1.778,
+        "gap_between_group_means": {
+          "value": 2.031,
+          "interval": [
+            1.841,
+            2.221
+          ]
+        },
+        "mean_rating": {
+          "funny": 4.89,
+          "not_funny": 2.86
+        },
+        "share_rated_2_or_less": {
+          "funny": 0.04,
+          "not_funny": 0.384
+        },
+        "slope_all_images": {
+          "value": 0.543,
+          "interval": [
+            0.494,
+            0.593
+          ]
+        },
+        "slope_inside_groups_pooled": {
+          "value": 0.349,
+          "interval": [
+            0.285,
+            0.412
+          ]
+        },
+        "slope_funny_images": {
+          "value": 0.458,
+          "interval": [
+            0.352,
+            0.564
+          ]
+        },
+        "slope_not_funny_images": {
+          "value": 0.277,
+          "interval": [
+            0.194,
+            0.357
+          ]
+        },
+        "slope_funny_minus_not_funny": {
+          "value": 0.181,
+          "interval": [
+            0.049,
+            0.314
+          ]
+        },
+        "slope_between_groups": {
+          "value": 0.929,
+          "interval": [
+            0.835,
+            1.034
+          ]
+        },
+        "slope_funny_over_slope_all": {
+          "value": 0.842,
+          "interval": [
+            0.667,
+            1.011
+          ]
+        },
+        "slope_not_funny_over_slope_all": {
+          "value": 0.51,
+          "interval": [
+            0.375,
+            0.628
+          ]
+        },
+        "slope_funny_over_slope_between": {
+          "value": 0.493,
+          "interval": [
+            0.368,
+            0.635
+          ]
+        },
+        "slope_not_funny_over_slope_between": {
+          "value": 0.298,
+          "interval": [
+            0.207,
+            0.393
+          ]
+        },
+        "step_with_cubic_in_peoples_rating": {
+          "value": 1.259,
+          "interval": [
+            1.012,
+            1.499
+          ]
+        },
+        "with_edited_copy_term": {
+          "step": {
+            "value": 0.815,
+            "interval": [
+              0.486,
+              1.149
+            ]
+          },
+          "edited_copy_term": {
+            "value": -0.623,
+            "interval": [
+              -0.941,
+              -0.302
+            ]
+          }
+        },
+        "cross_validated_10_fold_over_scenes": {
+          "r2_line": {
+            "value": 0.333,
+            "interval": [
+              0.277,
+              0.384
+            ]
+          },
+          "r2_line_plus_step": {
+            "value": 0.416,
+            "interval": [
+              0.364,
+              0.464
+            ]
+          },
+          "r2_gain_from_step": {
+            "value": 0.084,
+            "interval": [
+              0.051,
+              0.116
+            ]
+          }
+        }
+      },
+      "rater_noise": {
+        "straight_line_rater_by_sd_of_one_rating": {
+          "0": {
+            "noise_sd_of_a_mean_rating": 0.0,
+            "reliability_of_mean_ratings": {
+              "all": 1.0,
+              "funny": 1.0,
+              "not_funny": 1.0
+            },
+            "r_among_funny": {
+              "observed": 0.416,
+              "straight_line_rater_formula": 0.46,
+              "straight_line_rater_simulated_mean": 0.458,
+              "simulated_95_range": [
+                0.376,
+                0.538
+              ],
+              "share_of_simulations_at_or_below_observed": 0.15,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.73
+            },
+            "r_among_not_funny": {
+              "observed": 0.334,
+              "straight_line_rater_formula": 0.534,
+              "straight_line_rater_simulated_mean": 0.535,
+              "simulated_95_range": [
+                0.462,
+                0.603
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.18
+            },
+            "step_at_label": {
+              "observed": 1.267,
+              "straight_line_rater_formula": 0.0,
+              "straight_line_rater_simulated_mean": 0.002,
+              "simulated_95_range": [
+                -0.255,
+                0.272
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.0,
+              "share_of_observed_step_expected": 0.0
+            },
+            "r_all_simulated_mean": 0.578
+          },
+          "1": {
+            "noise_sd_of_a_mean_rating": 0.38,
+            "reliability_of_mean_ratings": {
+              "all": 0.96,
+              "funny": 0.93,
+              "not_funny": 0.95
+            },
+            "r_among_funny": {
+              "observed": 0.416,
+              "straight_line_rater_formula": 0.446,
+              "straight_line_rater_simulated_mean": 0.448,
+              "simulated_95_range": [
+                0.368,
+                0.524
+              ],
+              "share_of_simulations_at_or_below_observed": 0.211,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.81
+            },
+            "r_among_not_funny": {
+              "observed": 0.334,
+              "straight_line_rater_formula": 0.53,
+              "straight_line_rater_simulated_mean": 0.53,
+              "simulated_95_range": [
+                0.455,
+                0.596
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.2
+            },
+            "step_at_label": {
+              "observed": 1.267,
+              "straight_line_rater_formula": 0.074,
+              "straight_line_rater_simulated_mean": 0.075,
+              "simulated_95_range": [
+                -0.185,
+                0.337
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.042,
+              "share_of_observed_step_expected": 0.06
+            },
+            "r_all_simulated_mean": 0.578
+          },
+          "1.5": {
+            "noise_sd_of_a_mean_rating": 0.57,
+            "reliability_of_mean_ratings": {
+              "all": 0.91,
+              "funny": 0.83,
+              "not_funny": 0.89
+            },
+            "r_among_funny": {
+              "observed": 0.416,
+              "straight_line_rater_formula": 0.428,
+              "straight_line_rater_simulated_mean": 0.429,
+              "simulated_95_range": [
+                0.35,
+                0.508
+              ],
+              "share_of_simulations_at_or_below_observed": 0.362,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.93
+            },
+            "r_among_not_funny": {
+              "observed": 0.334,
+              "straight_line_rater_formula": 0.525,
+              "straight_line_rater_simulated_mean": 0.524,
+              "simulated_95_range": [
+                0.45,
+                0.592
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.22
+            },
+            "step_at_label": {
+              "observed": 1.267,
+              "straight_line_rater_formula": 0.176,
+              "straight_line_rater_simulated_mean": 0.178,
+              "simulated_95_range": [
+                -0.084,
+                0.44
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.099,
+              "share_of_observed_step_expected": 0.14
+            },
+            "r_all_simulated_mean": 0.578
+          },
+          "2": {
+            "noise_sd_of_a_mean_rating": 0.76,
+            "reliability_of_mean_ratings": {
+              "all": 0.84,
+              "funny": 0.7,
+              "not_funny": 0.8
+            },
+            "r_among_funny": {
+              "observed": 0.416,
+              "straight_line_rater_formula": 0.399,
+              "straight_line_rater_simulated_mean": 0.399,
+              "simulated_95_range": [
+                0.311,
+                0.478
+              ],
+              "share_of_simulations_at_or_below_observed": 0.6675,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.11
+            },
+            "r_among_not_funny": {
+              "observed": 0.334,
+              "straight_line_rater_formula": 0.516,
+              "straight_line_rater_simulated_mean": 0.516,
+              "simulated_95_range": [
+                0.443,
+                0.58
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.25
+            },
+            "step_at_label": {
+              "observed": 1.267,
+              "straight_line_rater_formula": 0.339,
+              "straight_line_rater_simulated_mean": 0.339,
+              "simulated_95_range": [
+                0.085,
+                0.59
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.191,
+              "share_of_observed_step_expected": 0.27
+            },
+            "r_all_simulated_mean": 0.578
+          },
+          "2.5": {
+            "noise_sd_of_a_mean_rating": 0.94,
+            "reliability_of_mean_ratings": {
+              "all": 0.75,
+              "funny": 0.53,
+              "not_funny": 0.69
+            },
+            "r_among_funny": {
+              "observed": 0.416,
+              "straight_line_rater_formula": 0.353,
+              "straight_line_rater_simulated_mean": 0.353,
+              "simulated_95_range": [
+                0.264,
+                0.433
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9315,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.39
+            },
+            "r_among_not_funny": {
+              "observed": 0.334,
+              "straight_line_rater_formula": 0.503,
+              "straight_line_rater_simulated_mean": 0.503,
+              "simulated_95_range": [
+                0.43,
+                0.569
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.31
+            },
+            "step_at_label": {
+              "observed": 1.267,
+              "straight_line_rater_formula": 0.594,
+              "straight_line_rater_simulated_mean": 0.595,
+              "simulated_95_range": [
+                0.338,
+                0.849
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.334,
+              "share_of_observed_step_expected": 0.47
+            },
+            "r_all_simulated_mean": 0.578
+          },
+          "3": {
+            "noise_sd_of_a_mean_rating": 1.13,
+            "reliability_of_mean_ratings": {
+              "all": 0.64,
+              "funny": 0.33,
+              "not_funny": 0.55
+            },
+            "r_among_funny": {
+              "observed": 0.416,
+              "straight_line_rater_formula": 0.274,
+              "straight_line_rater_simulated_mean": 0.273,
+              "simulated_95_range": [
+                0.181,
+                0.364
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9995,
+              "observed_is": "above the simulated range",
+              "share_of_observed_drop_expected": 1.88
+            },
+            "r_among_not_funny": {
+              "observed": 0.334,
+              "straight_line_rater_formula": 0.484,
+              "straight_line_rater_simulated_mean": 0.483,
+              "simulated_95_range": [
+                0.406,
+                0.553
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.39
+            },
+            "step_at_label": {
+              "observed": 1.267,
+              "straight_line_rater_formula": 1.002,
+              "straight_line_rater_simulated_mean": 0.997,
+              "simulated_95_range": [
+                0.754,
+                1.233
+              ],
+              "share_of_simulations_at_or_below_observed": 0.986,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.564,
+              "share_of_observed_step_expected": 0.79
+            },
+            "r_all_simulated_mean": 0.577
+          },
+          "3.25": {
+            "noise_sd_of_a_mean_rating": 1.23,
+            "reliability_of_mean_ratings": {
+              "all": 0.58,
+              "funny": 0.21,
+              "not_funny": 0.47
+            },
+            "r_among_funny": {
+              "observed": 0.416,
+              "straight_line_rater_formula": 0.21,
+              "straight_line_rater_simulated_mean": 0.21,
+              "simulated_95_range": [
+                0.111,
+                0.304
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "share_of_observed_drop_expected": 2.28
+            },
+            "r_among_not_funny": {
+              "observed": 0.334,
+              "straight_line_rater_formula": 0.47,
+              "straight_line_rater_simulated_mean": 0.47,
+              "simulated_95_range": [
+                0.396,
+                0.537
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.44
+            },
+            "step_at_label": {
+              "observed": 1.267,
+              "straight_line_rater_formula": 1.303,
+              "straight_line_rater_simulated_mean": 1.297,
+              "simulated_95_range": [
+                1.063,
+                1.523
+              ],
+              "share_of_simulations_at_or_below_observed": 0.396,
+              "observed_is": "inside the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.733,
+              "share_of_observed_step_expected": 1.03
+            },
+            "r_all_simulated_mean": 0.578
+          }
+        },
+        "sd_of_one_rating_needed": {
+          "to_match_r_among_funny": {
+            "value": 1.73,
+            "interval": [
+              0.0,
+              2.643
+            ]
+          },
+          "to_match_step": {
+            "value": 3.22,
+            "interval": [
+              2.935,
+              3.477
+            ]
+          },
+          "step_minus_r_among_funny": {
+            "value": 1.49,
+            "interval": [
+              0.635,
+              3.28
+            ]
+          }
+        },
+        "noise_sd_of_a_mean_rating_needed": {
+          "to_match_r_among_funny": 0.66,
+          "to_match_step": 1.22
+        }
+      }
+    },
+    "GPT-6.2 Sol": {
+      "correlations": {
+        "pearson": {
+          "all_images": {
+            "value": 0.635,
+            "interval": [
+              0.59,
+              0.678
+            ]
+          },
+          "funny_images": {
+            "value": 0.393,
+            "interval": [
+              0.299,
+              0.482
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.442,
+            "interval": [
+              0.354,
+              0.523
+            ]
+          }
+        },
+        "spearman": {
+          "all_images": {
+            "value": 0.641,
+            "interval": [
+              0.593,
+              0.685
+            ]
+          },
+          "funny_images": {
+            "value": 0.393,
+            "interval": [
+              0.299,
+              0.479
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.448,
+            "interval": [
+              0.356,
+              0.529
+            ]
+          }
+        }
+      },
+      "range_restriction": {
+        "funny_images": {
+          "observed_r": {
+            "value": 0.393,
+            "interval": [
+              0.299,
+              0.482
+            ]
+          },
+          "expected_r": {
+            "value": 0.515,
+            "interval": [
+              0.472,
+              0.557
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.122,
+            "interval": [
+              -0.198,
+              -0.048
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.242,
+            "interval": [
+              0.167,
+              0.323
+            ]
+          },
+          "drop_expected": {
+            "value": 0.12,
+            "interval": [
+              0.095,
+              0.148
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.495,
+            "interval": [
+              0.362,
+              0.723
+            ]
+          }
+        },
+        "not_funny_images": {
+          "observed_r": {
+            "value": 0.442,
+            "interval": [
+              0.354,
+              0.523
+            ]
+          },
+          "expected_r": {
+            "value": 0.592,
+            "interval": [
+              0.548,
+              0.633
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.15,
+            "interval": [
+              -0.214,
+              -0.09
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.193,
+            "interval": [
+              0.13,
+              0.263
+            ]
+          },
+          "drop_expected": {
+            "value": 0.043,
+            "interval": [
+              0.024,
+              0.064
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.224,
+            "interval": [
+              0.135,
+              0.347
+            ]
+          }
+        },
+        "unedited_images": {
+          "observed_r": {
+            "value": 0.407,
+            "interval": [
+              0.316,
+              0.49
+            ]
+          },
+          "expected_r": {
+            "value": 0.534,
+            "interval": [
+              0.49,
+              0.575
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.127,
+            "interval": [
+              -0.196,
+              -0.061
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.228,
+            "interval": [
+              0.16,
+              0.304
+            ]
+          },
+          "drop_expected": {
+            "value": 0.101,
+            "interval": [
+              0.077,
+              0.129
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.444,
+            "interval": [
+              0.327,
+              0.633
+            ]
+          }
+        },
+        "edited_images": {
+          "observed_r": {
+            "value": 0.452,
+            "interval": [
+              0.355,
+              0.54
+            ]
+          },
+          "expected_r": {
+            "value": 0.592,
+            "interval": [
+              0.547,
+              0.635
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.139,
+            "interval": [
+              -0.212,
+              -0.073
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.183,
+            "interval": [
+              0.111,
+              0.263
+            ]
+          },
+          "drop_expected": {
+            "value": 0.044,
+            "interval": [
+              0.025,
+              0.065
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.239,
+            "interval": [
+              0.144,
+              0.384
+            ]
+          }
+        }
+      },
+      "shuffle_test": {
+        "funny": {
+          "observed": 0.393,
+          "null_mean": 0.515,
+          "null_95_range": [
+            0.445,
+            0.58
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0003,
+          "p_two_sided": 0.0008
+        },
+        "not_funny": {
+          "observed": 0.442,
+          "null_mean": 0.592,
+          "null_95_range": [
+            0.532,
+            0.648
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "unedited": {
+          "observed": 0.407,
+          "null_mean": 0.534,
+          "null_95_range": [
+            0.47,
+            0.595
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "edited": {
+          "observed": 0.452,
+          "null_mean": 0.592,
+          "null_95_range": [
+            0.529,
+            0.65
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0001,
+          "p_two_sided": 0.0004
+        },
+        "funny_spearman": {
+          "observed": 0.393,
+          "null_mean": 0.486,
+          "null_95_range": [
+            0.41,
+            0.559
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0081,
+          "p_two_sided": 0.0164
+        }
+      },
+      "step_at_label": {
+        "step_in_rating_points": {
+          "value": 1.51,
+          "interval": [
+            1.285,
+            1.74
+          ]
+        },
+        "step_in_run_sds": {
+          "value": 0.858,
+          "interval": [
+            0.732,
+            0.985
+          ]
+        },
+        "step_as_share_of_gap_between_groups": {
+          "value": 0.657,
+          "interval": [
+            0.583,
+            0.724
+          ]
+        },
+        "run_sd": 1.761,
+        "gap_between_group_means": {
+          "value": 2.298,
+          "interval": [
+            2.119,
+            2.481
+          ]
+        },
+        "mean_rating": {
+          "funny": 5.31,
+          "not_funny": 3.01
+        },
+        "share_rated_2_or_less": {
+          "funny": 0.017,
+          "not_funny": 0.26
+        },
+        "slope_all_images": {
+          "value": 0.592,
+          "interval": [
+            0.546,
+            0.638
+          ]
+        },
+        "slope_inside_groups_pooled": {
+          "value": 0.36,
+          "interval": [
+            0.3,
+            0.421
+          ]
+        },
+        "slope_funny_images": {
+          "value": 0.387,
+          "interval": [
+            0.286,
+            0.49
+          ]
+        },
+        "slope_not_funny_images": {
+          "value": 0.343,
+          "interval": [
+            0.273,
+            0.413
+          ]
+        },
+        "slope_funny_minus_not_funny": {
+          "value": 0.044,
+          "interval": [
+            -0.077,
+            0.169
+          ]
+        },
+        "slope_between_groups": {
+          "value": 1.051,
+          "interval": [
+            0.957,
+            1.158
+          ]
+        },
+        "slope_funny_over_slope_all": {
+          "value": 0.653,
+          "interval": [
+            0.497,
+            0.805
+          ]
+        },
+        "slope_not_funny_over_slope_all": {
+          "value": 0.58,
+          "interval": [
+            0.477,
+            0.674
+          ]
+        },
+        "slope_funny_over_slope_between": {
+          "value": 0.368,
+          "interval": [
+            0.264,
+            0.484
+          ]
+        },
+        "slope_not_funny_over_slope_between": {
+          "value": 0.326,
+          "interval": [
+            0.254,
+            0.405
+          ]
+        },
+        "step_with_cubic_in_peoples_rating": {
+          "value": 1.498,
+          "interval": [
+            1.267,
+            1.729
+          ]
+        },
+        "with_edited_copy_term": {
+          "step": {
+            "value": 0.811,
+            "interval": [
+              0.502,
+              1.123
+            ]
+          },
+          "edited_copy_term": {
+            "value": -0.962,
+            "interval": [
+              -1.272,
+              -0.656
+            ]
+          }
+        },
+        "cross_validated_10_fold_over_scenes": {
+          "r2_line": {
+            "value": 0.402,
+            "interval": [
+              0.344,
+              0.456
+            ]
+          },
+          "r2_line_plus_step": {
+            "value": 0.524,
+            "interval": [
+              0.473,
+              0.571
+            ]
+          },
+          "r2_gain_from_step": {
+            "value": 0.122,
+            "interval": [
+              0.084,
+              0.16
+            ]
+          }
+        }
+      },
+      "rater_noise": {
+        "straight_line_rater_by_sd_of_one_rating": {
+          "0": {
+            "noise_sd_of_a_mean_rating": 0.0,
+            "reliability_of_mean_ratings": {
+              "all": 1.0,
+              "funny": 1.0,
+              "not_funny": 1.0
+            },
+            "r_among_funny": {
+              "observed": 0.393,
+              "straight_line_rater_formula": 0.515,
+              "straight_line_rater_simulated_mean": 0.517,
+              "simulated_95_range": [
+                0.443,
+                0.586
+              ],
+              "share_of_simulations_at_or_below_observed": 0.001,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.5
+            },
+            "r_among_not_funny": {
+              "observed": 0.442,
+              "straight_line_rater_formula": 0.592,
+              "straight_line_rater_simulated_mean": 0.592,
+              "simulated_95_range": [
+                0.526,
+                0.654
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.22
+            },
+            "step_at_label": {
+              "observed": 1.51,
+              "straight_line_rater_formula": 0.0,
+              "straight_line_rater_simulated_mean": -0.001,
+              "simulated_95_range": [
+                -0.252,
+                0.251
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.0,
+              "share_of_observed_step_expected": 0.0
+            },
+            "r_all_simulated_mean": 0.636
+          },
+          "1": {
+            "noise_sd_of_a_mean_rating": 0.38,
+            "reliability_of_mean_ratings": {
+              "all": 0.96,
+              "funny": 0.93,
+              "not_funny": 0.95
+            },
+            "r_among_funny": {
+              "observed": 0.393,
+              "straight_line_rater_formula": 0.502,
+              "straight_line_rater_simulated_mean": 0.501,
+              "simulated_95_range": [
+                0.424,
+                0.573
+              ],
+              "share_of_simulations_at_or_below_observed": 0.003,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.55
+            },
+            "r_among_not_funny": {
+              "observed": 0.442,
+              "straight_line_rater_formula": 0.588,
+              "straight_line_rater_simulated_mean": 0.588,
+              "simulated_95_range": [
+                0.526,
+                0.648
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.25
+            },
+            "step_at_label": {
+              "observed": 1.51,
+              "straight_line_rater_formula": 0.081,
+              "straight_line_rater_simulated_mean": 0.08,
+              "simulated_95_range": [
+                -0.173,
+                0.329
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.046,
+              "share_of_observed_step_expected": 0.05
+            },
+            "r_all_simulated_mean": 0.635
+          },
+          "1.5": {
+            "noise_sd_of_a_mean_rating": 0.57,
+            "reliability_of_mean_ratings": {
+              "all": 0.91,
+              "funny": 0.83,
+              "not_funny": 0.89
+            },
+            "r_among_funny": {
+              "observed": 0.393,
+              "straight_line_rater_formula": 0.483,
+              "straight_line_rater_simulated_mean": 0.483,
+              "simulated_95_range": [
+                0.408,
+                0.555
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0095,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.63
+            },
+            "r_among_not_funny": {
+              "observed": 0.442,
+              "straight_line_rater_formula": 0.582,
+              "straight_line_rater_simulated_mean": 0.583,
+              "simulated_95_range": [
+                0.52,
+                0.64
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.27
+            },
+            "step_at_label": {
+              "observed": 1.51,
+              "straight_line_rater_formula": 0.192,
+              "straight_line_rater_simulated_mean": 0.189,
+              "simulated_95_range": [
+                -0.048,
+                0.425
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.109,
+              "share_of_observed_step_expected": 0.13
+            },
+            "r_all_simulated_mean": 0.635
+          },
+          "2": {
+            "noise_sd_of_a_mean_rating": 0.76,
+            "reliability_of_mean_ratings": {
+              "all": 0.84,
+              "funny": 0.7,
+              "not_funny": 0.8
+            },
+            "r_among_funny": {
+              "observed": 0.393,
+              "straight_line_rater_formula": 0.452,
+              "straight_line_rater_simulated_mean": 0.453,
+              "simulated_95_range": [
+                0.376,
+                0.529
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0635,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.76
+            },
+            "r_among_not_funny": {
+              "observed": 0.442,
+              "straight_line_rater_formula": 0.574,
+              "straight_line_rater_simulated_mean": 0.573,
+              "simulated_95_range": [
+                0.509,
+                0.634
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.32
+            },
+            "step_at_label": {
+              "observed": 1.51,
+              "straight_line_rater_formula": 0.37,
+              "straight_line_rater_simulated_mean": 0.373,
+              "simulated_95_range": [
+                0.13,
+                0.598
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.21,
+              "share_of_observed_step_expected": 0.24
+            },
+            "r_all_simulated_mean": 0.635
+          },
+          "2.5": {
+            "noise_sd_of_a_mean_rating": 0.94,
+            "reliability_of_mean_ratings": {
+              "all": 0.75,
+              "funny": 0.53,
+              "not_funny": 0.69
+            },
+            "r_among_funny": {
+              "observed": 0.393,
+              "straight_line_rater_formula": 0.404,
+              "straight_line_rater_simulated_mean": 0.405,
+              "simulated_95_range": [
+                0.317,
+                0.485
+              ],
+              "share_of_simulations_at_or_below_observed": 0.373,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.96
+            },
+            "r_among_not_funny": {
+              "observed": 0.442,
+              "straight_line_rater_formula": 0.561,
+              "straight_line_rater_simulated_mean": 0.561,
+              "simulated_95_range": [
+                0.5,
+                0.621
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.38
+            },
+            "step_at_label": {
+              "observed": 1.51,
+              "straight_line_rater_formula": 0.647,
+              "straight_line_rater_simulated_mean": 0.647,
+              "simulated_95_range": [
+                0.412,
+                0.866
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.367,
+              "share_of_observed_step_expected": 0.43
+            },
+            "r_all_simulated_mean": 0.636
+          },
+          "3": {
+            "noise_sd_of_a_mean_rating": 1.13,
+            "reliability_of_mean_ratings": {
+              "all": 0.64,
+              "funny": 0.33,
+              "not_funny": 0.55
+            },
+            "r_among_funny": {
+              "observed": 0.393,
+              "straight_line_rater_formula": 0.322,
+              "straight_line_rater_simulated_mean": 0.321,
+              "simulated_95_range": [
+                0.231,
+                0.413
+              ],
+              "share_of_simulations_at_or_below_observed": 0.942,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.29
+            },
+            "r_among_not_funny": {
+              "observed": 0.442,
+              "straight_line_rater_formula": 0.543,
+              "straight_line_rater_simulated_mean": 0.542,
+              "simulated_95_range": [
+                0.477,
+                0.607
+              ],
+              "share_of_simulations_at_or_below_observed": 0.002,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.48
+            },
+            "step_at_label": {
+              "observed": 1.51,
+              "straight_line_rater_formula": 1.091,
+              "straight_line_rater_simulated_mean": 1.09,
+              "simulated_95_range": [
+                0.878,
+                1.311
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.62,
+              "share_of_observed_step_expected": 0.72
+            },
+            "r_all_simulated_mean": 0.635
+          },
+          "3.25": {
+            "noise_sd_of_a_mean_rating": 1.23,
+            "reliability_of_mean_ratings": {
+              "all": 0.58,
+              "funny": 0.21,
+              "not_funny": 0.47
+            },
+            "r_among_funny": {
+              "observed": 0.393,
+              "straight_line_rater_formula": 0.256,
+              "straight_line_rater_simulated_mean": 0.255,
+              "simulated_95_range": [
+                0.162,
+                0.346
+              ],
+              "share_of_simulations_at_or_below_observed": 0.999,
+              "observed_is": "above the simulated range",
+              "share_of_observed_drop_expected": 1.57
+            },
+            "r_among_not_funny": {
+              "observed": 0.442,
+              "straight_line_rater_formula": 0.531,
+              "straight_line_rater_simulated_mean": 0.532,
+              "simulated_95_range": [
+                0.459,
+                0.595
+              ],
+              "share_of_simulations_at_or_below_observed": 0.006,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.54
+            },
+            "step_at_label": {
+              "observed": 1.51,
+              "straight_line_rater_formula": 1.419,
+              "straight_line_rater_simulated_mean": 1.415,
+              "simulated_95_range": [
+                1.231,
+                1.609
+              ],
+              "share_of_simulations_at_or_below_observed": 0.8395,
+              "observed_is": "inside the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.806,
+              "share_of_observed_step_expected": 0.94
+            },
+            "r_all_simulated_mean": 0.636
+          }
+        },
+        "sd_of_one_rating_needed": {
+          "to_match_r_among_funny": {
+            "value": 2.58,
+            "interval": [
+              1.711,
+              3.162
+            ]
+          },
+          "to_match_step": {
+            "value": 3.31,
+            "interval": [
+              3.055,
+              3.542
+            ]
+          },
+          "step_minus_r_among_funny": {
+            "value": 0.72,
+            "interval": [
+              0.224,
+              1.536
+            ]
+          }
+        },
+        "noise_sd_of_a_mean_rating_needed": {
+          "to_match_r_among_funny": 0.98,
+          "to_match_step": 1.25
+        }
+      }
+    },
+    "Claude Opus 5.5": {
+      "correlations": {
+        "pearson": {
+          "all_images": {
+            "value": 0.672,
+            "interval": [
+              0.631,
+              0.711
+            ]
+          },
+          "funny_images": {
+            "value": 0.444,
+            "interval": [
+              0.354,
+              0.526
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.475,
+            "interval": [
+              0.39,
+              0.554
+            ]
+          }
+        },
+        "spearman": {
+          "all_images": {
+            "value": 0.675,
+            "interval": [
+              0.63,
+              0.715
+            ]
+          },
+          "funny_images": {
+            "value": 0.431,
+            "interval": [
+              0.34,
+              0.513
+            ]
+          },
+          "not_funny_images": {
+            "value": 0.482,
+            "interval": [
+              0.394,
+              0.561
+            ]
+          }
+        }
+      },
+      "range_restriction": {
+        "funny_images": {
+          "observed_r": {
+            "value": 0.444,
+            "interval": [
+              0.354,
+              0.526
+            ]
+          },
+          "expected_r": {
+            "value": 0.553,
+            "interval": [
+              0.509,
+              0.595
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.11,
+            "interval": [
+              -0.181,
+              -0.041
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.229,
+            "interval": [
+              0.157,
+              0.307
+            ]
+          },
+          "drop_expected": {
+            "value": 0.119,
+            "interval": [
+              0.094,
+              0.147
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.521,
+            "interval": [
+              0.386,
+              0.748
+            ]
+          }
+        },
+        "not_funny_images": {
+          "observed_r": {
+            "value": 0.475,
+            "interval": [
+              0.39,
+              0.554
+            ]
+          },
+          "expected_r": {
+            "value": 0.63,
+            "interval": [
+              0.589,
+              0.668
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.155,
+            "interval": [
+              -0.215,
+              -0.098
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.198,
+            "interval": [
+              0.135,
+              0.264
+            ]
+          },
+          "drop_expected": {
+            "value": 0.043,
+            "interval": [
+              0.024,
+              0.062
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.215,
+            "interval": [
+              0.132,
+              0.327
+            ]
+          }
+        },
+        "unedited_images": {
+          "observed_r": {
+            "value": 0.448,
+            "interval": [
+              0.362,
+              0.525
+            ]
+          },
+          "expected_r": {
+            "value": 0.572,
+            "interval": [
+              0.529,
+              0.611
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.124,
+            "interval": [
+              -0.189,
+              -0.065
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.225,
+            "interval": [
+              0.159,
+              0.299
+            ]
+          },
+          "drop_expected": {
+            "value": 0.1,
+            "interval": [
+              0.076,
+              0.127
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.447,
+            "interval": [
+              0.335,
+              0.617
+            ]
+          }
+        },
+        "edited_images": {
+          "observed_r": {
+            "value": 0.49,
+            "interval": [
+              0.393,
+              0.576
+            ]
+          },
+          "expected_r": {
+            "value": 0.629,
+            "interval": [
+              0.588,
+              0.669
+            ]
+          },
+          "observed_minus_expected": {
+            "value": -0.14,
+            "interval": [
+              -0.211,
+              -0.074
+            ]
+          },
+          "drop_from_all_images": {
+            "value": 0.182,
+            "interval": [
+              0.111,
+              0.261
+            ]
+          },
+          "drop_expected": {
+            "value": 0.043,
+            "interval": [
+              0.025,
+              0.064
+            ]
+          },
+          "share_of_drop_expected": {
+            "value": 0.235,
+            "interval": [
+              0.145,
+              0.374
+            ]
+          }
+        }
+      },
+      "shuffle_test": {
+        "funny": {
+          "observed": 0.444,
+          "null_mean": 0.553,
+          "null_95_range": [
+            0.486,
+            0.613
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0003,
+          "p_two_sided": 0.0008
+        },
+        "not_funny": {
+          "observed": 0.475,
+          "null_mean": 0.63,
+          "null_95_range": [
+            0.576,
+            0.681
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "unedited": {
+          "observed": 0.448,
+          "null_mean": 0.572,
+          "null_95_range": [
+            0.511,
+            0.629
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "edited": {
+          "observed": 0.49,
+          "null_mean": 0.63,
+          "null_95_range": [
+            0.573,
+            0.682
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0,
+          "p_two_sided": 0.0002
+        },
+        "funny_spearman": {
+          "observed": 0.431,
+          "null_mean": 0.525,
+          "null_95_range": [
+            0.453,
+            0.591
+          ],
+          "share_of_shuffles_at_or_below_observed": 0.0066,
+          "p_two_sided": 0.0134
+        }
+      },
+      "step_at_label": {
+        "step_in_rating_points": {
+          "value": 1.787,
+          "interval": [
+            1.558,
+            2.015
+          ]
+        },
+        "step_in_run_sds": {
+          "value": 0.94,
+          "interval": [
+            0.824,
+            1.053
+          ]
+        },
+        "step_as_share_of_gap_between_groups": {
+          "value": 0.67,
+          "interval": [
+            0.607,
+            0.728
+          ]
+        },
+        "run_sd": 1.902,
+        "gap_between_group_means": {
+          "value": 2.668,
+          "interval": [
+            2.477,
+            2.859
+          ]
+        },
+        "mean_rating": {
+          "funny": 5.84,
+          "not_funny": 3.17
+        },
+        "share_rated_2_or_less": {
+          "funny": 0.009,
+          "not_funny": 0.249
+        },
+        "slope_all_images": {
+          "value": 0.676,
+          "interval": [
+            0.63,
+            0.723
+          ]
+        },
+        "slope_inside_groups_pooled": {
+          "value": 0.403,
+          "interval": [
+            0.344,
+            0.461
+          ]
+        },
+        "slope_funny_images": {
+          "value": 0.437,
+          "interval": [
+            0.34,
+            0.534
+          ]
+        },
+        "slope_not_funny_images": {
+          "value": 0.38,
+          "interval": [
+            0.308,
+            0.451
+          ]
+        },
+        "slope_funny_minus_not_funny": {
+          "value": 0.057,
+          "interval": [
+            -0.06,
+            0.175
+          ]
+        },
+        "slope_between_groups": {
+          "value": 1.22,
+          "interval": [
+            1.118,
+            1.337
+          ]
+        },
+        "slope_funny_over_slope_all": {
+          "value": 0.646,
+          "interval": [
+            0.513,
+            0.774
+          ]
+        },
+        "slope_not_funny_over_slope_all": {
+          "value": 0.562,
+          "interval": [
+            0.47,
+            0.647
+          ]
+        },
+        "slope_funny_over_slope_between": {
+          "value": 0.358,
+          "interval": [
+            0.271,
+            0.452
+          ]
+        },
+        "slope_not_funny_over_slope_between": {
+          "value": 0.311,
+          "interval": [
+            0.247,
+            0.381
+          ]
+        },
+        "step_with_cubic_in_peoples_rating": {
+          "value": 1.78,
+          "interval": [
+            1.547,
+            2.013
+          ]
+        },
+        "with_edited_copy_term": {
+          "step": {
+            "value": 0.819,
+            "interval": [
+              0.521,
+              1.116
+            ]
+          },
+          "edited_copy_term": {
+            "value": -1.333,
+            "interval": [
+              -1.623,
+              -1.033
+            ]
+          }
+        },
+        "cross_validated_10_fold_over_scenes": {
+          "r2_line": {
+            "value": 0.451,
+            "interval": [
+              0.395,
+              0.503
+            ]
+          },
+          "r2_line_plus_step": {
+            "value": 0.597,
+            "interval": [
+              0.549,
+              0.642
+            ]
+          },
+          "r2_gain_from_step": {
+            "value": 0.146,
+            "interval": [
+              0.107,
+              0.185
+            ]
+          }
+        }
+      },
+      "rater_noise": {
+        "straight_line_rater_by_sd_of_one_rating": {
+          "0": {
+            "noise_sd_of_a_mean_rating": 0.0,
+            "reliability_of_mean_ratings": {
+              "all": 1.0,
+              "funny": 1.0,
+              "not_funny": 1.0
+            },
+            "r_among_funny": {
+              "observed": 0.444,
+              "straight_line_rater_formula": 0.553,
+              "straight_line_rater_simulated_mean": 0.554,
+              "simulated_95_range": [
+                0.483,
+                0.619
+              ],
+              "share_of_simulations_at_or_below_observed": 0.002,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.52
+            },
+            "r_among_not_funny": {
+              "observed": 0.475,
+              "straight_line_rater_formula": 0.63,
+              "straight_line_rater_simulated_mean": 0.63,
+              "simulated_95_range": [
+                0.57,
+                0.685
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.22
+            },
+            "step_at_label": {
+              "observed": 1.787,
+              "straight_line_rater_formula": 0.0,
+              "straight_line_rater_simulated_mean": 0.002,
+              "simulated_95_range": [
+                -0.242,
+                0.259
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.0,
+              "share_of_observed_step_expected": 0.0
+            },
+            "r_all_simulated_mean": 0.673
+          },
+          "1": {
+            "noise_sd_of_a_mean_rating": 0.38,
+            "reliability_of_mean_ratings": {
+              "all": 0.96,
+              "funny": 0.93,
+              "not_funny": 0.95
+            },
+            "r_among_funny": {
+              "observed": 0.444,
+              "straight_line_rater_formula": 0.539,
+              "straight_line_rater_simulated_mean": 0.54,
+              "simulated_95_range": [
+                0.469,
+                0.603
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0015,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.58
+            },
+            "r_among_not_funny": {
+              "observed": 0.475,
+              "straight_line_rater_formula": 0.626,
+              "straight_line_rater_simulated_mean": 0.626,
+              "simulated_95_range": [
+                0.566,
+                0.68
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.24
+            },
+            "step_at_label": {
+              "observed": 1.787,
+              "straight_line_rater_formula": 0.092,
+              "straight_line_rater_simulated_mean": 0.093,
+              "simulated_95_range": [
+                -0.169,
+                0.342
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.049,
+              "share_of_observed_step_expected": 0.05
+            },
+            "r_all_simulated_mean": 0.673
+          },
+          "1.5": {
+            "noise_sd_of_a_mean_rating": 0.57,
+            "reliability_of_mean_ratings": {
+              "all": 0.91,
+              "funny": 0.83,
+              "not_funny": 0.89
+            },
+            "r_among_funny": {
+              "observed": 0.444,
+              "straight_line_rater_formula": 0.52,
+              "straight_line_rater_simulated_mean": 0.52,
+              "simulated_95_range": [
+                0.451,
+                0.589
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0155,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.67
+            },
+            "r_among_not_funny": {
+              "observed": 0.475,
+              "straight_line_rater_formula": 0.62,
+              "straight_line_rater_simulated_mean": 0.62,
+              "simulated_95_range": [
+                0.563,
+                0.674
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.26
+            },
+            "step_at_label": {
+              "observed": 1.787,
+              "straight_line_rater_formula": 0.219,
+              "straight_line_rater_simulated_mean": 0.216,
+              "simulated_95_range": [
+                -0.027,
+                0.458
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.115,
+              "share_of_observed_step_expected": 0.12
+            },
+            "r_all_simulated_mean": 0.672
+          },
+          "2": {
+            "noise_sd_of_a_mean_rating": 0.76,
+            "reliability_of_mean_ratings": {
+              "all": 0.84,
+              "funny": 0.7,
+              "not_funny": 0.8
+            },
+            "r_among_funny": {
+              "observed": 0.444,
+              "straight_line_rater_formula": 0.49,
+              "straight_line_rater_simulated_mean": 0.49,
+              "simulated_95_range": [
+                0.418,
+                0.562
+              ],
+              "share_of_simulations_at_or_below_observed": 0.1015,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 0.8
+            },
+            "r_among_not_funny": {
+              "observed": 0.475,
+              "straight_line_rater_formula": 0.612,
+              "straight_line_rater_simulated_mean": 0.613,
+              "simulated_95_range": [
+                0.554,
+                0.67
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.3
+            },
+            "step_at_label": {
+              "observed": 1.787,
+              "straight_line_rater_formula": 0.423,
+              "straight_line_rater_simulated_mean": 0.417,
+              "simulated_95_range": [
+                0.169,
+                0.646
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.222,
+              "share_of_observed_step_expected": 0.24
+            },
+            "r_all_simulated_mean": 0.673
+          },
+          "2.5": {
+            "noise_sd_of_a_mean_rating": 0.94,
+            "reliability_of_mean_ratings": {
+              "all": 0.75,
+              "funny": 0.53,
+              "not_funny": 0.69
+            },
+            "r_among_funny": {
+              "observed": 0.444,
+              "straight_line_rater_formula": 0.441,
+              "straight_line_rater_simulated_mean": 0.441,
+              "simulated_95_range": [
+                0.364,
+                0.515
+              ],
+              "share_of_simulations_at_or_below_observed": 0.514,
+              "observed_is": "inside the simulated range",
+              "share_of_observed_drop_expected": 1.01
+            },
+            "r_among_not_funny": {
+              "observed": 0.475,
+              "straight_line_rater_formula": 0.6,
+              "straight_line_rater_simulated_mean": 0.6,
+              "simulated_95_range": [
+                0.542,
+                0.656
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.36
+            },
+            "step_at_label": {
+              "observed": 1.787,
+              "straight_line_rater_formula": 0.739,
+              "straight_line_rater_simulated_mean": 0.744,
+              "simulated_95_range": [
+                0.51,
+                0.973
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.389,
+              "share_of_observed_step_expected": 0.41
+            },
+            "r_all_simulated_mean": 0.672
+          },
+          "3": {
+            "noise_sd_of_a_mean_rating": 1.13,
+            "reliability_of_mean_ratings": {
+              "all": 0.64,
+              "funny": 0.33,
+              "not_funny": 0.55
+            },
+            "r_among_funny": {
+              "observed": 0.444,
+              "straight_line_rater_formula": 0.36,
+              "straight_line_rater_simulated_mean": 0.36,
+              "simulated_95_range": [
+                0.275,
+                0.437
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9825,
+              "observed_is": "above the simulated range",
+              "share_of_observed_drop_expected": 1.37
+            },
+            "r_among_not_funny": {
+              "observed": 0.475,
+              "straight_line_rater_formula": 0.584,
+              "straight_line_rater_simulated_mean": 0.584,
+              "simulated_95_range": [
+                0.522,
+                0.642
+              ],
+              "share_of_simulations_at_or_below_observed": 0.0015,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.45
+            },
+            "step_at_label": {
+              "observed": 1.787,
+              "straight_line_rater_formula": 1.247,
+              "straight_line_rater_simulated_mean": 1.244,
+              "simulated_95_range": [
+                1.028,
+                1.454
+              ],
+              "share_of_simulations_at_or_below_observed": 1.0,
+              "observed_is": "above the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.656,
+              "share_of_observed_step_expected": 0.7
+            },
+            "r_all_simulated_mean": 0.673
+          },
+          "3.25": {
+            "noise_sd_of_a_mean_rating": 1.23,
+            "reliability_of_mean_ratings": {
+              "all": 0.58,
+              "funny": 0.21,
+              "not_funny": 0.47
+            },
+            "r_among_funny": {
+              "observed": 0.444,
+              "straight_line_rater_formula": 0.294,
+              "straight_line_rater_simulated_mean": 0.295,
+              "simulated_95_range": [
+                0.206,
+                0.383
+              ],
+              "share_of_simulations_at_or_below_observed": 0.9995,
+              "observed_is": "above the simulated range",
+              "share_of_observed_drop_expected": 1.65
+            },
+            "r_among_not_funny": {
+              "observed": 0.475,
+              "straight_line_rater_formula": 0.574,
+              "straight_line_rater_simulated_mean": 0.573,
+              "simulated_95_range": [
+                0.511,
+                0.63
+              ],
+              "share_of_simulations_at_or_below_observed": 0.002,
+              "observed_is": "below the simulated range",
+              "share_of_observed_drop_expected": 0.5
+            },
+            "step_at_label": {
+              "observed": 1.787,
+              "straight_line_rater_formula": 1.622,
+              "straight_line_rater_simulated_mean": 1.618,
+              "simulated_95_range": [
+                1.416,
+                1.797
+              ],
+              "share_of_simulations_at_or_below_observed": 0.966,
+              "observed_is": "inside the simulated range",
+              "straight_line_rater_formula_in_run_sds": 0.853,
+              "share_of_observed_step_expected": 0.91
+            },
+            "r_all_simulated_mean": 0.673
+          }
+        },
+        "sd_of_one_rating_needed": {
+          "to_match_r_among_funny": {
+            "value": 2.48,
+            "interval": [
+              1.623,
+              3.057
+            ]
+          },
+          "to_match_step": {
+            "value": 3.34,
+            "interval": [
+              3.115,
+              3.551
+            ]
+          },
+          "step_minus_r_among_funny": {
+            "value": 0.86,
+            "interval": [
+              0.329,
+              1.707
+            ]
+          }
+        },
+        "noise_sd_of_a_mean_rating_needed": {
+          "to_match_r_among_funny": 0.94,
+          "to_match_step": 1.26
+        }
+      }
+    }
+  },
+  "frontier_average_minus_ridge_average": {
+    "observed_minus_expected_funny": {
+      "value": 0.034,
+      "interval": [
+        -0.04,
+        0.108
+      ]
+    },
+    "observed_minus_expected_not": {
+      "value": -0.132,
+      "interval": [
+        -0.185,
+        -0.08
+      ]
+    },
+    "observed_minus_expected_unedited": {
+      "value": 0.07,
+      "interval": [
+        0.0,
+        0.137
+      ]
+    },
+    "observed_minus_expected_edited": {
+      "value": -0.115,
+      "interval": [
+        -0.172,
+        -0.057
+      ]
+    },
+    "step_in_run_sds": {
+      "value": 0.431,
+      "interval": [
+        0.318,
+        0.547
+      ]
+    },
+    "step_share_of_gap": {
+      "value": 0.199,
+      "interval": [
+        0.107,
+        0.301
+      ]
+    },
+    "slope_funny_over_all": {
+      "value": 0.052,
+      "interval": [
+        -0.13,
+        0.24
+      ]
+    },
+    "slope_not_over_all": {
+      "value": -0.309,
+      "interval": [
+        -0.411,
+        -0.208
+      ]
+    },
+    "slope_funny_over_between": {
+      "value": -0.061,
+      "interval": [
+        -0.219,
+        0.092
+      ]
+    },
+    "slope_not_over_between": {
+      "value": -0.292,
+      "interval": [
+        -0.407,
+        -0.191
+      ]
+    }
+  },
+  "rater_noise_background": {
+    "paper_human_rmse": {
+      "paper_value": 2.72,
+      "source": "HumorDB paper, Table 3, row 'Humans', testAllSet RMSE 2.72 +/- 0.88",
+      "how_it_was_computed": "UNKNOWN (not described in the paper); the authors' code or a note from them would settle it",
+      "reading_used_here": "the root-mean-square gap between one person's rating and the image's mean rating",
+      "sd_of_one_rating_if_the_mean_leaves_that_person_out": 2.52,
+      "sd_of_one_rating_if_the_mean_includes_that_person": 2.94,
+      "raters_assumed": 7,
+      "reliability_of_mean_ratings_at_the_lower_sd": {
+        "noise_sd_of_a_mean_rating": 0.95,
+        "all": 0.75,
+        "funny": 0.53,
+        "not_funny": 0.68
+      },
+      "reliability_of_mean_ratings_at_the_higher_sd": {
+        "noise_sd_of_a_mean_rating": 1.11,
+        "all": 0.66,
+        "funny": 0.35,
+        "not_funny": 0.57
+      },
+      "noise_sd_of_a_mean_rating_if_5_ratings_per_image": [
+        1.09,
+        1.36
+      ]
+    },
+    "paper_in_lab_check": {
+      "paper_value": 0.72,
+      "source": "HumorDB paper, appendix section 12: correlation between in-lab and online mean ratings, 400 images, at least 5 in-lab ratings per image",
+      "sd_of_one_rating_if_both_sets_are_equally_reliable": 2.65,
+      "assumes": "both sets of means have the same reliability, the 400 images are as spread out as the test images, and all disagreement is rater noise (all UNKNOWN)"
+    },
+    "ratings_behind_each_mean": {
+      "what": "lowest-terms denominator of each released mean rating; a denominator of 5 needs 5, 10, ... ratings",
+      "images_by_denominator": {
+        "1": 147,
+        "2": 35,
+        "3": 70,
+        "4": 18,
+        "5": 214,
+        "6": 32,
+        "7": 94,
+        "8": 44,
+        "9": 11,
+        "10": 27,
+        "11": 1,
+        "13": 8,
+        "16": 3,
+        "17": 2
+      },
+      "images_whose_mean_cannot_come_from_6_7_or_8_ratings": 266,
+      "of_them_funny": 115,
+      "of_them_not_funny": 151,
+      "images_with_denominator_5": {
+        "funny": 82,
+        "not_funny": 132
+      }
+    },
+    "ceiling_from_the_best_run": {
+      "best_run_among_funny": "Claude Opus 5.5",
+      "its_r_among_funny": 0.444,
+      "largest_noise_sd_of_a_mean_rating": 1.24,
+      "largest_sd_of_one_rating": 3.28,
+      "raters_assumed": 7
+    }
+  },
+  "validation_split_replication": {
+    "run": "SigLIP 2 + ridge",
+    "images": {
+      "all": 703,
+      "funny": 351,
+      "not_funny": 352,
+      "scenes": 430
+    },
+    "note": "the ridge penalty was chosen on these images; intervals from 10,000 resamples of validation scenes (seed 241)",
+    "r_all_images": {
+      "value": 0.516,
+      "interval": [
+        0.464,
+        0.566
+      ]
+    },
+    "r_funny_images": {
+      "value": 0.295,
+      "interval": [
+        0.195,
+        0.389
+      ]
+    },
+    "expected_r_funny_images": {
+      "value": 0.419,
+      "interval": [
+        0.376,
+        0.462
+      ]
+    },
+    "observed_minus_expected_funny": {
+      "value": -0.124,
+      "interval": [
+        -0.204,
+        -0.049
+      ]
+    },
+    "r_not_funny_images": {
+      "value": 0.368,
+      "interval": [
+        0.282,
+        0.45
+      ]
+    },
+    "expected_r_not_funny_images": {
+      "value": 0.475,
+      "interval": [
+        0.425,
+        0.524
+      ]
+    },
+    "observed_minus_expected_not_funny": {
+      "value": -0.107,
+      "interval": [
+        -0.17,
+        -0.045
+      ]
+    },
+    "step_in_rating_points": {
+      "value": 0.454,
+      "interval": [
+        0.361,
+        0.544
+      ]
+    }
+  },
+  "people_reference": {
+    "what": "sum of the 8 entries of the released comparison_ratings column (each +1, 0 or -1 against one anchor image), -8 to 8",
+    "how_each_entry_was_made": "UNKNOWN (one vote or a majority, and what 0 means, are not described in the paper); the dataset card or the authors' code would settle it",
+    "correlation_of_each_anchor_column_with_peoples_rating": {
+      "M319.jpg": 0.329,
+      "M37.jpg": 0.399,
+      "O1058.jpg": 0.397,
+      "M637.jpg": 0.496,
+      "O1709.jpg": 0.418,
+      "O1360.jpg": 0.376,
+      "O1748.jpg": 0.331,
+      "O8.jpg": 0.318
+    },
+    "anchors_that_are_test_images": [
+      "M37.jpg",
+      "M637.jpg"
+    ],
+    "correlation_with_funny_label": 0.717,
+    "peoples_rating_correlation_with_funny_label": 0.579,
+    "correlations": {
+      "pearson": {
+        "all_images": {
+          "value": 0.621,
+          "interval": [
+            0.576,
+            0.664
+          ]
+        },
+        "funny_images": {
+          "value": 0.341,
+          "interval": [
+            0.251,
+            0.43
+          ]
+        },
+        "not_funny_images": {
+          "value": 0.387,
+          "interval": [
+            0.295,
+            0.473
+          ]
+        }
+      },
+      "spearman": {
+        "all_images": {
+          "value": 0.63,
+          "interval": [
+            0.583,
+            0.675
+          ]
+        },
+        "funny_images": {
+          "value": 0.352,
+          "interval": [
+            0.256,
+            0.444
+          ]
+        },
+        "not_funny_images": {
+          "value": 0.374,
+          "interval": [
+            0.28,
+            0.464
+          ]
+        }
+      }
+    },
+    "range_restriction": {
+      "funny_images": {
+        "observed_r": {
+          "value": 0.341,
+          "interval": [
+            0.251,
+            0.43
+          ]
+        },
+        "expected_r": {
+          "value": 0.501,
+          "interval": [
+            0.459,
+            0.543
+          ]
+        },
+        "observed_minus_expected": {
+          "value": -0.16,
+          "interval": [
+            -0.231,
+            -0.09
+          ]
+        },
+        "drop_from_all_images": {
+          "value": 0.28,
+          "interval": [
+            0.206,
+            0.356
+          ]
+        },
+        "drop_expected": {
+          "value": 0.12,
+          "interval": [
+            0.095,
+            0.148
+          ]
+        },
+        "share_of_drop_expected": {
+          "value": 0.428,
+          "interval": [
+            0.326,
+            0.587
+          ]
+        }
+      },
+      "not_funny_images": {
+        "observed_r": {
+          "value": 0.387,
+          "interval": [
+            0.295,
+            0.473
+          ]
+        },
+        "expected_r": {
+          "value": 0.577,
+          "interval": [
+            0.535,
+            0.618
+          ]
+        },
+        "observed_minus_expected": {
+          "value": -0.191,
+          "interval": [
+            -0.259,
+            -0.128
+          ]
+        },
+        "drop_from_all_images": {
+          "value": 0.234,
+          "interval": [
+            0.166,
+            0.31
+          ]
+        },
+        "drop_expected": {
+          "value": 0.044,
+          "interval": [
+            0.024,
+            0.064
+          ]
+        },
+        "share_of_drop_expected": {
+          "value": 0.186,
+          "interval": [
+            0.115,
+            0.274
+          ]
+        }
+      },
+      "unedited_images": {
+        "observed_r": {
+          "value": 0.409,
+          "interval": [
+            0.319,
+            0.494
+          ]
+        },
+        "expected_r": {
+          "value": 0.52,
+          "interval": [
+            0.478,
+            0.561
+          ]
+        },
+        "observed_minus_expected": {
+          "value": -0.111,
+          "interval": [
+            -0.176,
+            -0.047
+          ]
+        },
+        "drop_from_all_images": {
+          "value": 0.212,
+          "interval": [
+            0.142,
+            0.285
+          ]
+        },
+        "drop_expected": {
+          "value": 0.101,
+          "interval": [
+            0.077,
+            0.129
+          ]
+        },
+        "share_of_drop_expected": {
+          "value": 0.478,
+          "interval": [
+            0.353,
+            0.688
+          ]
+        }
+      },
+      "edited_images": {
+        "observed_r": {
+          "value": 0.395,
+          "interval": [
+            0.301,
+            0.484
+          ]
+        },
+        "expected_r": {
+          "value": 0.577,
+          "interval": [
+            0.534,
+            0.62
+          ]
+        },
+        "observed_minus_expected": {
+          "value": -0.182,
+          "interval": [
+            -0.254,
+            -0.116
+          ]
+        },
+        "drop_from_all_images": {
+          "value": 0.226,
+          "interval": [
+            0.154,
+            0.305
+          ]
+        },
+        "drop_expected": {
+          "value": 0.044,
+          "interval": [
+            0.025,
+            0.065
+          ]
+        },
+        "share_of_drop_expected": {
+          "value": 0.195,
+          "interval": [
+            0.121,
+            0.291
+          ]
+        }
+      }
+    },
+    "shuffle_test": {
+      "funny": {
+        "observed": 0.341,
+        "null_mean": 0.501,
+        "null_95_range": [
+          0.427,
+          0.57
+        ],
+        "share_of_shuffles_at_or_below_observed": 0.0,
+        "p_two_sided": 0.0002
+      },
+      "not_funny": {
+        "observed": 0.387,
+        "null_mean": 0.578,
+        "null_95_range": [
+          0.516,
+          0.636
+        ],
+        "share_of_shuffles_at_or_below_observed": 0.0,
+        "p_two_sided": 0.0002
+      },
+      "unedited": {
+        "observed": 0.409,
+        "null_mean": 0.519,
+        "null_95_range": [
+          0.451,
+          0.583
+        ],
+        "share_of_shuffles_at_or_below_observed": 0.0009,
+        "p_two_sided": 0.002
+      },
+      "edited": {
+        "observed": 0.395,
+        "null_mean": 0.577,
+        "null_95_range": [
+          0.512,
+          0.637
+        ],
+        "share_of_shuffles_at_or_below_observed": 0.0,
+        "p_two_sided": 0.0002
+      },
+      "funny_spearman": {
+        "observed": 0.352,
+        "null_mean": 0.475,
+        "null_95_range": [
+          0.395,
+          0.548
+        ],
+        "share_of_shuffles_at_or_below_observed": 0.0017,
+        "p_two_sided": 0.0036
+      }
+    },
+    "step_at_label": {
+      "step_in_rating_points": {
+        "value": 4.581,
+        "interval": [
+          4.066,
+          5.089
+        ]
+      },
+      "step_in_run_sds": {
+        "value": 1.074,
+        "interval": [
+          0.96,
+          1.183
+        ]
+      },
+      "step_as_share_of_gap_between_groups": {
+        "value": 0.75,
+        "interval": [
+          0.689,
+          0.804
+        ]
+      },
+      "run_sd": 4.266,
+      "gap_between_group_means": {
+        "value": 6.111,
+        "interval": [
+          5.713,
+          6.504
+        ]
+      },
+      "mean_rating": {
+        "funny": 2.64,
+        "not_funny": -3.47
+      },
+      "share_rated_2_or_less": {
+        "funny": 0.452,
+        "not_funny": 0.975
+      },
+      "slope_all_images": {
+        "value": 1.401,
+        "interval": [
+          1.292,
+          1.511
+        ]
+      },
+      "slope_inside_groups_pooled": {
+        "value": 0.7,
+        "interval": [
+          0.565,
+          0.838
+        ]
+      },
+      "slope_funny_images": {
+        "value": 0.757,
+        "interval": [
+          0.55,
+          0.972
+        ]
+      },
+      "slope_not_funny_images": {
+        "value": 0.661,
+        "interval": [
+          0.501,
+          0.822
+        ]
+      },
+      "slope_funny_minus_not_funny": {
+        "value": 0.096,
+        "interval": [
+          -0.148,
+          0.354
+        ]
+      },
+      "slope_between_groups": {
+        "value": 2.795,
+        "interval": [
+          2.542,
+          3.087
+        ]
+      },
+      "slope_funny_over_slope_all": {
+        "value": 0.54,
+        "interval": [
+          0.405,
+          0.673
+        ]
+      },
+      "slope_not_funny_over_slope_all": {
+        "value": 0.472,
+        "interval": [
+          0.37,
+          0.565
+        ]
+      },
+      "slope_funny_over_slope_between": {
+        "value": 0.271,
+        "interval": [
+          0.191,
+          0.361
+        ]
+      },
+      "slope_not_funny_over_slope_between": {
+        "value": 0.237,
+        "interval": [
+          0.175,
+          0.302
+        ]
+      },
+      "step_with_cubic_in_peoples_rating": {
+        "value": 4.588,
+        "interval": [
+          4.063,
+          5.105
+        ]
+      },
+      "with_edited_copy_term": {
+        "step": {
+          "value": 3.506,
+          "interval": [
+            2.773,
+            4.237
+          ]
+        },
+        "edited_copy_term": {
+          "value": -1.48,
+          "interval": [
+            -2.207,
+            -0.716
+          ]
+        }
+      },
+      "cross_validated_10_fold_over_scenes": {
+        "r2_line": {
+          "value": 0.384,
+          "interval": [
+            0.327,
+            0.438
+          ]
+        },
+        "r2_line_plus_step": {
+          "value": 0.574,
+          "interval": [
+            0.53,
+            0.615
+          ]
+        },
+        "r2_gain_from_step": {
+          "value": 0.19,
+          "interval": [
+            0.146,
+            0.235
+          ]
+        }
+      }
+    },
+    "rater_noise": {
+      "straight_line_rater_by_sd_of_one_rating": {
+        "0": {
+          "noise_sd_of_a_mean_rating": 0.0,
+          "reliability_of_mean_ratings": {
+            "all": 1.0,
+            "funny": 1.0,
+            "not_funny": 1.0
+          },
+          "r_among_funny": {
+            "observed": 0.341,
+            "straight_line_rater_formula": 0.501,
+            "straight_line_rater_simulated_mean": 0.502,
+            "simulated_95_range": [
+              0.428,
+              0.57
+            ],
+            "share_of_simulations_at_or_below_observed": 0.0,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.43
+          },
+          "r_among_not_funny": {
+            "observed": 0.387,
+            "straight_line_rater_formula": 0.577,
+            "straight_line_rater_simulated_mean": 0.576,
+            "simulated_95_range": [
+              0.512,
+              0.638
+            ],
+            "share_of_simulations_at_or_below_observed": 0.0,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.19
+          },
+          "step_at_label": {
+            "observed": 4.581,
+            "straight_line_rater_formula": 0.0,
+            "straight_line_rater_simulated_mean": 0.006,
+            "simulated_95_range": [
+              -0.613,
+              0.644
+            ],
+            "share_of_simulations_at_or_below_observed": 1.0,
+            "observed_is": "above the simulated range",
+            "straight_line_rater_formula_in_run_sds": 0.0,
+            "share_of_observed_step_expected": 0.0
+          },
+          "r_all_simulated_mean": 0.621
+        },
+        "1": {
+          "noise_sd_of_a_mean_rating": 0.38,
+          "reliability_of_mean_ratings": {
+            "all": 0.96,
+            "funny": 0.93,
+            "not_funny": 0.95
+          },
+          "r_among_funny": {
+            "observed": 0.341,
+            "straight_line_rater_formula": 0.488,
+            "straight_line_rater_simulated_mean": 0.489,
+            "simulated_95_range": [
+              0.411,
+              0.56
+            ],
+            "share_of_simulations_at_or_below_observed": 0.0,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.48
+          },
+          "r_among_not_funny": {
+            "observed": 0.387,
+            "straight_line_rater_formula": 0.573,
+            "straight_line_rater_simulated_mean": 0.573,
+            "simulated_95_range": [
+              0.505,
+              0.633
+            ],
+            "share_of_simulations_at_or_below_observed": 0.0,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.2
+          },
+          "step_at_label": {
+            "observed": 4.581,
+            "straight_line_rater_formula": 0.192,
+            "straight_line_rater_simulated_mean": 0.182,
+            "simulated_95_range": [
+              -0.445,
+              0.776
+            ],
+            "share_of_simulations_at_or_below_observed": 1.0,
+            "observed_is": "above the simulated range",
+            "straight_line_rater_formula_in_run_sds": 0.045,
+            "share_of_observed_step_expected": 0.04
+          },
+          "r_all_simulated_mean": 0.621
+        },
+        "1.5": {
+          "noise_sd_of_a_mean_rating": 0.57,
+          "reliability_of_mean_ratings": {
+            "all": 0.91,
+            "funny": 0.83,
+            "not_funny": 0.89
+          },
+          "r_among_funny": {
+            "observed": 0.341,
+            "straight_line_rater_formula": 0.469,
+            "straight_line_rater_simulated_mean": 0.468,
+            "simulated_95_range": [
+              0.39,
+              0.543
+            ],
+            "share_of_simulations_at_or_below_observed": 0.001,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.54
+          },
+          "r_among_not_funny": {
+            "observed": 0.387,
+            "straight_line_rater_formula": 0.568,
+            "straight_line_rater_simulated_mean": 0.567,
+            "simulated_95_range": [
+              0.503,
+              0.627
+            ],
+            "share_of_simulations_at_or_below_observed": 0.0,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.23
+          },
+          "step_at_label": {
+            "observed": 4.581,
+            "straight_line_rater_formula": 0.455,
+            "straight_line_rater_simulated_mean": 0.455,
+            "simulated_95_range": [
+              -0.148,
+              1.04
+            ],
+            "share_of_simulations_at_or_below_observed": 1.0,
+            "observed_is": "above the simulated range",
+            "straight_line_rater_formula_in_run_sds": 0.107,
+            "share_of_observed_step_expected": 0.1
+          },
+          "r_all_simulated_mean": 0.62
+        },
+        "2": {
+          "noise_sd_of_a_mean_rating": 0.76,
+          "reliability_of_mean_ratings": {
+            "all": 0.84,
+            "funny": 0.7,
+            "not_funny": 0.8
+          },
+          "r_among_funny": {
+            "observed": 0.341,
+            "straight_line_rater_formula": 0.439,
+            "straight_line_rater_simulated_mean": 0.437,
+            "simulated_95_range": [
+              0.354,
+              0.508
+            ],
+            "share_of_simulations_at_or_below_observed": 0.013,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.65
+          },
+          "r_among_not_funny": {
+            "observed": 0.387,
+            "straight_line_rater_formula": 0.559,
+            "straight_line_rater_simulated_mean": 0.559,
+            "simulated_95_range": [
+              0.492,
+              0.618
+            ],
+            "share_of_simulations_at_or_below_observed": 0.0,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.26
+          },
+          "step_at_label": {
+            "observed": 4.581,
+            "straight_line_rater_formula": 0.875,
+            "straight_line_rater_simulated_mean": 0.882,
+            "simulated_95_range": [
+              0.285,
+              1.457
+            ],
+            "share_of_simulations_at_or_below_observed": 1.0,
+            "observed_is": "above the simulated range",
+            "straight_line_rater_formula_in_run_sds": 0.205,
+            "share_of_observed_step_expected": 0.19
+          },
+          "r_all_simulated_mean": 0.62
+        },
+        "2.5": {
+          "noise_sd_of_a_mean_rating": 0.94,
+          "reliability_of_mean_ratings": {
+            "all": 0.75,
+            "funny": 0.53,
+            "not_funny": 0.69
+          },
+          "r_among_funny": {
+            "observed": 0.341,
+            "straight_line_rater_formula": 0.391,
+            "straight_line_rater_simulated_mean": 0.39,
+            "simulated_95_range": [
+              0.306,
+              0.471
+            ],
+            "share_of_simulations_at_or_below_observed": 0.1225,
+            "observed_is": "inside the simulated range",
+            "share_of_observed_drop_expected": 0.82
+          },
+          "r_among_not_funny": {
+            "observed": 0.387,
+            "straight_line_rater_formula": 0.547,
+            "straight_line_rater_simulated_mean": 0.547,
+            "simulated_95_range": [
+              0.48,
+              0.61
+            ],
+            "share_of_simulations_at_or_below_observed": 0.0,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.32
+          },
+          "step_at_label": {
+            "observed": 4.581,
+            "straight_line_rater_formula": 1.532,
+            "straight_line_rater_simulated_mean": 1.523,
+            "simulated_95_range": [
+              0.972,
+              2.093
+            ],
+            "share_of_simulations_at_or_below_observed": 1.0,
+            "observed_is": "above the simulated range",
+            "straight_line_rater_formula_in_run_sds": 0.359,
+            "share_of_observed_step_expected": 0.33
+          },
+          "r_all_simulated_mean": 0.621
+        },
+        "3": {
+          "noise_sd_of_a_mean_rating": 1.13,
+          "reliability_of_mean_ratings": {
+            "all": 0.64,
+            "funny": 0.33,
+            "not_funny": 0.55
+          },
+          "r_among_funny": {
+            "observed": 0.341,
+            "straight_line_rater_formula": 0.309,
+            "straight_line_rater_simulated_mean": 0.31,
+            "simulated_95_range": [
+              0.219,
+              0.397
+            ],
+            "share_of_simulations_at_or_below_observed": 0.747,
+            "observed_is": "inside the simulated range",
+            "share_of_observed_drop_expected": 1.11
+          },
+          "r_among_not_funny": {
+            "observed": 0.387,
+            "straight_line_rater_formula": 0.528,
+            "straight_line_rater_simulated_mean": 0.529,
+            "simulated_95_range": [
+              0.461,
+              0.593
+            ],
+            "share_of_simulations_at_or_below_observed": 0.0,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.4
+          },
+          "step_at_label": {
+            "observed": 4.581,
+            "straight_line_rater_formula": 2.584,
+            "straight_line_rater_simulated_mean": 2.577,
+            "simulated_95_range": [
+              2.045,
+              3.108
+            ],
+            "share_of_simulations_at_or_below_observed": 1.0,
+            "observed_is": "above the simulated range",
+            "straight_line_rater_formula_in_run_sds": 0.606,
+            "share_of_observed_step_expected": 0.56
+          },
+          "r_all_simulated_mean": 0.622
+        },
+        "3.25": {
+          "noise_sd_of_a_mean_rating": 1.23,
+          "reliability_of_mean_ratings": {
+            "all": 0.58,
+            "funny": 0.21,
+            "not_funny": 0.47
+          },
+          "r_among_funny": {
+            "observed": 0.341,
+            "straight_line_rater_formula": 0.243,
+            "straight_line_rater_simulated_mean": 0.242,
+            "simulated_95_range": [
+              0.142,
+              0.335
+            ],
+            "share_of_simulations_at_or_below_observed": 0.9845,
+            "observed_is": "above the simulated range",
+            "share_of_observed_drop_expected": 1.35
+          },
+          "r_among_not_funny": {
+            "observed": 0.387,
+            "straight_line_rater_formula": 0.516,
+            "straight_line_rater_simulated_mean": 0.514,
+            "simulated_95_range": [
+              0.444,
+              0.58
+            ],
+            "share_of_simulations_at_or_below_observed": 0.0,
+            "observed_is": "below the simulated range",
+            "share_of_observed_drop_expected": 0.45
+          },
+          "step_at_label": {
+            "observed": 4.581,
+            "straight_line_rater_formula": 3.361,
+            "straight_line_rater_simulated_mean": 3.355,
+            "simulated_95_range": [
+              2.861,
+              3.829
+            ],
+            "share_of_simulations_at_or_below_observed": 1.0,
+            "observed_is": "above the simulated range",
+            "straight_line_rater_formula_in_run_sds": 0.788,
+            "share_of_observed_step_expected": 0.73
+          },
+          "r_all_simulated_mean": 0.621
+        }
+      },
+      "sd_of_one_rating_needed": {
+        "to_match_r_among_funny": {
+          "value": 2.84,
+          "interval": [
+            2.219,
+            3.294
+          ]
+        },
+        "to_match_step": {
+          "value": 3.53,
+          "interval": [
+            3.308,
+            3.739
+          ]
+        },
+        "step_minus_r_among_funny": {
+          "value": 0.7,
+          "interval": [
+            0.304,
+            1.261
+          ]
+        }
+      },
+      "noise_sd_of_a_mean_rating_needed": {
+        "to_match_r_among_funny": 1.07,
+        "to_match_step": 1.34
+      }
+    }
+  }
+}

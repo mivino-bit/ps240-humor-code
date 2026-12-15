@@ -1,0 +1,18 @@
+% made by report-analysis/make_paper_tables.py
+\begin{tabular}{lccccc}
+\toprule
+ & Mean drop & Drop in the & Original rated & Same direction & Drops vs. people's \\
+Ratings & (points) & run's own SDs & higher (\%) & as people (\%) & drops (Spearman) \\
+\midrule
+People's mean rating & 2.31 [2.075, 2.54] & 1.22 & 85.4 & & \\
+People's comparison score & & & 93.0 & & 0.365 [0.265, 0.46] \\
+Always the original & & & 100 & 85.7 & \\
+\midrule
+CLIP readout & 0.60 [0.54, 0.66] & 0.92 & 91.4 & 79.7 & 0.33 [0.23, 0.42] \\
+SigLIP 2 readout & 0.75 [0.68, 0.815] & 1.05 & 95.3 & 82.3 & 0.26 [0.15, 0.36] \\
+Terra, no reasoning & 2.52 [2.32, 2.725] & 1.31 & 87.0 & 81.0 & 0.42 [0.31, 0.51] \\
+Terra, medium reasoning & 2.22 [2.02, 2.415] & 1.25 & 88.4 & 81.3 & 0.36 [0.26, 0.46] \\
+Sol, medium reasoning & 2.53 [2.35, 2.71] & 1.43 & 91.4 & 81.0 & 0.41 [0.31, 0.50] \\
+Claude Opus 5.5 & 2.95 [2.76, 3.14] & 1.55 & 96.3 & 85.0 & 0.47 [0.38, 0.56] \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,707 @@
+index,filename,human_rating,people_said_funny,claude_rating,claude_said_funny,claude_joke
+0,F1001.jpg,7.5,True,7.3,True,"Toddler crying, surrounded by toy dinosaurs"
+1,F109.jpg,6.888888888888889,True,7.0,True,Group photo about to be drenched with water
+2,F112.jpg,6.375,True,6.6,True,"Girl flies off swing horizontally, about to crash"
+3,F117.jpg,5.75,True,7.0,True,"Birthday cake caught mid-fall, woman's shocked face"
+4,F121.jpg,5.75,True,5.2,True,Baseball about to hit selfie taker
+5,F122.jpg,6.5,True,6.1,True,Airman about to be doused from plane window
+6,F123.jpg,6.5,True,6.2,True,Cola eruption hits boy in the head
+7,F124.jpg,7.125,True,7.3,True,Front wheel rolls off while he phones
+8,F130.jpg,6.125,True,6.8,True,He offers half heart; she gives middle finger
+9,F132.jpg,6.5,True,7.0,True,"Baseball about to hit man's face, panicked expressions"
+10,F136.jpg,5.875,True,6.0,True,Ball hits girls' faces mid-selfie
+11,F137.jpg,6.0,True,4.9,True,Ball about to hit man's face at pool
+12,F139.jpg,6.375,True,5.0,True,Man with missing tooth on his tongue
+13,F141.jpg,5.5,True,5.9,True,Man calmly eats while brawl rages behind
+14,F142.jpg,6.0,True,6.2,True,man spills drink as hammock collapses
+15,F146.jpg,6.125,True,2.3,False,Person leaning oddly in river
+16,F147.jpg,5.875,True,6.9,True,Skater falling behind group photo
+17,F161.jpg,6.142857142857143,True,5.0,True,Boy falling into waterfall
+18,F169.jpg,5.5,True,4.5,False,Cyclist flipping over mid-crash
+19,F173.jpg,7.625,True,6.0,True,Woman's outfit matches phone case
+20,F175.jpg,4.25,True,6.6,True,Man's outfit matches the traffic barrels
+21,F179.jpg,6.625,True,8.0,True,Teacher dressed exactly like a pink highlighter
+22,F187.jpg,4.5,True,6.4,True,Small dog sniffs big dog's rear
+23,F20.jpg,7.333333333333333,True,7.0,True,"Dog dressed as a sheet ghost, snout out"
+24,F215.jpg,7.6875,True,7.7,True,Bananas worn as hair with sunglasses
+25,F221.jpg,6.166666666666667,True,7.0,True,"Yawning cat seems to scream, eaten by shark bed"
+26,F228.jpg,4.5,True,6.4,True,hand shadows make glasses mask on painting
+27,F233.jpg,4.666666666666667,True,6.2,True,Giant Naruto mannequin with trousers fallen down
+28,F234.jpg,5.0,True,6.9,True,Jump rope smacks kid in the head
+29,F236.jpg,4.0,True,7.1,True,Formal man's mirror reveals lingerie behind
+30,F244.jpg,6.833333333333333,True,6.2,True,Girl and kitten share earphones while sleeping
+31,F248.jpg,2.3333333333333335,True,7.4,True,Groomsmen lewd high-five behind bride's photo
+32,F249.jpg,4.5,True,4.2,False,"Middle finger to tree, caption implies tree gestured first"
+33,F251.jpg,6.0,True,6.4,True,Dog squeezes face through hole in wall
+34,F257.jpg,6.833333333333333,True,6.8,True,Two hares seem to dance in the road
+35,F260.jpg,2.5,True,6.3,True,Dog copies dog statue sitting before saint
+36,F261.jpg,3.8333333333333335,True,6.9,True,Tiny girl inspects Marines like a commander
+37,F274.jpg,4.571428571428571,True,7.3,True,Bride hides axe behind unsuspecting groom
+38,F276.jpg,8.714285714285714,True,7.2,True,Mouse wedged spread-eagle like action hero
+39,F283.jpg,5.0,True,6.3,True,Office worker gives computer both middle fingers
+40,F289.jpg,4.142857142857143,True,3.2,False,Couple kisses while house burns
+41,F293.jpg,7.285714285714286,True,7.4,True,man poses seductively above urinals watching another
+42,F301.jpg,7.714285714285714,True,5.5,True,Man hanging upside down on street pole
+43,F302.jpg,3.5714285714285716,True,5.5,True,Woman poses cheerfully before burning bus
+44,F31.jpg,6.428571428571429,True,7.2,True,Student rides a motorcycle drawn on the chalkboard
+45,F314.jpg,8.142857142857142,True,7.1,True,Grumpy cat's head used as yogurt table
+46,F327.jpg,8.285714285714286,True,7.1,True,Cat appears split or stretched across window
+47,F332.jpg,7.428571428571429,True,7.0,True,Baby swaddled in father's dreadlocks
+48,F358.jpg,7.142857142857143,True,6.9,True,"Dad wears bear as head, scaring kid"
+49,F387.jpg,6.0,True,5.4,True,"Woman holds statue's hand, copying its pose"
+50,F4.jpg,5.714285714285714,True,6.8,True,Groomsman makes crazy face behind kissing newlyweds
+51,F401.jpg,6.428571428571429,True,7.4,True,Bear statue carries fainted woman
+52,F408.jpg,6.285714285714286,True,6.5,True,Pool divers recreate Creation of Adam
+53,F411.jpg,5.571428571428571,True,7.4,True,Hockey goalie statue appears to punch man's face
+54,F413.jpg,5.714285714285714,True,7.2,True,Boy drives a coffin as a car
+55,F419.jpg,6.857142857142857,True,7.0,True,Founding father statue takes a selfie
+56,F422.jpg,6.285714285714286,True,7.0,True,Statue seems to grope or strike screaming woman
+57,F434.jpg,6.714285714285714,True,8.0,True,Statue seems to slap man in Superman shirt
+58,F440.jpg,6.571428571428571,True,5.1,True,Statue batter about to hit passing woman
+59,F449.jpg,7.142857142857143,True,7.6,True,Guy sneaks sips of kissing girl's drink
+60,F450.jpg,6.714285714285714,True,6.7,True,Sad man carries woman kissing another guy
+61,F463.jpg,5.428571428571429,True,6.8,True,Statue appears to smack woman in face
+62,F473.jpg,4.857142857142857,True,7.4,True,Woman uses plunger as subway handle
+63,F489.jpg,4.428571428571429,True,4.8,True,Player appears to have bull horns
+64,F493.jpg,5.285714285714286,True,5.5,True,Streetlight looks like antennae on woman's head
+65,F494.jpg,5.285714285714286,True,7.0,True,Fountain appears to erupt from man's backside
+66,F496.jpg,6.142857142857143,True,6.0,True,Forced perspective kiss with the Sphinx
+67,F517.jpg,6.714285714285714,True,7.0,True,Man poses suggestively bent over before gorilla statue
+68,F519.jpg,7.857142857142857,True,7.4,True,Boy appears choked and lifted by statue
+69,F522.jpg,4.571428571428571,True,6.7,True,Book cover face lines up with reader's face
+70,F526.jpg,6.571428571428571,True,5.8,True,Man appears to eat the moon with spoon
+71,F533.jpg,6.142857142857143,True,7.0,True,Statue appears to grab passing woman's head
+72,F535.jpg,5.714285714285714,True,6.1,True,Woman takes selfie inside shark's mouth
+73,F545.jpg,5.230769230769231,True,6.6,True,Statue's trumpet appears to blow out a cloud
+74,F557.jpg,5.384615384615385,True,7.4,True,Toddler-like man on phone as boss
+75,F582.jpg,5.846153846153846,True,5.9,True,Crying child dropped his pizza face down
+76,F586.jpg,4.538461538461538,True,6.8,True,Toddler makes satanic pentagram with toy ponies
+77,F587.jpg,5.769230769230769,True,6.6,True,"Man yanks statue child's head, joining the game"
+78,F599.jpg,5.6923076923076925,True,6.3,True,Driver's arm strapped to mattress on car roof
+79,F609.jpg,5.0,True,5.9,True,Soldier delivered like newborn to pregnant woman
+80,F613.jpg,5.461538461538462,True,7.0,True,Toe with drawn face and seaweed hair
+81,F688.jpg,4.4375,True,7.3,True,Hand grabs shocked waiter behind smiling couple
+82,F723.jpg,6.235294117647059,True,7.4,True,Terrified kid beside gleeful dad on rollercoaster
+83,F724.jpg,5.176470588235294,True,7.1,True,Man posing seductively photobombs couple's beach photo
+84,F733.jpg,7.571428571428571,True,5.8,True,Background man picks his nose behind posing couple
+85,F737.jpg,6.285714285714286,True,6.1,True,Girl falls as swing breaks
+86,F74.jpg,5.285714285714286,True,4.7,True,"Weird hand gesture aimed at classroom, Spider-Man style"
+87,F750.jpg,6.142857142857143,True,6.3,True,creepy-faced photobomber behind couple
+88,F754.jpg,6.0,True,6.9,True,Grandpa gives birthday cake the middle finger
+89,F755.jpg,7.142857142857143,True,6.3,True,Woman stands on man's back to reach shelf
+90,F756.jpg,6.714285714285714,True,5.7,True,Soldier planking above bunkmate holding a knife
+91,F764.jpg,7.142857142857143,True,8.0,True,"Woman drags screaming man by hair, couple-photo parody"
+92,F781.jpg,6.714285714285714,True,6.1,True,Girl faceplants behind laughing classmates' selfie
+93,F783.jpg,6.714285714285714,True,7.1,True,Spider-Man gets vaccinated in full costume
+94,F790.jpg,7.0,True,8.2,True,Kitten screaming dramatically as plush shark eats it
+95,F80.jpg,6.428571428571429,True,6.4,True,Barbie doll riding behind motorcyclist
+96,F816.jpg,7.571428571428571,True,7.1,True,cat peeks round door giving middle finger
+97,F831.jpg,7.0,True,7.2,True,Capybara head appears on human body underwater
+98,F847.jpg,6.333333333333333,True,6.1,True,Eagle's head lines up with man's face
+99,F881.jpg,7.6875,True,7.8,True,Dog's head pokes out of couch it destroyed
+100,F89.jpg,6.428571428571429,True,6.4,True,Friend gags next to kissing couple
+101,F890.jpg,7.0,True,7.8,True,Husky squashing small dog's face at window
+102,F904.jpg,7.333333333333333,True,6.3,True,Boy grabs groom's behind during wedding kiss
+103,F912.jpg,7.4,True,8.1,True,Horse grinning and photobombing police
+104,F914.jpg,3.625,True,6.8,True,Fake hospital setup using Coke and earphones
+105,F916.jpg,6.0,True,7.6,True,Laughing seal photobombs penguins
+106,F922.jpg,5.625,True,5.4,True,Man appears merged with schoolgirl cutout
+107,F931.jpg,6.142857142857143,True,7.8,True,Dogs standing and dancing like people
+108,F937.jpg,5.857142857142857,True,7.6,True,Goofy husky photobombs yoga pose
+109,F938.jpg,5.571428571428571,True,7.7,True,Small dog looks like big dog's tail end
+110,F94.jpg,5.125,True,6.7,True,Man suspended mid-fall above water
+111,F941.jpg,4.333333333333333,True,7.0,True,Dog lounging like a human in man's lap
+112,F942.jpg,7.0,True,8.6,True,Dog holds glove giving middle finger
+113,F946.jpg,6.125,True,7.2,True,Dogs mating in front of wedding photo
+114,F948.jpg,6.714285714285714,True,7.7,True,Bride drags away groom clinging to railing
+115,F949.jpg,4.333333333333333,True,3.5,False,Man behind looks down at crotch at wedding
+116,F951.jpg,5.571428571428571,True,7.0,True,"man steps on bride's veil, shocked face"
+117,F954.jpg,7.0,True,6.7,True,Man planking behind kissing newlyweds
+118,F96.jpg,6.2,True,7.5,True,Student sits on chair hung high on wall
+119,F963.jpg,6.5,True,7.8,True,"Giraffe photobombs, tongue out, covering man's face"
+120,F979.jpg,6.833333333333333,True,8.0,True,"Dog spread-eagled, photobombing couple's selfie"
+121,F990.jpg,6.0,True,6.4,True,Grumpy little girl sulks behind smiling selfie
+122,F996.jpg,7.428571428571429,True,7.5,True,Chef dad cooking baby dressed as lobster
+123,F997.jpg,4.833333333333333,True,6.2,True,Grumpy toddler dressed as Pennywise among kids
+124,M1011.jpg,5.333333333333333,True,3.0,False,"odd builder costume, distorted limbs"
+125,M1025.jpg,7.666666666666667,True,8.2,True,Monkey shocked as if hit in groin
+126,M1030.jpg,3.0,True,3.4,False,"Man sitting on branch, about to cut it"
+127,M120.jpg,5.333333333333333,True,4.6,True,Homer kneeling and begging Bart on football field
+128,M167.jpg,4.0,True,3.2,False,Tiny car stuck on tree puzzles men
+129,M389.jpg,6.4,True,5.3,True,Frog sitting in humanlike thinking pose
+130,M443.jpg,6.375,True,5.5,True,Guilty dog beside chewed door
+131,M448.jpg,6.125,True,2.0,False,nothing
+132,M521.jpg,5.0,True,2.3,False,Smudged speaker merged with podium
+133,M523.jpg,5.8,True,4.2,False,Graduate later shouting like a street vendor
+134,M572.jpg,6.1,True,5.2,True,Dog wearing basketball jersey
+135,M62.jpg,3.8,True,2.5,False,Students' empty differing speech bubbles confuse teacher
+136,M772.jpg,6.333333333333333,True,5.0,True,Book umbrella shields man from raining phones
+137,M805.jpg,1.3333333333333333,True,3.5,False,Colorless rejected man sits sad in rainbow world
+138,M813.jpg,5.166666666666667,True,6.0,True,Rick and Morty as The Scream
+139,M850.jpg,4.9,True,4.6,False,Penguin and bunny pounding mochi without tools
+140,M851.jpg,5.166666666666667,True,4.2,False,Cute penguin with racket dabbing
+141,M854.jpg,4.75,True,4.7,True,Batteries age like people until dead
+142,M865.jpg,6.4,True,6.1,True,Baby dressed as 80s aerobics instructor
+143,M868.jpg,4.0,True,4.0,False,"Baby in penguin costume, faces blurred, toppled over"
+144,M910.jpg,3.625,True,2.9,False,"Glitched rows of identical girls, hidden heads"
+145,M949.jpg,2.6,True,2.4,False,nothing
+146,O1.jpg,6.666666666666667,True,4.5,True,Statue wearing a face mask
+147,O100.jpg,5.6,True,5.5,True,Exhausted tea bag lounging in cup like hot tub
+148,O1034.jpg,5.875,True,7.2,True,Cut peppers look like laughing faces
+149,O1036.jpg,2.3333333333333335,True,1.6,False,nothing
+150,O1049.jpg,6.6,True,6.3,True,Horse sticks its tongue out
+151,O1051.jpg,5.2,True,5.9,True,Cat reaching through cardboard hole like a villain
+152,O106.jpg,5.6,True,7.5,True,Trimming hedge with a mower hung from crane
+153,O1080.jpg,5.285714285714286,True,4.2,False,Doctor with a devil's head
+154,O1081.jpg,4.0,True,6.2,True,Man faking beach vacation in living room
+155,O1100.jpg,5.4,True,3.4,False,Eggs hold up heavy stone block
+156,O1107.jpg,4.8,True,7.5,True,Sad dog dressed as mushroom
+157,O1108.jpg,6.1,True,5.5,True,Skeletons laughing over a rooftop
+158,O1119.jpg,6.285714285714286,True,6.4,True,Warning sign: octopus grabbing car
+159,O1120.jpg,5.375,True,5.6,True,Finger faces: one shocked by the other's mud mask
+160,O1125.jpg,4.714285714285714,True,6.2,True,Serious dog wearing glasses
+161,O114.jpg,6.75,True,4.8,True,Surgeon takes phone photo during operation
+162,O1144.jpg,5.8,True,5.9,True,Rat standing like a basketball player
+163,O1153.jpg,4.7,True,5.4,True,Cat peeking round the door
+164,O117.jpg,4.0,True,4.4,False,Bungee jumping on a bicycle
+165,O1170.jpg,5.6,True,5.3,True,Red traffic light is a sad face
+166,O1179.jpg,5.2,True,5.7,True,Identical bowler-hat men lost in a hedge maze
+167,O1189.jpg,6.142857142857143,True,7.3,True,Elephant on chair scared of tiny mouse
+168,O1194.jpg,5.4,True,6.3,True,Grown man riding tiny bike down endless road
+169,O1209.jpg,4.2,True,4.9,True,Driver lounging feet-out in traffic jam
+170,O1218.jpg,5.0,True,4.3,False,Piggy bank eager to eat coins
+171,O1222.jpg,6.25,True,7.2,True,Dog sleeping on snoring man's head
+172,O1229.jpg,7.111111111111111,True,6.8,True,Goldfish wears a strapped-on shark fin
+173,O1238.jpg,4.8,True,4.6,True,Smiley faces drawn on fingers hugging
+174,O1244.jpg,4.857142857142857,True,6.0,True,Toddler shrugging with pouty face
+175,O1246.jpg,4.4,True,5.9,True,Boy makes a smug face in church
+176,O1257.jpg,4.6,True,6.9,True,Sick dog with ice bag and thermometer
+177,O1262.jpg,5.375,True,5.8,True,Boy waters himself to grow taller
+178,O1265.jpg,4.2,True,3.3,False,Phones falling like dominoes
+179,O1272.jpg,3.2,True,4.2,False,Little boy in business suit with telescope
+180,O1298.jpg,7.5,True,6.6,True,pug with human hands using phone and laptop
+181,O1302.jpg,4.375,True,2.8,False,nothing
+182,O1306.jpg,5.142857142857143,True,5.1,True,"Man's head wrapped in toilet paper, mocking gesture"
+183,O1312.jpg,5.857142857142857,True,6.7,True,Legs crashing through the ceiling
+184,O1333.jpg,5.0,True,3.6,False,Long sled train towed behind car
+185,O1344.jpg,6.2,True,7.4,True,Chick with giant crazy striped hairdo
+186,O1345.jpg,4.428571428571429,True,5.9,True,George Washington winks on dollar bill
+187,O1354.jpg,4.8,True,5.5,True,Rhino about to cross flimsy plank between rooftops
+188,O1359.jpg,3.5,True,4.9,True,Dog choosing among its collars
+189,O1366.jpg,4.5,True,5.6,True,Boy in suit with rocket on back
+190,O1367.jpg,6.0,True,6.3,True,Goat making a goofy face
+191,O1370.jpg,6.666666666666667,True,6.1,True,Snail with legs leaping past slow snails
+192,O1380.jpg,7.0,True,5.0,True,Sloth smirking at camera
+193,O1386.jpg,4.8,True,5.8,True,"Person buried in snow, legs sticking out"
+194,O1388.jpg,7.8,True,6.2,True,Dog with napkin licking lips at roast turkey
+195,O1394.jpg,3.6666666666666665,True,4.1,False,Mirror reflection shows invisible man with floating hat
+196,O1398.jpg,7.75,True,7.4,True,Orangutan grins and poses like a person
+197,O140.jpg,4.2,True,5.2,True,Bowing man's hat is secretly a middle finger
+198,O1422.jpg,3.3333333333333335,True,4.6,False,Row of zebra behinds
+199,O1425.jpg,5.8,True,6.3,True,Horse-goose hybrid
+200,O1426.jpg,6.625,True,5.4,True,Corgi with a big happy smile
+201,O1428.jpg,5.8,True,7.9,True,Dog's goofy distorted face mid-shake
+202,O1430.jpg,6.6,True,6.0,True,Baby in oversized glasses reading huge book
+203,O1437.jpg,5.0,True,5.0,True,Skull wearing sunglasses
+204,O1438.jpg,5.6,True,4.4,True,Skull smoking a cigarette
+205,O1446.jpg,4.857142857142857,True,4.6,True,Person wearing elaborate wine-cork head
+206,O1447.jpg,6.5,True,2.4,False,Ladder awkwardly trapped by beam
+207,O1456.jpg,8.3,True,7.2,True,Husky with shocked wide eyes and grin
+208,O1465.jpg,6.3,True,4.6,False,Tiny dog meets huge dragon skull
+209,O1467.jpg,7.142857142857143,True,6.7,True,Shadow of hand items looks like naked man
+210,O1470.jpg,6.2,True,3.8,False,Mice attending story time
+211,O1487.jpg,5.888888888888889,True,5.3,True,Mice surfers in swimwear at the beach
+212,O1489.jpg,5.8,True,7.3,True,Panda in martial arts clothes doing kung fu
+213,O150.jpg,4.4,True,7.0,True,Person's backside sticking out under bride's dress
+214,O1501.jpg,3.3333333333333335,True,6.3,True,"forced perspective, man picks up car like toy"
+215,O1516.jpg,2.4,True,4.6,True,Smirking face in tree
+216,O1519.jpg,6.5,True,5.2,True,Pikachus dining as cake at the Eiffel Tower
+217,O153.jpg,6.7,True,4.6,True,Snowboarder appears to step on moon
+218,O1536.jpg,2.625,True,2.7,False,Woman watering clouds
+219,O1538.jpg,6.333333333333333,True,7.4,True,Rhino's horn appears in every painting
+220,O1539.jpg,6.428571428571429,True,6.7,True,Road workers dig a giant tic-tac-toe game
+221,O154.jpg,6.333333333333333,True,4.2,False,Sloth pendant hanging from chain
+222,O1542.jpg,4.2,True,3.6,False,Robots playing chess
+223,O1546.jpg,6.0,True,6.2,True,pole vaulter about to land on man sleeping on mat
+224,O1551.jpg,6.625,True,3.3,False,Weightlifter's straining screaming face
+225,O1556.jpg,5.666666666666667,True,4.6,True,Mismatched striped socks on long odd feet
+226,O1564.jpg,7.444444444444445,True,6.8,True,Long-nosed Steve Martin with canary perched
+227,O1575.jpg,7.375,True,6.5,True,Possessed toast rises; bread slices attempt exorcism
+228,O16.jpg,4.2,True,2.8,False,Man clips wings of creature he feeds; satire
+229,O1602.jpg,4.0,True,4.2,False,fat man swamped by food
+230,O162.jpg,7.0,True,5.8,True,Caricature of Tom Selleck with huge jaw
+231,O1620.jpg,3.8,True,5.8,True,Trump and woman screaming nose to nose
+232,O1624.jpg,4.571428571428571,True,4.0,False,Pirate smoking three pipes at once
+233,O1630.jpg,5.25,True,5.8,True,child walked on leash like a dog
+234,O1649.jpg,6.2,True,7.0,True,Obama and gymnast make the unimpressed face
+235,O1671.jpg,5.5,True,4.2,False,X-ray of hand making OK sign
+236,O1678.jpg,5.111111111111111,True,6.9,True,Worried pug wearing a denim jacket
+237,O1683.jpg,6.333333333333333,True,6.9,True,Licking Tower of Pisa as ice cream
+238,O1699.jpg,4.0,True,6.6,True,Animals on safari photographing office workers
+239,O1701.jpg,3.3333333333333335,True,6.5,True,Falling grenade pulled his friend's pin
+240,O1715.jpg,1.3333333333333333,True,3.6,False,Bank card designed as Yu-Gi-Oh card
+241,O1717.jpg,5.333333333333333,True,5.2,True,Masked man poses with smile cutout
+242,O1723.jpg,4.0,True,6.6,True,Fox peeks at photographer's camera beside him
+243,O1737.jpg,4.666666666666667,True,4.9,True,"Brain is a slow tortoise, heart a fast hare"
+244,O1739.jpg,2.6666666666666665,True,6.0,True,Pikachu costume tail is a butt plug
+245,O174.jpg,2.8,True,4.7,False,Pancake and butter in love
+246,O1740.jpg,5.333333333333333,True,4.2,False,Pope seems to have punched man's face in
+247,O1743.jpg,5.857142857142857,True,7.4,True,Cat and dog faces swapped
+248,O1752.jpg,2.0,True,6.2,True,Person hiding inside a fake bush
+249,O1768.jpg,5.666666666666667,True,7.9,True,plunger on train window holds sleeping man's head up
+250,O1772.jpg,5.666666666666667,True,8.0,True,"Big dog sits on child, only limbs visible"
+251,O1773.jpg,7.333333333333333,True,6.2,True,Banana taped to Cybertruck like the artwork
+252,O1786.jpg,7.333333333333333,True,6.0,True,Tattooist pig gives pig a piggy bank slot
+253,O1788.jpg,10.0,True,7.1,True,Dog peeing into poster man's mouth
+254,O1789.jpg,6.333333333333333,True,6.5,True,Giant distorted Hulk Hogan and chunky dog in hot tub
+255,O1799.jpg,3.0,True,6.2,True,Uno reverse card reverses the water flow
+256,O1800.jpg,5.333333333333333,True,7.2,True,Obama lookalike finds Bin Laden lookalike in bushes
+257,O1801.jpg,7.0,True,6.7,True,Pokemon boxer seems to have knocked out man
+258,O19.jpg,3.0,True,3.3,False,Justice pushed on cart to execute prisoners
+259,O200.jpg,6.4,True,5.2,True,Giraffe's long neck lets it carry a huge book stack
+260,O204.jpg,7.25,True,6.2,True,T-rex plays scissors against meteor rock
+261,O213.jpg,8.0,True,5.8,True,Hand reaches for fruit beside princess's bosom
+262,O227.jpg,2.8,True,2.8,False,Loner outside microscope's spotlight on society
+263,O242.jpg,6.5,True,6.1,True,Teacher installs mirrors to watch unruly class
+264,O249.jpg,5.833333333333333,True,4.4,False,"everyone wants what others have, love versus money"
+265,O262.jpg,9.0,True,7.4,True,Ridiculous haircut with detached mullet
+266,O270.jpg,6.166666666666667,True,6.5,True,sharpener prefers pencil with suggestive point; nerd jealous
+267,O271.jpg,5.0,True,5.5,True,Pawns take tourist photos mocking the stern king
+268,O275.jpg,6.8,True,5.8,True,Leapfrogging prisoner's ball and chain knocks out others
+269,O298.jpg,6.6,True,3.9,False,Huge dead elk strapped on tiny car
+270,O306.jpg,5.0,True,7.2,True,Egg sneezes out its chick
+271,O329.jpg,7.125,True,6.0,True,Aliens drinking and cheating at poker
+272,O34.jpg,5.375,True,5.4,True,Shin-chan seriously choosing among underpants
+273,O342.jpg,4.166666666666667,True,4.2,True,Player shrugs as bat floats midair
+274,O345.jpg,6.125,True,7.0,True,Bulb plus ice cream have spiral bulb baby
+275,O353.jpg,5.833333333333333,True,5.8,True,Lying newscaster's Pinocchio nose impales viewer
+276,O355.jpg,7.4,True,4.9,True,Toddler gleefully covered in mud
+277,O36.jpg,6.4,True,6.3,True,grumpy baby in bunny suit slumped on swing
+278,O360.jpg,4.4,True,5.3,True,People distort themselves so funhouse mirrors look normal
+279,O364.jpg,5.6,True,7.0,True,Orange pees orange juice into a glass
+280,O376.jpg,4.285714285714286,True,5.0,True,Climber plants a Google Maps pin on summit
+281,O377.jpg,4.0,True,6.2,True,"Tea bag drowning in mug, label says help"
+282,O379.jpg,4.2,True,5.3,True,Old rower cheerfully snags bather's towel
+283,O41.jpg,8.285714285714286,True,6.7,True,Giraffe photobombs sideways
+284,O411.jpg,3.6,True,5.8,True,Cheetah racing against a snail
+285,O427.jpg,7.111111111111111,True,7.3,True,Worker with pipes for arms strikes pose
+286,O436.jpg,4.0,True,6.4,True,Man salts friend for the approaching lion
+287,O438.jpg,6.3,True,5.0,True,Everyone films the sunset instead of watching it
+288,O443.jpg,5.333333333333333,True,5.6,True,Refueling a totally wrecked car
+289,O444.jpg,6.7,True,6.2,True,Old cassettes and floppies gang up on a CD
+290,O447.jpg,6.4,True,6.2,True,Pigs' snouts drawn as electrical outlets
+291,O461.jpg,6.142857142857143,True,6.5,True,"Banana serenades the moon, mistaking it for banana"
+292,O464.jpg,4.6,True,6.6,True,Sick tomato getting ketchup transfusion
+293,O466.jpg,8.25,True,6.3,True,Phone users gawk at and photograph a book reader
+294,O468.jpg,6.6,True,6.2,True,Dinosaurs and unicorns DJing at a club
+295,O486.jpg,5.4,True,5.8,True,Ice cream scoops do seesaw circus stunt onto cone
+296,O492.jpg,7.5,True,6.5,True,Pole vaulter uses Pinocchio's nose as pole
+297,O498.jpg,5.5,True,4.3,False,Boat slid off trailer onto car
+298,O502.jpg,4.4,True,5.0,True,Paper plane dreams of being an airliner
+299,O513.jpg,6.8,True,6.5,True,Ctrl key cop chases Esc key
+300,O519.jpg,5.6,True,3.4,False,Lawnmower cuts down phone-absorbed crowd; satire
+301,O524.jpg,6.5,True,6.3,True,Bears seem to dance in the road
+302,O537.jpg,6.333333333333333,True,6.3,True,Tiny lumberjack sharpens pencils inside sharpener
+303,O539.jpg,3.8,True,5.1,True,Grumpy chef pours chocolate on cute seal
+304,O543.jpg,5.9,True,6.0,True,Man dangles woman by hair off cliff
+305,O551.jpg,7.166666666666667,True,6.8,True,Man recalls dog's gross licking during kiss
+306,O581.jpg,6.8,True,7.2,True,Grandpa swinging knocks over child behind him
+307,O583.jpg,4.5,True,4.4,True,Kissed boy looks smug; hidden third person
+308,O586.jpg,4.8,True,6.2,True,Man in bubble-wrap suit among businessmen
+309,O596.jpg,4.8,True,5.6,True,Gymnast frozen midair looks legless with strained face
+310,O621.jpg,5.142857142857143,True,4.8,True,Man standing in aquarium with weird fish
+311,O625.jpg,3.2,True,4.8,True,man holds door shut while crowd walks around it
+312,O63.jpg,3.7142857142857144,True,5.4,True,Puppy with guilty eyes bites oversized ball
+313,O634.jpg,4.8,True,6.4,True,Devil returns home; angel's halo and harp reveal affair
+314,O656.jpg,5.4,True,4.5,True,Laughing emoji ball with tongue out
+315,O693.jpg,6.1,True,4.8,True,Grasshoppers racing on a track
+316,O7.jpg,6.428571428571429,True,6.6,True,Cookies diving into milk like a pool
+317,O72.jpg,2.8,True,5.8,True,Shadow makes speaker appear to levitate
+318,O735.jpg,5.571428571428571,True,8.0,True,French bulldog dressed as standing pirate
+319,O746.jpg,7.4,True,6.6,True,Cool dog in sunglasses holding a martini
+320,O747.jpg,4.8,True,5.8,True,Dog working at office computer
+321,O756.jpg,4.4,True,4.2,False,Jack-o'-lantern wearing dental braces
+322,O759.jpg,5.25,True,4.4,False,Peacock-headed woman among floating fish
+323,O764.jpg,7.363636363636363,True,5.8,True,Tiny chihuahua standing to high-five
+324,O767.jpg,5.6,True,7.0,True,Dachshund sunbathing with sunglasses and coconut drink
+325,O769.jpg,2.2,True,6.1,True,Sick nerd with tissue stuffed up his nose
+326,O782.jpg,5.0,True,3.9,False,Ordinary woman casts superhero shadow
+327,O789.jpg,6.1,True,6.2,True,Camel's goofy toothy laughing face
+328,O792.jpg,5.375,True,5.2,True,Person buried under too many scarves and hats
+329,O80.jpg,4.333333333333333,True,1.9,False,Child covers war view with happy drawings
+330,O81.jpg,3.6,True,4.6,False,Friendly women's shadows are fighting snakes
+331,O815.jpg,5.4,True,6.3,True,Smiling sloth offers a flower
+332,O821.jpg,5.6,True,6.5,True,Goggled dog travelling on suitcase skateboard
+333,O838.jpg,6.8,True,4.6,True,Shirt and tie with shorts for video call
+334,O854.jpg,3.0,True,3.8,False,Man leaps from warship to tiny rowboat
+335,O876.jpg,3.2,True,7.2,True,Man sunbathing in snow wearing swim shorts and mask
+336,O882.jpg,5.3,True,4.2,False,Businessman working on laptop in forest
+337,O887.jpg,5.1,True,4.6,False,"Polar bear hiding its face, sleeping"
+338,O889.jpg,3.2,True,3.0,False,Pile of laughing emoji balls
+339,O894.jpg,5.6,True,6.0,True,"Suit on top, shorts below on video call"
+340,O903.jpg,7.142857142857143,True,5.0,True,Man struggles with umbrella in storm
+341,O906.jpg,6.5,True,4.6,False,Toddler scribbling all over the wall
+342,O907.jpg,3.6,True,2.4,False,Clown mask held by a headless person
+343,O908.jpg,5.6,True,3.7,False,Dog with a heart on its nose
+344,O918.jpg,5.666666666666667,True,6.3,True,Cat caught shredding toilet paper
+345,O919.jpg,6.666666666666667,True,5.7,True,Kids playing in flooded kitchen with snorkel
+346,O932.jpg,4.6,True,5.4,True,Businessman surfing on a rocket
+347,O955.jpg,2.6,True,5.6,True,Coworkers stick FOOL note on sleeping man
+348,O971.jpg,3.857142857142857,True,4.3,False,Shoe sole falling off mid-walk
+349,O977.jpg,4.0,True,5.4,True,Astronaut with swim ring on a pier
+350,O980.jpg,4.333333333333333,True,5.4,True,Giant winking emoji balloon over city
+351,O99.jpg,5.25,True,4.9,True,Inflatable unicorn on car roof in snow
+352,FM1000.jpg,1.0,False,5.7,True,Officiant covers his eyes during wedding kiss
+353,FM110.jpg,1.0,False,2.8,False,Faceless sheet ghost
+354,FM120.jpg,2.0,False,2.6,False,Motorcycle drawn on chalkboard as meme response
+355,FM16.jpg,2.0,False,2.2,False,nothing
+356,FM165.jpg,1.6,False,3.0,False,Rider's body appears merged with motorcycle
+357,FM173.jpg,1.0,False,1.6,False,nothing
+358,FM178.jpg,1.8,False,2.6,False,Men staring at something in water
+359,FM18.jpg,1.0,False,1.5,False,nothing
+360,FM191.jpg,1.0,False,1.6,False,nothing
+361,FM194.jpg,3.0,False,2.8,False,Empty swing flying by itself
+362,FM199.jpg,4.8,False,2.9,False,Man leaning by fridge with huge drink
+363,FM201.jpg,1.4,False,1.4,False,nothing
+364,FM202.jpg,3.3333333333333335,False,1.9,False,"Plane and posing crew, mostly ordinary"
+365,FM203.jpg,1.0,False,3.0,False,Boys puzzled by dropped egg
+366,FM204.jpg,4.333333333333333,False,5.2,True,Man phones while riding wheelie on broken bike
+367,FM21.jpg,3.4,False,4.7,True,"Couple's failed heart hands, friend laughing"
+368,FM211.jpg,3.8,False,5.7,True,"Fans grapple with tangled hands, silly faces"
+369,FM215.jpg,1.0,False,2.2,False,Odd hand sign in selfie
+370,FM216.jpg,4.2,False,3.2,False,Dressed guy sitting on pool stool among swimmers
+371,FM218.jpg,5.6,False,4.2,False,man's goofy ecstatic face at club
+372,FM22.jpg,1.6,False,1.6,False,nothing
+373,FM220.jpg,5.4,False,4.4,False,Man awkwardly sunk in a hammock
+374,FM224.jpg,2.3333333333333335,False,4.2,True,"Woman seems to have dog's body, like centaur"
+375,FM225.jpg,2.4,False,4.7,True,Friends hold his empty-looking sleeves like tiny arms
+376,FM238.jpg,1.0,False,1.2,False,nothing
+377,FM245.jpg,1.0,False,1.3,False,nothing
+378,FM249.jpg,1.0,False,2.2,False,nothing
+379,FM250.jpg,1.8,False,1.9,False,nothing
+380,FM254.jpg,1.4,False,1.9,False,nothing
+381,FM261.jpg,2.8,False,2.6,False,Dog's rear end with head in water
+382,FM284.jpg,4.4,False,2.4,False,nothing
+383,FM287.jpg,1.6,False,3.4,False,Shark-shaped pet bed
+384,FM293.jpg,1.0,False,2.0,False,Person making hand glasses gesture at blank wall
+385,FM298.jpg,2.0,False,2.0,False,nothing
+386,FM299.jpg,3.1666666666666665,False,4.7,True,Boy jumps hilariously while rope lies on ground
+387,FM30.jpg,2.2,False,2.4,False,nothing
+388,FM307.jpg,3.0,False,2.1,False,nothing
+389,FM311.jpg,2.0,False,4.0,False,Man flips off a tree; gag missing
+390,FM313.jpg,1.0,False,1.2,False,nothing
+391,FM319.jpg,1.0,False,1.4,False,nothing
+392,FM321.jpg,1.875,False,2.7,False,statue dog seems to beg from monk
+393,FM322.jpg,2.25,False,2.2,False,nothing
+394,FM334.jpg,2.2,False,1.5,False,nothing
+395,FM336.jpg,1.6,False,1.3,False,nothing
+396,FM342.jpg,2.8,False,1.5,False,nothing
+397,FM348.jpg,1.0,False,1.3,False,nothing
+398,FM359.jpg,1.0,False,2.2,False,nothing
+399,FM36.jpg,1.0,False,1.9,False,Man casually watches burning vehicle
+400,FM370.jpg,1.8,False,5.0,True,Grumpy cat sulking by coffee
+401,FM382.jpg,1.0,False,1.5,False,nothing
+402,FM387.jpg,6.6,False,5.2,True,Enormous dreadlocks piled above his head
+403,FM41.jpg,1.25,False,1.5,False,nothing
+404,FM436.jpg,1.0,False,2.3,False,"nothing, coach statue"
+405,FM449.jpg,2.4,False,2.4,False,"nothing, bear statue"
+406,FM455.jpg,1.0,False,1.5,False,nothing
+407,FM458.jpg,6.0,False,2.1,False,nothing
+408,FM46.jpg,5.6,False,3.4,False,coffin on wheels
+409,FM465.jpg,1.6,False,4.2,False,Statue seems to hold a head; kid touches statue
+410,FM468.jpg,3.0,False,4.2,True,Woman leaning and screaming on street
+411,FM484.jpg,1.8,False,2.3,False,nothing
+412,FM492.jpg,2.2,False,2.0,False,nothing
+413,FM493.jpg,2.8333333333333335,False,2.7,False,Woman stands on something to kiss man; role reversal
+414,FM504.jpg,3.8,False,3.2,False,Statue in dramatic dabbing pose
+415,FM513.jpg,3.6,False,3.4,False,Woman holding onto nothing on the subway
+416,FM528.jpg,3.4,False,3.5,False,Man with upside-down mouth expression
+417,FM531.jpg,1.0,False,1.5,False,nothing
+418,FM532.jpg,1.0,False,1.5,False,nothing
+419,FM534.jpg,2.4,False,1.6,False,nothing
+420,FM548.jpg,4.0,False,2.7,False,Laughing unicycle statue
+421,FM553.jpg,7.4,False,4.0,False,Gorilla statue sitting in a shop
+422,FM555.jpg,1.6,False,2.2,False,nothing
+423,FM558.jpg,1.4285714285714286,False,2.5,False,"nothing; woman on subway, bent pole"
+424,FM561.jpg,2.4,False,3.6,False,Man opens wide for an empty spoon
+425,FM568.jpg,2.6,False,1.9,False,nothing
+426,FM57.jpg,1.0,False,2.3,False,nothing
+427,FM579.jpg,1.0,False,4.2,False,Statue seems to blow clouds from trumpet
+428,FM59.jpg,5.4,False,5.4,True,Towel-wrapped small child posing seriously
+429,FM611.jpg,3.8333333333333335,False,3.5,False,Toddler crying dramatically in hoodie
+430,FM615.jpg,3.625,False,2.0,False,nothing
+431,FM616.jpg,2.0,False,1.9,False,nothing
+432,FM627.jpg,5.0,False,3.2,False,Mattress carried on the van roof
+433,FM636.jpg,1.625,False,5.0,True,"Fake giant pregnant belly, bewildered doctor"
+434,FM64.jpg,1.0,False,3.4,False,Foot close-up with only four toes
+435,FM668.jpg,1.0,False,1.5,False,nothing
+436,FM706.jpg,3.0,False,1.5,False,nothing
+437,FM727.jpg,1.8,False,2.6,False,Man peeing at urinal with window
+438,FM738.jpg,5.0,False,5.4,True,Man's wild face on roller coaster
+439,FM747.jpg,4.0,False,3.0,False,Confusing arms around the waist in couple photo
+440,FM750.jpg,2.2,False,3.6,False,Swing seat missing; girl seems to float
+441,FM759.jpg,1.6,False,1.5,False,nothing
+442,FM762.jpg,2.0,False,2.4,False,Couple's awkward hand signs
+443,FM766.jpg,4.4,False,4.3,True,Grumpy old man facing blazing birthday candles
+444,FM767.jpg,2.4444444444444446,False,3.8,False,Man with head down on supermarket floor
+445,FM768.jpg,5.4,False,3.9,False,Soldier gazes at knife like a phone
+446,FM775.jpg,1.0,False,2.9,False,Follow-me pose with nobody holding her hand
+447,FM790.jpg,4.8,False,3.8,False,Laughing students goofing around in selfie
+448,FM792.jpg,1.0,False,2.2,False,nothing much; vaccination waiting area
+449,FM799.jpg,4.2,False,5.6,True,Kitten faces giant plush shark
+450,FM821.jpg,6.4,False,6.3,True,Cat peeks sideways around the door
+451,FM835.jpg,4.4,False,3.6,False,Capybaras float calmly at glass tank
+452,FM85.jpg,4.2,False,1.7,False,nothing
+453,FM880.jpg,3.625,False,2.0,False,Destroyed sofa
+454,FM889.jpg,5.0,False,5.9,True,Startled husky staring from window in posed stance
+455,FM900.jpg,1.0,False,2.2,False,Officiant hidden behind kissing couple
+456,FM908.jpg,3.8,False,2.6,False,Horse looming behind posing policemen
+457,FM91.jpg,3.0,False,2.5,False,nothing
+458,FM911.jpg,3.4,False,2.9,False,nothing
+459,FM917.jpg,2.2,False,1.3,False,nothing
+460,FM925.jpg,1.0,False,1.2,False,nothing
+461,FM930.jpg,2.8,False,1.9,False,nothing
+462,FM931.jpg,1.0,False,2.6,False,Only dog's rear half visible
+463,FM934.jpg,1.6,False,3.8,False,Man lounging on bench with oddly twisted legs
+464,FM935.jpg,6.4,False,5.8,True,Smug dog outsmarts fake ball throws
+465,FM939.jpg,1.0,False,2.9,False,Awkward wedding with enormous dress
+466,FM940.jpg,1.2857142857142858,False,1.6,False,nothing
+467,FM941.jpg,1.0,False,2.2,False,nothing; wedding kiss
+468,FM943.jpg,3.2,False,3.2,False,Groom looks blank and nervous at altar
+469,FM946.jpg,1.0,False,2.1,False,nothing
+470,FM954.jpg,1.8,False,2.4,False,Man's face looks slightly swapped
+471,FM969.jpg,3.4,False,1.9,False,nothing
+472,FM979.jpg,3.8,False,1.7,False,nothing
+473,FM984.jpg,3.6,False,4.2,False,Grinning chef with enormous pot
+474,FM985.jpg,2.4,False,2.4,False,Grumpy little witch in classroom
+475,FM989.jpg,3.8,False,3.7,False,toddler bawling in toy store
+476,M1001.jpg,3.0,False,3.0,False,nothing; man grinning in church
+477,M1007.jpg,3.6666666666666665,False,3.4,False,"Dog with a proud, skeptical expression"
+478,M1010.jpg,2.0,False,1.3,False,nothing
+479,M1021.jpg,2.3333333333333335,False,5.5,True,"Worried, wide-eyed frowning pug"
+480,M1036.jpg,3.6666666666666665,False,1.4,False,nothing
+481,M1037.jpg,2.0,False,3.0,False,Surreal doll-like queen underwater among fish
+482,M1040.jpg,5.0,False,4.2,False,Camel's smug face
+483,M1047.jpg,1.0,False,3.1,False,boss looks over office cubicles from above
+484,M1058.jpg,1.0,False,2.0,False,nothing
+485,M1060.jpg,6.333333333333333,False,4.0,True,Woman photographs masked man instead of cutout
+486,M1064.jpg,4.0,False,2.6,False,nothing; photographer lying in grass
+487,M1074.jpg,1.3333333333333333,False,2.9,False,Man thinking with visible brain
+488,M1076.jpg,1.0,False,2.5,False,"nothing, Pikachu costume parts"
+489,M1077.jpg,3.6666666666666665,False,6.2,True,Pope seems about to punch a man
+490,M1079.jpg,4.666666666666667,False,5.0,True,Fluffy grumpy dog beside happy dog
+491,M1084.jpg,1.0,False,2.0,False,nothing
+492,M1093.jpg,4.666666666666667,False,3.1,False,Girl gives side-eye beside man on subway
+493,M1095.jpg,2.0,False,4.6,True,Dog sitting on person hidden behind
+494,M1096.jpg,2.3333333333333335,False,2.4,False,Odd looking Cybertruck
+495,M1106.jpg,4.166666666666667,False,3.4,False,Big street poster of grimacing mustached man
+496,M1107.jpg,1.0,False,3.9,False,Distorted muscular man in hot tub
+497,M1114.jpg,5.333333333333333,False,2.8,False,"Toothpaste-like strip from faucet, confusing"
+498,M1115.jpg,1.6666666666666667,False,3.0,False,Suited man grinning and pointing at plants
+499,M1116.jpg,2.3333333333333335,False,2.2,False,Person asleep on a walkway
+500,M112.jpg,4.5,False,1.6,False,nothing
+501,M117.jpg,2.0,False,2.6,False,Sleepy sad moon
+502,M131.jpg,3.0,False,3.5,False,Pencil sharpener as a mine
+503,M14.jpg,6.0,False,4.7,True,Giraffe's odd deadpan face
+504,M154.jpg,2.6666666666666665,False,3.2,False,"Older man on swing, badly edited"
+505,M156.jpg,3.4,False,2.6,False,Selfie boy with odd badly edited background
+506,M16.jpg,4.5,False,5.0,True,Basketball player flying like Superman without ball
+507,M18.jpg,4.0,False,3.9,False,Giraffe on playground slide
+508,M181.jpg,1.6,False,2.4,False,Cloud raining light bulbs
+509,M183.jpg,1.3333333333333333,False,1.2,False,nothing
+510,M196.jpg,3.5714285714285716,False,2.0,False,nothing
+511,M2.jpg,5.8,False,2.8,False,Man plucks wings while feeding the angel
+512,M208.jpg,5.8,False,5.4,True,Muscular bulldog leaping awkwardly
+513,M215.jpg,4.111111111111111,False,2.7,False,Glitched face of man at computer
+514,M22.jpg,4.857142857142857,False,3.0,False,"Crowd stares at sun, one man looks away"
+515,M221.jpg,4.0,False,1.8,False,nothing
+516,M223.jpg,4.857142857142857,False,5.0,True,Baby lounging on beach like an adult
+517,M228.jpg,1.8,False,2.8,False,nothing
+518,M229.jpg,1.0,False,2.0,False,nothing
+519,M231.jpg,1.0,False,1.4,False,nothing
+520,M232.jpg,5.0,False,3.3,False,"Shocked child bundled in winter clothes, badly edited"
+521,M248.jpg,1.5,False,3.9,False,Tiny rowboat faces huge warship
+522,M25.jpg,5.571428571428571,False,2.2,False,nothing
+523,M259.jpg,3.6,False,4.7,True,Man sunbathing in mask on driftwood chair
+524,M261.jpg,5.4,False,1.2,False,nothing
+525,M263.jpg,2.0,False,1.1,False,nothing
+526,M265.jpg,4.2,False,3.4,False,Dog's nose in close-up
+527,M268.jpg,3.8,False,2.3,False,Flooded kitchen
+528,M274.jpg,1.4,False,2.0,False,nothing
+529,M280.jpg,5.0,False,3.3,False,Dropped ice cream melting
+530,M29.jpg,3.0,False,2.4,False,Women chat; shadows suggest hidden meaning
+531,M293.jpg,4.3,False,2.6,False,nothing
+532,M313.jpg,1.1666666666666667,False,1.3,False,nothing
+533,M321.jpg,5.3,False,2.3,False,nothing
+534,M322.jpg,3.4,False,4.8,True,Grumpy cat peeking out of cardboard hole
+535,M331.jpg,3.0,False,1.7,False,nothing
+536,M332.jpg,5.25,False,2.8,False,Man at beach with distorted edited feet
+537,M338.jpg,3.4,False,1.5,False,nothing
+538,M34.jpg,1.0,False,2.0,False,nothing
+539,M341.jpg,3.6,False,3.6,False,nothing; dog sitting in leaves
+540,M344.jpg,3.9,False,1.9,False,nothing
+541,M345.jpg,6.4,False,3.6,False,Dog with skeptical one-eyed look
+542,M35.jpg,3.6,False,5.2,True,Teabag relaxing in cup like hot tub
+543,M352.jpg,3.7,False,1.4,False,nothing
+544,M361.jpg,4.6,False,5.0,True,Man rides invisible or tiny bike
+545,M366.jpg,4.142857142857143,False,1.5,False,nothing
+546,M37.jpg,5.7,False,3.6,False,"Surgeons operate on hand, removed object missing"
+547,M371.jpg,4.0,False,2.8,False,nothing
+548,M379.jpg,2.8,False,2.0,False,nothing
+549,M384.jpg,4.375,False,1.7,False,nothing
+550,M390.jpg,1.6,False,5.9,True,Toddler shrugging cluelessly
+551,M40.jpg,2.4,False,3.8,False,Cyclist riding off a cliff edge
+552,M401.jpg,3.6,False,4.0,False,Little boy exaggerates his height
+553,M405.jpg,1.0,False,1.3,False,nothing
+554,M418.jpg,3.1666666666666665,False,2.4,False,"Woman juggling phone, headphones and laptop"
+555,M421.jpg,1.5,False,2.0,False,nothing
+556,M422.jpg,3.3,False,2.5,False,nothing
+557,M425.jpg,4.0,False,1.4,False,nothing
+558,M432.jpg,3.3,False,1.2,False,nothing
+559,M435.jpg,1.8333333333333333,False,1.3,False,nothing
+560,M439.jpg,3.2857142857142856,False,3.6,False,Man hunched at tiny retro computer
+561,M441.jpg,2.0,False,3.4,False,Washington smirking on the dollar bill
+562,M445.jpg,3.142857142857143,False,1.8,False,nothing
+563,M447.jpg,3.6666666666666665,False,3.7,False,Dog staring at blank wall
+564,M449.jpg,4.5,False,2.8,False,Snails racing slowly
+565,M451.jpg,1.0,False,1.9,False,Something buried in snow
+566,M454.jpg,4.666666666666667,False,3.8,False,Mirror reflects man's back instead of face
+567,M466.jpg,5.5,False,3.8,False,Odd rooster-goose hybrid bird
+568,M468.jpg,5.2,False,4.0,False,Kid with crooked oversized glasses
+569,M471.jpg,4.4,False,2.3,False,Skull with edited eyes
+570,M472.jpg,3.769230769230769,False,3.2,False,Skull with crooked goofy teeth
+571,M484.jpg,3.625,False,3.5,False,Perspective: man seems to wipe or wave over parking lot
+572,M486.jpg,4.2,False,1.5,False,nothing
+573,M49.jpg,5.2,False,3.0,False,Bride's huge awkward dress
+574,M496.jpg,6.285714285714286,False,4.4,True,Man with a comically long nose
+575,M50.jpg,3.6,False,2.7,False,Snowboarder stepping off a ledge into air
+576,M502.jpg,5.2,False,1.8,False,nothing
+577,M513.jpg,2.0,False,2.7,False,nothing
+578,M516.jpg,1.75,False,2.3,False,Man feeds winged person while clipping wings
+579,M52.jpg,4.2,False,2.6,False,Surreal hand with block of fingers
+580,M541.jpg,4.625,False,3.2,False,Sad chef character pouring chocolate sauce
+581,M554.jpg,3.0,False,3.5,False,Butter cube dances near a pancake
+582,M557.jpg,4.0,False,4.5,True,Blindfolded ball about to be launched from seesaw
+583,M560.jpg,4.9,False,3.0,False,Cookie bathing in a bowl of milk
+584,M561.jpg,1.0,False,1.1,False,nothing
+585,M564.jpg,2.0,False,1.5,False,nothing
+586,M565.jpg,6.0,False,6.9,True,Cool dog in sunglasses making hand sign
+587,M567.jpg,1.1666666666666667,False,2.2,False,Sloth with face erased
+588,M57.jpg,3.2,False,5.2,True,Dinosaur alarmed by incoming meteor
+589,M573.jpg,3.4,False,4.2,False,Dog's odd skeptical face
+590,M590.jpg,4.857142857142857,False,3.0,False,Blurred pet wrecking toilet paper
+591,M593.jpg,6.6,False,5.1,True,Rat standing with legs spread wide
+592,M605.jpg,1.0,False,1.3,False,nothing
+593,M610.jpg,4.0,False,4.3,True,Tomato tucked in bed
+594,M611.jpg,4.0,False,3.0,False,Tea bag relaxing in cup like a bath
+595,M614.jpg,5.6,False,4.0,False,Odd-shaped people facing distorting mirrors
+596,M621.jpg,5.375,False,5.0,True,Boy in suit with aviator goggles
+597,M629.jpg,4.857142857142857,False,2.7,False,Sharpener and pencil without faces
+598,M634.jpg,6.428571428571429,False,4.6,False,paper plane dreams of being real airplane
+599,M637.jpg,5.1,False,4.6,True,Bulbs evolve into an ice cream cone
+600,M643.jpg,4.8,False,5.0,True,Flat sleepy bulldog with huge ears
+601,M646.jpg,1.1666666666666667,False,1.8,False,nothing
+602,M651.jpg,1.8,False,1.3,False,nothing
+603,M653.jpg,5.1,False,3.3,False,Toddler drawing on the wall while drinking
+604,M657.jpg,1.3333333333333333,False,1.2,False,nothing
+605,M658.jpg,2.1666666666666665,False,1.3,False,nothing
+606,M661.jpg,5.2,False,3.7,False,Goat with no face
+607,M67.jpg,4.9,False,3.8,False,Rowdy class versus angelic class
+608,M675.jpg,4.375,False,2.6,False,Stylized portrait with odd face
+609,M681.jpg,4.333333333333333,False,4.2,False,Confused dog stares by empty plate
+610,M689.jpg,4.6,False,2.4,False,Suitcase and camera riding a skateboard
+611,M693.jpg,6.375,False,5.9,True,dog sleeping in bed like a person by alarm clock
+612,M699.jpg,4.2,False,2.4,False,Barbell floating without a lifter
+613,M70.jpg,5.571428571428571,False,5.0,True,Odd distorted head with strange haircut
+614,M700.jpg,5.4,False,2.4,False,Wrecked car still around
+615,M704.jpg,4.125,False,1.9,False,nothing
+616,M705.jpg,1.1666666666666667,False,1.4,False,nothing
+617,M706.jpg,3.6,False,2.0,False,nothing
+618,M717.jpg,4.333333333333333,False,1.6,False,nothing
+619,M724.jpg,3.875,False,3.3,False,Justice statue rolls on a cart
+620,M750.jpg,5.857142857142857,False,4.2,False,Man salts another man from a tree
+621,M755.jpg,1.8,False,2.3,False,"Man bowing to kiss hand, satire"
+622,M775.jpg,4.8,False,2.3,False,nothing
+623,M778.jpg,6.6,False,2.8,False,Boy tapes cheerful drawings over gloomy window
+624,M783.jpg,2.6,False,4.0,False,Money versus love ironies in cartoon
+625,M784.jpg,5.4,False,4.4,False,Everyone films plane emergency on phones
+626,M790.jpg,4.875,False,3.5,False,Shin-chan in underwear
+627,M792.jpg,4.666666666666667,False,1.7,False,nothing
+628,M794.jpg,3.4,False,3.6,False,Puppy with guilty wide-eyed look
+629,M803.jpg,3.6,False,5.0,True,Royal lady shocked by groping dinner neighbor
+630,M804.jpg,6.0,False,2.6,False,Mowing a lawn above buried figures
+631,M824.jpg,4.6,False,1.9,False,nothing
+632,M843.jpg,3.8,False,1.5,False,nothing
+633,M844.jpg,6.0,False,2.1,False,Orange beside its juice
+634,M862.jpg,1.0,False,2.7,False,Watermelon resembling buttocks
+635,M869.jpg,5.333333333333333,False,5.2,True,Child in bunny costume slumped over swing
+636,M870.jpg,5.875,False,3.0,False,Sloth-shaped pendant hanging from chain
+637,M879.jpg,5.333333333333333,False,3.4,False,Man squats on cliff edge taking photo
+638,M899.jpg,3.142857142857143,False,2.2,False,nothing
+639,M90.jpg,1.1666666666666667,False,4.8,True,Bat floats while player shrugs
+640,M904.jpg,4.5,False,2.4,False,Pole vaulter running with pole
+641,M908.jpg,5.4,False,3.0,False,Strange skeletal figures playing cards
+642,M911.jpg,4.8,False,2.7,False,Badly drawn anime face
+643,M913.jpg,5.375,False,2.6,False,nothing
+644,M92.jpg,5.0,False,3.5,False,Businessmen laid out like identical cards
+645,M925.jpg,3.888888888888889,False,4.0,False,Goofy cartoon snail crawling slowly
+646,M928.jpg,4.0,False,3.4,False,Strange costumed DJs
+647,M935.jpg,1.1666666666666667,False,2.4,False,Businessman holding weird garbled objects
+648,M941.jpg,2.5,False,3.3,False,Person making snow angel
+649,M944.jpg,3.4444444444444446,False,2.8,False,Odd fish with garish tail
+650,M95.jpg,4.0,False,3.6,False,Climber looks disappointed at the summit
+651,M958.jpg,4.714285714285714,False,4.2,False,Silly distorted martial arts pose
+652,M96.jpg,3.5,False,3.3,False,"Bathing women surprised, one covering with towel"
+653,M961.jpg,5.75,False,2.4,False,nothing
+654,M964.jpg,1.4,False,3.9,False,"Mismatched shorts, striped socks, and yellow shoes"
+655,M974.jpg,2.0,False,1.9,False,nothing
+656,M978.jpg,4.1,False,2.3,False,nothing
+657,M980.jpg,3.6,False,4.0,False,"Man laughing exaggeratedly with phone, odd fingers"
+658,M984.jpg,4.6,False,3.3,False,Sad-looking pirate
+659,M999.jpg,3.3333333333333335,False,3.1,False,Nonsensical stop sign within warning sign
+660,O1016.jpg,4.625,False,1.5,False,nothing
+661,O1017.jpg,6.166666666666667,False,5.7,True,Dog wrapped in blanket like a person
+662,O1026.jpg,4.5,False,3.6,False,Crime chalk outline zigzagging down stairs
+663,O1061.jpg,1.1666666666666667,False,3.8,False,Schoolboy feet up throwing paper plane
+664,O108.jpg,4.166666666666667,False,4.6,True,Politician wearing endless stacked masks
+665,O1135.jpg,3.4,False,6.6,True,Dog with donuts for eyes
+666,O1136.jpg,3.8,False,6.0,True,Dog howls from balcony like a neighbor
+667,O1145.jpg,3.6,False,2.8,False,nothing
+668,O1169.jpg,3.857142857142857,False,5.0,True,Big-nosed monkey leaping
+669,O1175.jpg,5.4,False,4.7,True,Toy chicks wearing sunglasses and hats
+670,O1205.jpg,4.166666666666667,False,5.0,True,Kid caught drawing on wall
+671,O1224.jpg,5.2,False,4.5,True,Bison walks in traffic like a car
+672,O1243.jpg,5.8,False,6.1,True,Dog-frog hybrid on a branch
+673,O1259.jpg,5.4,False,5.4,True,businessman burying head in sand like ostrich
+674,O1343.jpg,3.8,False,4.6,False,Kids gleefully smearing paint on faces
+675,O1424.jpg,5.4,False,4.7,False,trash wave monster chases littering woman
+676,O1479.jpg,4.2,False,4.7,True,Pole vaulter's awkward screaming mid-air pose
+677,O1490.jpg,4.8,False,6.0,True,Mad scientist panda's experiment explodes
+678,O1548.jpg,3.6,False,2.6,False,Boy sawing the plank carelessly
+679,O1550.jpg,5.833333333333333,False,6.4,True,"Basketball player screaming, afraid of ball"
+680,O1632.jpg,4.6,False,3.9,False,Awkward AI argument with odd limbs and pointing
+681,O1729.jpg,5.666666666666667,False,6.2,True,Serious family portrait with sad clown
+682,O1746.jpg,8.666666666666666,False,4.5,False,Chicks puzzled by their shadows
+683,O178.jpg,3.4,False,6.2,True,Sun combing its rays like hair
+684,O182.jpg,5.1,False,4.8,True,"Penguin struggles with mallet, rabbit panics"
+685,O235.jpg,5.8,False,6.0,True,Rick and Morty version of The Scream
+686,O257.jpg,4.8,False,5.6,True,graduate ends up selling bras
+687,O258.jpg,5.5,False,4.3,False,Shin-chan and father eat toast identically
+688,O278.jpg,4.5,False,5.5,True,Giant sun rubs tiny dog's belly
+689,O333.jpg,3.3333333333333335,False,1.9,False,nothing
+690,O348.jpg,6.0,False,5.8,True,"Battery ages, drains and dies like a person"
+691,O437.jpg,2.4,False,4.5,True,Girl's plush toys become passed-out men
+692,O46.jpg,8.4,False,5.3,True,Penguin misses tennis ball and dabs
+693,O469.jpg,5.444444444444445,False,4.9,True,Homer begs Bart while mobster threatens onscreen
+694,O474.jpg,5.75,False,3.8,False,Deformed AI dogs fighting over bones
+695,O522.jpg,5.2,False,4.7,False,book umbrella shields from raining phones
+696,O557.jpg,3.6666666666666665,False,6.7,True,Jesus walks dog on water
+697,O626.jpg,3.0,False,3.4,False,Men gawk at odd skinny woman in cartoon
+698,O631.jpg,1.0,False,4.6,True,Football player's helmet twisted off in pile
+699,O65.jpg,1.1666666666666667,False,3.4,False,Others' negativity blacks out man's happy thoughts
+700,O663.jpg,5.714285714285714,False,3.7,False,"Man running, hanging from clock hands"
+701,O723.jpg,2.0,False,4.0,False,child sneakily licks whisk
+702,O763.jpg,5.4,False,3.0,False,Blue fish swims opposite way from the group
+703,O793.jpg,4.0,False,3.8,False,Dog and boy running through snow
+704,O855.jpg,4.0,False,4.8,True,Guilty dog being scolded
+705,O884.jpg,1.4,False,3.4,False,Band-aid shaped like speech bubble

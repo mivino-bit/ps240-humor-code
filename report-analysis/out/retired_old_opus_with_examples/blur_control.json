@@ -1,0 +1,465 @@
+{
+  "pairs_in_test_set": 301,
+  "well_aligned_pairs": 209,
+  "alignment_rule": "at least 80% of 224 x 224 pixels change by less than 0.1 (pixel values from -1 to 1) in every color channel",
+  "blur": "PIL ImageFilter.GaussianBlur on the 224 x 224 picture each encoder's processor makes",
+  "bootstrap": "5000 resamples of pairs",
+  "encoders": {
+    "SigLIP 2 + ridge": {
+      "main readout (all training images)": {
+        "real_edit": {
+          "share_of_pairs_rated_lower": {
+            "value": 0.947,
+            "interval": [
+              0.914,
+              0.976
+            ]
+          },
+          "mean_drop": {
+            "value": 0.639,
+            "interval": [
+              0.567,
+              0.712
+            ]
+          }
+        },
+        "blur_of_original": {
+          "radius 0.6 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.962,
+              "interval": [
+                0.933,
+                0.986
+              ]
+            },
+            "mean_drop": {
+              "value": 0.265,
+              "interval": [
+                0.244,
+                0.287
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 0.416,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.923,
+              "interval": [
+                0.885,
+                0.957
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.591,
+              "interval": [
+                0.522,
+                0.662
+              ]
+            }
+          },
+          "radius 1.2 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.995,
+              "interval": [
+                0.986,
+                1.0
+              ]
+            },
+            "mean_drop": {
+              "value": 0.693,
+              "interval": [
+                0.653,
+                0.735
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 1.086,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.904,
+              "interval": [
+                0.861,
+                0.943
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.504,
+              "interval": [
+                0.441,
+                0.57
+              ]
+            }
+          },
+          "radius 2.0 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.995,
+              "interval": [
+                0.986,
+                1.0
+              ]
+            },
+            "mean_drop": {
+              "value": 0.938,
+              "interval": [
+                0.884,
+                0.993
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 1.469,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.904,
+              "interval": [
+                0.866,
+                0.943
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.412,
+              "interval": [
+                0.355,
+                0.471
+              ]
+            }
+          }
+        }
+      },
+      "edit-blind readout (unedited training images only)": {
+        "real_edit": {
+          "share_of_pairs_rated_lower": {
+            "value": 0.861,
+            "interval": [
+              0.813,
+              0.909
+            ]
+          },
+          "mean_drop": {
+            "value": 0.221,
+            "interval": [
+              0.191,
+              0.251
+            ]
+          }
+        },
+        "blur_of_original": {
+          "radius 0.6 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.866,
+              "interval": [
+                0.818,
+                0.909
+              ]
+            },
+            "mean_drop": {
+              "value": 0.089,
+              "interval": [
+                0.077,
+                0.101
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 0.402,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.837,
+              "interval": [
+                0.785,
+                0.89
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.202,
+              "interval": [
+                0.172,
+                0.231
+              ]
+            }
+          },
+          "radius 1.2 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.962,
+              "interval": [
+                0.933,
+                0.986
+              ]
+            },
+            "mean_drop": {
+              "value": 0.291,
+              "interval": [
+                0.265,
+                0.316
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 1.314,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.847,
+              "interval": [
+                0.799,
+                0.895
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.176,
+              "interval": [
+                0.15,
+                0.204
+              ]
+            }
+          },
+          "radius 2.0 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.962,
+              "interval": [
+                0.933,
+                0.986
+              ]
+            },
+            "mean_drop": {
+              "value": 0.404,
+              "interval": [
+                0.371,
+                0.436
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 1.824,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.799,
+              "interval": [
+                0.742,
+                0.852
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.137,
+              "interval": [
+                0.113,
+                0.163
+              ]
+            }
+          }
+        }
+      }
+    },
+    "CLIP + ridge": {
+      "main readout (all training images)": {
+        "real_edit": {
+          "share_of_pairs_rated_lower": {
+            "value": 0.919,
+            "interval": [
+              0.88,
+              0.952
+            ]
+          },
+          "mean_drop": {
+            "value": 0.484,
+            "interval": [
+              0.419,
+              0.552
+            ]
+          }
+        },
+        "blur_of_original": {
+          "radius 0.6 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.938,
+              "interval": [
+                0.904,
+                0.967
+              ]
+            },
+            "mean_drop": {
+              "value": 0.14,
+              "interval": [
+                0.127,
+                0.154
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 0.29,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.885,
+              "interval": [
+                0.842,
+                0.928
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.468,
+              "interval": [
+                0.403,
+                0.537
+              ]
+            }
+          },
+          "radius 1.2 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.99,
+              "interval": [
+                0.976,
+                1.0
+              ]
+            },
+            "mean_drop": {
+              "value": 0.419,
+              "interval": [
+                0.384,
+                0.453
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 0.866,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.88,
+              "interval": [
+                0.833,
+                0.923
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.366,
+              "interval": [
+                0.313,
+                0.424
+              ]
+            }
+          },
+          "radius 2.0 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.986,
+              "interval": [
+                0.967,
+                1.0
+              ]
+            },
+            "mean_drop": {
+              "value": 0.734,
+              "interval": [
+                0.683,
+                0.785
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 1.517,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.842,
+              "interval": [
+                0.789,
+                0.89
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.24,
+              "interval": [
+                0.201,
+                0.283
+              ]
+            }
+          }
+        }
+      },
+      "edit-blind readout (unedited training images only)": {
+        "real_edit": {
+          "share_of_pairs_rated_lower": {
+            "value": 0.842,
+            "interval": [
+              0.789,
+              0.89
+            ]
+          },
+          "mean_drop": {
+            "value": 0.176,
+            "interval": [
+              0.147,
+              0.207
+            ]
+          }
+        },
+        "blur_of_original": {
+          "radius 0.6 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.837,
+              "interval": [
+                0.785,
+                0.885
+              ]
+            },
+            "mean_drop": {
+              "value": 0.057,
+              "interval": [
+                0.049,
+                0.065
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 0.324,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.852,
+              "interval": [
+                0.804,
+                0.9
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.165,
+              "interval": [
+                0.136,
+                0.196
+              ]
+            }
+          },
+          "radius 1.2 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.856,
+              "interval": [
+                0.809,
+                0.904
+              ]
+            },
+            "mean_drop": {
+              "value": 0.179,
+              "interval": [
+                0.157,
+                0.201
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 1.016,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.737,
+              "interval": [
+                0.679,
+                0.799
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.115,
+              "interval": [
+                0.092,
+                0.139
+              ]
+            }
+          },
+          "radius 2.0 px": {
+            "share_of_pairs_rated_lower": {
+              "value": 0.885,
+              "interval": [
+                0.837,
+                0.928
+              ]
+            },
+            "mean_drop": {
+              "value": 0.293,
+              "interval": [
+                0.26,
+                0.327
+              ]
+            },
+            "drop_as_share_of_real_edit_drop": 1.664,
+            "both_blurred_original_still_higher_share": {
+              "value": 0.742,
+              "interval": [
+                0.679,
+                0.799
+              ]
+            },
+            "both_blurred_mean_gap": {
+              "value": 0.074,
+              "interval": [
+                0.058,
+                0.092
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "pairs_used": 165,
+  "pairs_total": 301,
+  "typical_share_of_rise_in_steepest_fifth": 0.59,
+  "a_straight_line_would_give": 0.2,
+  "jump_lands_within_10pct_in_mirror_image": 0.897,
+  "average_curve_at_0_10_to_100pct": [
+    0.0,
+    0.08,
+    0.2,
+    0.31,
+    0.44,
+    0.58,
+    0.7,
+    0.82,
+    0.91,
+    0.96,
+    1.0
+  ],
+  "control_random_readouts": {
+    "average": 0.612,
+    "sd": 0.06,
+    "runs": 199
+  }
+}

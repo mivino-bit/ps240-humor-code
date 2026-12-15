@@ -1,0 +1,25 @@
+% made by report-analysis/make_paper_tables.py
+\begin{tabular}{llcccc}
+\toprule
+ & Readout & & Rated lower & & Original still \\
+Encoder & fitted on & Change & (\% of pairs) & Mean drop & higher (\%) \\
+\midrule
+SigLIP 2 & all training images & joke edited out & 95 & 0.64 [0.57, 0.71] & \\
+ & & blur, 0.6 px & 96 & 0.265 [0.24, 0.29] & 92 \\
+ & & blur, 1.2 px & 100 & 0.69 [0.65, 0.735] & 90 \\
+ & & blur, 2.0 px & 100 & 0.94 [0.88, 0.99] & 90 \\
+SigLIP 2 & unedited images only & joke edited out & 86 & 0.22 [0.19, 0.25] & \\
+ & & blur, 0.6 px & 87 & 0.09 [0.08, 0.10] & 84 \\
+ & & blur, 1.2 px & 96 & 0.29 [0.265, 0.32] & 85 \\
+ & & blur, 2.0 px & 96 & 0.40 [0.37, 0.44] & 80 \\
+\midrule
+CLIP & all training images & joke edited out & 92 & 0.48 [0.42, 0.55] & \\
+ & & blur, 0.6 px & 94 & 0.14 [0.13, 0.15] & 89 \\
+ & & blur, 1.2 px & 99 & 0.42 [0.38, 0.45] & 88 \\
+ & & blur, 2.0 px & 99 & 0.73 [0.68, 0.785] & 84 \\
+CLIP & unedited images only & joke edited out & 84 & 0.18 [0.15, 0.21] & \\
+ & & blur, 0.6 px & 84 & 0.06 [0.05, 0.065] & 85 \\
+ & & blur, 1.2 px & 86 & 0.18 [0.16, 0.20] & 74 \\
+ & & blur, 2.0 px & 89 & 0.29 [0.26, 0.33] & 74 \\
+\bottomrule
+\end{tabular}

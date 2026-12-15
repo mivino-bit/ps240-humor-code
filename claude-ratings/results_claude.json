@@ -1,0 +1,95 @@
+{
+  "main results": {
+    "SigLIP 2": {
+      "MAE": 1.331,
+      "RMSE": 1.633,
+      "r": 0.528,
+      "RMSE interval": [
+        1.558,
+        1.71
+      ],
+      "r interval": [
+        0.478,
+        0.575
+      ]
+    },
+    "Claude": {
+      "MAE": 1.208,
+      "RMSE": 1.534,
+      "r": 0.672,
+      "RMSE interval": [
+        1.453,
+        1.612
+      ],
+      "r interval": [
+        0.632,
+        0.712
+      ]
+    },
+    "Claude, rescaled": {
+      "MAE": 1.14,
+      "RMSE": 1.412,
+      "r": 0.672,
+      "RMSE interval": [
+        1.344,
+        1.479
+      ],
+      "r interval": [
+        0.632,
+        0.712
+      ]
+    },
+    "Claude + SigLIP 2": {
+      "MAE": 1.131,
+      "RMSE": 1.402,
+      "r": 0.679,
+      "RMSE interval": [
+        1.334,
+        1.469
+      ],
+      "r interval": [
+        0.639,
+        0.717
+      ]
+    }
+  },
+  "Claude's lead over SigLIP 2": {
+    "RMSE": 0.099,
+    "RMSE interval": [
+      0.003,
+      0.197
+    ],
+    "r": 0.145,
+    "r interval": [
+      0.102,
+      0.191
+    ]
+  },
+  "funny or not": {
+    "Claude right": 0.81,
+    "interval": [
+      0.782,
+      0.838
+    ]
+  },
+  "how funny (funny images only)": {
+    "images": 352,
+    "r": 0.444,
+    "r interval": [
+      0.356,
+      0.528
+    ],
+    "better than guessing the average by": 0.109,
+    "interval": [
+      0.068,
+      0.15
+    ]
+  },
+  "joke removed (301 pairs)": {
+    "average drop, people": 2.31,
+    "average drop, Claude": 2.95,
+    "average drop, SigLIP 2": 0.75,
+    "tracks people's drops (Spearman), Claude": 0.471,
+    "tracks people's drops (Spearman), SigLIP 2": 0.261
+  }
+}

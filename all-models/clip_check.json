@@ -1,0 +1,12 @@
+{
+  "features": 512,
+  "alpha": 10000.0,
+  "test_mae": 1.355,
+  "test_rmse": 1.659,
+  "test_r": 0.507,
+  "dan_reported": {
+    "mae": 1.355,
+    "rmse": 1.659,
+    "r": 0.507
+  }
+}

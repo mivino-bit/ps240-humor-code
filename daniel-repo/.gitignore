@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+
+# Large generated artifacts (regenerate with the scripts)
+outputs/features/
+outputs/models/

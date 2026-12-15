@@ -1,0 +1,798 @@
+{
+  "observed": {
+    "label_rating_correlation": 0.579,
+    "share_funny": 0.499,
+    "sd_of_ratings": {
+      "all": 1.891,
+      "funny": 1.382,
+      "not_funny": 1.688
+    },
+    "runs": {
+      "CLIP + ridge": {
+        "r_all": 0.507,
+        "r_funny": 0.292,
+        "r_not_funny": 0.438,
+        "step_at_label": 0.206,
+        "sd": 0.654
+      },
+      "SigLIP 2 + ridge": {
+        "r_all": 0.528,
+        "r_funny": 0.282,
+        "r_not_funny": 0.432,
+        "step_at_label": 0.318,
+        "sd": 0.713
+      },
+      "GPT-6.1 Terra (no reasoning)": {
+        "r_all": 0.601,
+        "r_funny": 0.425,
+        "r_not_funny": 0.372,
+        "step_at_label": 1.408,
+        "sd": 1.92
+      },
+      "GPT-6.1 Terra (medium reasoning)": {
+        "r_all": 0.578,
+        "r_funny": 0.416,
+        "r_not_funny": 0.334,
+        "step_at_label": 1.267,
+        "sd": 1.778
+      },
+      "GPT-6.2 Sol": {
+        "r_all": 0.635,
+        "r_funny": 0.393,
+        "r_not_funny": 0.442,
+        "step_at_label": 1.51,
+        "sd": 1.761
+      },
+      "Claude Opus 5.5": {
+        "r_all": 0.672,
+        "r_funny": 0.444,
+        "r_not_funny": 0.475,
+        "step_at_label": 1.787,
+        "sd": 1.902
+      }
+    }
+  },
+  "simulations": {
+    "one person's rating SD 2.0": {
+      "sd_of_one_persons_rating": 2.0,
+      "noise_sd_of_the_mean_rating": 0.76,
+      "reliability_of_the_mean_rating": 0.84,
+      "vote_curve": {
+        "steepness": 0.5,
+        "midpoint": 4.59
+      },
+      "simulated_world": {
+        "label_rating_correlation": 0.578,
+        "share_funny": 0.497,
+        "sd_of_ratings_funny": 1.41,
+        "sd_of_ratings_not_funny": 1.67,
+        "mean_vote_among_funny": 0.71,
+        "mean_vote_among_not_funny": 0.27
+      },
+      "straight_line_rater": {
+        "CLIP + ridge": {
+          "r_all": {
+            "real_run": 0.507,
+            "simulated_mean": 0.508,
+            "simulated_95_range": [
+              0.458,
+              0.554
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.292,
+            "simulated_mean": 0.35,
+            "simulated_95_range": [
+              0.263,
+              0.432
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.438,
+            "simulated_mean": 0.44,
+            "simulated_95_range": [
+              0.36,
+              0.517
+            ],
+            "real_run_inside_range": true
+          },
+          "step_at_label": {
+            "real_run": 0.206,
+            "simulated_mean": 0.112,
+            "simulated_95_range": [
+              0.015,
+              0.211
+            ],
+            "real_run_inside_range": true
+          }
+        },
+        "SigLIP 2 + ridge": {
+          "r_all": {
+            "real_run": 0.528,
+            "simulated_mean": 0.528,
+            "simulated_95_range": [
+              0.478,
+              0.574
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.282,
+            "simulated_mean": 0.367,
+            "simulated_95_range": [
+              0.274,
+              0.458
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.432,
+            "simulated_mean": 0.459,
+            "simulated_95_range": [
+              0.381,
+              0.535
+            ],
+            "real_run_inside_range": true
+          },
+          "step_at_label": {
+            "real_run": 0.318,
+            "simulated_mean": 0.125,
+            "simulated_95_range": [
+              0.011,
+              0.233
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "GPT-6.1 Terra (no reasoning)": {
+          "r_all": {
+            "real_run": 0.601,
+            "simulated_mean": 0.601,
+            "simulated_95_range": [
+              0.56,
+              0.639
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.425,
+            "simulated_mean": 0.43,
+            "simulated_95_range": [
+              0.344,
+              0.506
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.372,
+            "simulated_mean": 0.532,
+            "simulated_95_range": [
+              0.462,
+              0.597
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.408,
+            "simulated_mean": 0.382,
+            "simulated_95_range": [
+              0.11,
+              0.651
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "GPT-6.1 Terra (medium reasoning)": {
+          "r_all": {
+            "real_run": 0.578,
+            "simulated_mean": 0.578,
+            "simulated_95_range": [
+              0.534,
+              0.619
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.416,
+            "simulated_mean": 0.41,
+            "simulated_95_range": [
+              0.322,
+              0.491
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.334,
+            "simulated_mean": 0.51,
+            "simulated_95_range": [
+              0.438,
+              0.58
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.267,
+            "simulated_mean": 0.336,
+            "simulated_95_range": [
+              0.077,
+              0.594
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "GPT-6.2 Sol": {
+          "r_all": {
+            "real_run": 0.635,
+            "simulated_mean": 0.635,
+            "simulated_95_range": [
+              0.597,
+              0.671
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.393,
+            "simulated_mean": 0.463,
+            "simulated_95_range": [
+              0.383,
+              0.537
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.442,
+            "simulated_mean": 0.567,
+            "simulated_95_range": [
+              0.501,
+              0.629
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.51,
+            "simulated_mean": 0.369,
+            "simulated_95_range": [
+              0.118,
+              0.624
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "Claude Opus 5.5": {
+          "r_all": {
+            "real_run": 0.672,
+            "simulated_mean": 0.673,
+            "simulated_95_range": [
+              0.639,
+              0.705
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.444,
+            "simulated_mean": 0.501,
+            "simulated_95_range": [
+              0.425,
+              0.573
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.475,
+            "simulated_mean": 0.606,
+            "simulated_95_range": [
+              0.543,
+              0.664
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.787,
+            "simulated_mean": 0.419,
+            "simulated_95_range": [
+              0.183,
+              0.666
+            ],
+            "real_run_inside_range": false
+          }
+        }
+      }
+    },
+    "one person's rating SD 2.5": {
+      "sd_of_one_persons_rating": 2.5,
+      "noise_sd_of_the_mean_rating": 0.94,
+      "reliability_of_the_mean_rating": 0.75,
+      "vote_curve": {
+        "steepness": 0.6,
+        "midpoint": 4.59
+      },
+      "simulated_world": {
+        "label_rating_correlation": 0.574,
+        "share_funny": 0.499,
+        "sd_of_ratings_funny": 1.43,
+        "sd_of_ratings_not_funny": 1.66,
+        "mean_vote_among_funny": 0.72,
+        "mean_vote_among_not_funny": 0.26
+      },
+      "straight_line_rater": {
+        "CLIP + ridge": {
+          "r_all": {
+            "real_run": 0.507,
+            "simulated_mean": 0.508,
+            "simulated_95_range": [
+              0.456,
+              0.554
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.292,
+            "simulated_mean": 0.321,
+            "simulated_95_range": [
+              0.229,
+              0.41
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.438,
+            "simulated_mean": 0.423,
+            "simulated_95_range": [
+              0.339,
+              0.497
+            ],
+            "real_run_inside_range": true
+          },
+          "step_at_label": {
+            "real_run": 0.206,
+            "simulated_mean": 0.19,
+            "simulated_95_range": [
+              0.092,
+              0.293
+            ],
+            "real_run_inside_range": true
+          }
+        },
+        "SigLIP 2 + ridge": {
+          "r_all": {
+            "real_run": 0.528,
+            "simulated_mean": 0.528,
+            "simulated_95_range": [
+              0.479,
+              0.578
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.282,
+            "simulated_mean": 0.338,
+            "simulated_95_range": [
+              0.248,
+              0.421
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.432,
+            "simulated_mean": 0.444,
+            "simulated_95_range": [
+              0.363,
+              0.524
+            ],
+            "real_run_inside_range": true
+          },
+          "step_at_label": {
+            "real_run": 0.318,
+            "simulated_mean": 0.212,
+            "simulated_95_range": [
+              0.109,
+              0.317
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "GPT-6.1 Terra (no reasoning)": {
+          "r_all": {
+            "real_run": 0.601,
+            "simulated_mean": 0.6,
+            "simulated_95_range": [
+              0.558,
+              0.641
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.425,
+            "simulated_mean": 0.399,
+            "simulated_95_range": [
+              0.31,
+              0.483
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.372,
+            "simulated_mean": 0.514,
+            "simulated_95_range": [
+              0.44,
+              0.579
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.408,
+            "simulated_mean": 0.656,
+            "simulated_95_range": [
+              0.394,
+              0.926
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "GPT-6.1 Terra (medium reasoning)": {
+          "r_all": {
+            "real_run": 0.578,
+            "simulated_mean": 0.578,
+            "simulated_95_range": [
+              0.534,
+              0.62
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.416,
+            "simulated_mean": 0.381,
+            "simulated_95_range": [
+              0.289,
+              0.465
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.334,
+            "simulated_mean": 0.492,
+            "simulated_95_range": [
+              0.417,
+              0.56
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.267,
+            "simulated_mean": 0.58,
+            "simulated_95_range": [
+              0.321,
+              0.831
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "GPT-6.2 Sol": {
+          "r_all": {
+            "real_run": 0.635,
+            "simulated_mean": 0.635,
+            "simulated_95_range": [
+              0.597,
+              0.67
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.393,
+            "simulated_mean": 0.433,
+            "simulated_95_range": [
+              0.349,
+              0.514
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.442,
+            "simulated_mean": 0.549,
+            "simulated_95_range": [
+              0.48,
+              0.612
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.51,
+            "simulated_mean": 0.631,
+            "simulated_95_range": [
+              0.398,
+              0.871
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "Claude Opus 5.5": {
+          "r_all": {
+            "real_run": 0.672,
+            "simulated_mean": 0.673,
+            "simulated_95_range": [
+              0.639,
+              0.706
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.444,
+            "simulated_mean": 0.471,
+            "simulated_95_range": [
+              0.389,
+              0.547
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.475,
+            "simulated_mean": 0.589,
+            "simulated_95_range": [
+              0.525,
+              0.648
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.787,
+            "simulated_mean": 0.727,
+            "simulated_95_range": [
+              0.482,
+              0.962
+            ],
+            "real_run_inside_range": false
+          }
+        }
+      }
+    },
+    "one person's rating SD 3.0": {
+      "sd_of_one_persons_rating": 3.0,
+      "noise_sd_of_the_mean_rating": 1.13,
+      "reliability_of_the_mean_rating": 0.64,
+      "vote_curve": {
+        "steepness": 0.8,
+        "midpoint": 4.59
+      },
+      "simulated_world": {
+        "label_rating_correlation": 0.565,
+        "share_funny": 0.501,
+        "sd_of_ratings_funny": 1.46,
+        "sd_of_ratings_not_funny": 1.65,
+        "mean_vote_among_funny": 0.74,
+        "mean_vote_among_not_funny": 0.24
+      },
+      "straight_line_rater": {
+        "CLIP + ridge": {
+          "r_all": {
+            "real_run": 0.507,
+            "simulated_mean": 0.507,
+            "simulated_95_range": [
+              0.458,
+              0.556
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.292,
+            "simulated_mean": 0.285,
+            "simulated_95_range": [
+              0.19,
+              0.373
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.438,
+            "simulated_mean": 0.396,
+            "simulated_95_range": [
+              0.313,
+              0.476
+            ],
+            "real_run_inside_range": true
+          },
+          "step_at_label": {
+            "real_run": 0.206,
+            "simulated_mean": 0.308,
+            "simulated_95_range": [
+              0.213,
+              0.406
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "SigLIP 2 + ridge": {
+          "r_all": {
+            "real_run": 0.528,
+            "simulated_mean": 0.528,
+            "simulated_95_range": [
+              0.479,
+              0.574
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.282,
+            "simulated_mean": 0.3,
+            "simulated_95_range": [
+              0.205,
+              0.387
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.432,
+            "simulated_mean": 0.415,
+            "simulated_95_range": [
+              0.331,
+              0.494
+            ],
+            "real_run_inside_range": true
+          },
+          "step_at_label": {
+            "real_run": 0.318,
+            "simulated_mean": 0.349,
+            "simulated_95_range": [
+              0.246,
+              0.457
+            ],
+            "real_run_inside_range": true
+          }
+        },
+        "GPT-6.1 Terra (no reasoning)": {
+          "r_all": {
+            "real_run": 0.601,
+            "simulated_mean": 0.601,
+            "simulated_95_range": [
+              0.559,
+              0.639
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.425,
+            "simulated_mean": 0.362,
+            "simulated_95_range": [
+              0.277,
+              0.444
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.372,
+            "simulated_mean": 0.487,
+            "simulated_95_range": [
+              0.409,
+              0.558
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.408,
+            "simulated_mean": 1.074,
+            "simulated_95_range": [
+              0.816,
+              1.322
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "GPT-6.1 Terra (medium reasoning)": {
+          "r_all": {
+            "real_run": 0.578,
+            "simulated_mean": 0.578,
+            "simulated_95_range": [
+              0.535,
+              0.619
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.416,
+            "simulated_mean": 0.342,
+            "simulated_95_range": [
+              0.255,
+              0.429
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.334,
+            "simulated_mean": 0.464,
+            "simulated_95_range": [
+              0.388,
+              0.537
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.267,
+            "simulated_mean": 0.956,
+            "simulated_95_range": [
+              0.723,
+              1.195
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "GPT-6.2 Sol": {
+          "r_all": {
+            "real_run": 0.635,
+            "simulated_mean": 0.636,
+            "simulated_95_range": [
+              0.596,
+              0.673
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.393,
+            "simulated_mean": 0.396,
+            "simulated_95_range": [
+              0.307,
+              0.477
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.442,
+            "simulated_mean": 0.523,
+            "simulated_95_range": [
+              0.452,
+              0.592
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.51,
+            "simulated_mean": 1.04,
+            "simulated_95_range": [
+              0.813,
+              1.255
+            ],
+            "real_run_inside_range": false
+          }
+        },
+        "Claude Opus 5.5": {
+          "r_all": {
+            "real_run": 0.672,
+            "simulated_mean": 0.673,
+            "simulated_95_range": [
+              0.639,
+              0.704
+            ],
+            "real_run_inside_range": true
+          },
+          "r_funny": {
+            "real_run": 0.444,
+            "simulated_mean": 0.437,
+            "simulated_95_range": [
+              0.356,
+              0.515
+            ],
+            "real_run_inside_range": true
+          },
+          "r_not_funny": {
+            "real_run": 0.475,
+            "simulated_mean": 0.563,
+            "simulated_95_range": [
+              0.498,
+              0.624
+            ],
+            "real_run_inside_range": false
+          },
+          "step_at_label": {
+            "real_run": 1.787,
+            "simulated_mean": 1.19,
+            "simulated_95_range": [
+              0.959,
+              1.431
+            ],
+            "real_run_inside_range": false
+          }
+        }
+      }
+    }
+  }
+}

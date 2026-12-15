@@ -1,0 +1,144 @@
+{
+  "pairs": {
+    "rows_in_the_authors_map": 1416,
+    "pairs_with_both_images_in_the_release": 1326,
+    "by_split": {
+      "train": 752,
+      "validation": 273,
+      "test": 301
+    },
+    "pairs_split_between_two_splits": 0,
+    "rows_with_an_image_not_in_the_release": 90,
+    "edited_named_images_without_a_row_in_the_map": {
+      "train": 119,
+      "validation": 36,
+      "test": 29
+    },
+    "images_by_split_and_filename_prefix": {
+      "test F": 124,
+      "test FM": 124,
+      "test M": 206,
+      "test O": 252,
+      "train F": 325,
+      "train FM": 325,
+      "train M": 546,
+      "train O": 940,
+      "validation F": 112,
+      "validation FM": 112,
+      "validation M": 197,
+      "validation O": 282
+    }
+  },
+  "near_duplicates": {
+    "measure": "cosine similarity of SigLIP 2 embeddings",
+    "an_original_and_its_own_edited_copy": {
+      "median": 0.895,
+      "5th_percentile": 0.738
+    },
+    "test_vs_train": {
+      "median_nearest_neighbour": 0.742,
+      "test_images_with_a_neighbour_above_0.95": 1,
+      "above_0.90": 16,
+      "closest_five": [
+        [
+          "O1467.jpg",
+          "M478.jpg",
+          0.992
+        ],
+        [
+          "M18.jpg",
+          "M615.jpg",
+          0.949
+        ],
+        [
+          "O1490.jpg",
+          "O1492.jpg",
+          0.945
+        ],
+        [
+          "O81.jpg",
+          "O527.jpg",
+          0.935
+        ],
+        [
+          "O1367.jpg",
+          "O1073.jpg",
+          0.931
+        ]
+      ]
+    },
+    "test_vs_validation": {
+      "median_nearest_neighbour": 0.704,
+      "test_images_with_a_neighbour_above_0.95": 3,
+      "above_0.90": 6,
+      "closest_five": [
+        [
+          "FM492.jpg",
+          "FM26.jpg",
+          1.0
+        ],
+        [
+          "M573.jpg",
+          "M477.jpg",
+          0.985
+        ],
+        [
+          "O1542.jpg",
+          "O1543.jpg",
+          0.952
+        ],
+        [
+          "F449.jpg",
+          "F185.jpg",
+          0.947
+        ],
+        [
+          "O502.jpg",
+          "M127.jpg",
+          0.947
+        ]
+      ]
+    }
+  },
+  "codex_reruns": {
+    "gpt-6.1-terra_effort-medium": {
+      "images_rated": 706,
+      "of": 706,
+      "tokens_per_call_median": 1456,
+      "tokens_total_millions": 1.57,
+      "calls_over_5000_tokens": 43,
+      "share_of_calls_over_5000_tokens": 0.061,
+      "average_miss_on_those_calls": 1.2,
+      "average_miss_on_the_rest": 1.51,
+      "within_0.05_of_people_on_those_calls": 0.093,
+      "within_0.05_of_people_on_the_rest": 0.054,
+      "distinct_rating_values": 15
+    },
+    "gpt-6.1-terra_effort-none": {
+      "images_rated": 706,
+      "of": 706,
+      "tokens_per_call_median": 1455,
+      "tokens_total_millions": 1.42,
+      "calls_over_5000_tokens": 26,
+      "share_of_calls_over_5000_tokens": 0.037,
+      "average_miss_on_those_calls": 1.48,
+      "average_miss_on_the_rest": 1.43,
+      "within_0.05_of_people_on_those_calls": 0.115,
+      "within_0.05_of_people_on_the_rest": 0.049,
+      "distinct_rating_values": 17
+    },
+    "gpt-6.2-sol_effort-medium": {
+      "images_rated": 706,
+      "of": 706,
+      "tokens_per_call_median": 1629,
+      "tokens_total_millions": 4.34,
+      "calls_over_5000_tokens": 266,
+      "share_of_calls_over_5000_tokens": 0.377,
+      "average_miss_on_those_calls": 1.21,
+      "average_miss_on_the_rest": 1.32,
+      "within_0.05_of_people_on_those_calls": 0.041,
+      "within_0.05_of_people_on_the_rest": 0.039,
+      "distinct_rating_values": 45
+    }
+  }
+}

@@ -1,0 +1,4836 @@
+{
+  "question": "At which depth of the SigLIP 2 image encoder does a linear readout start to predict funniness, and at which depth does the abrupt response to a faded-in joke arise?",
+  "setup": {
+    "checkpoint": "google/siglip2-base-patch16-224",
+    "snapshot": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+    "device": "mps",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "image_processor": "SiglipImageProcessor",
+    "layers": [
+      "layer 0 (patch embedding)",
+      "layer 1 (block 1)",
+      "layer 2 (block 2)",
+      "layer 3 (block 3)",
+      "layer 4 (block 4)",
+      "layer 5 (block 5)",
+      "layer 6 (block 6)",
+      "layer 7 (block 7)",
+      "layer 8 (block 8)",
+      "layer 9 (block 9)",
+      "layer 10 (block 10)",
+      "layer 11 (block 11)",
+      "layer 12 (block 12)",
+      "final pooled"
+    ],
+    "features_per_layer": 768,
+    "pooling": "layers 0 to 12: mean over the 196 patch tokens; final pooled: model.get_image_features (the main pipeline's embedding)",
+    "images": {
+      "train": 2136,
+      "validation": 703,
+      "test": 706
+    },
+    "test_images_edited_copies": 330,
+    "test_images_unedited": 376,
+    "fade": {
+      "pairs": 301,
+      "copies": 2,
+      "steps": 21,
+      "images": 12642
+    },
+    "readout": "StandardScaler + Ridge fitted on the training images; alpha chosen from 0.001 to 100,000 (nine values) by validation RMSE",
+    "intervals": "percentile 95% intervals from 10000 bootstrap resamples; test-set scores resample scenes (an original and its edited copy stay together), pair scores resample the 301 pairs",
+    "clear_rise_rule": "a pair counts when the rating rises by at least 7.753 wiggle units in both the plain and the mirror copy; one wiggle unit is the readout's own plain-vs-mirror difference in curve shape; 7.753 is fixed so that the bar equals 0.5 rating points for the final pooled readout, as in fade_in_test.py",
+    "bar_in_wiggle_units": 7.7535,
+    "minimum_pairs_to_report_a_layer": 30,
+    "minimum_pairs_for_one_shuffled_readout": 20,
+    "shuffled_readouts_per_layer": 1000,
+    "well_aligned_pairs": 209,
+    "training_mean": 4.6726,
+    "training_mean_baseline_test_rmse": 1.898
+  },
+  "checks": {
+    "hooked_layers_vs_library_hidden_states_max_abs_diff": 0.0,
+    "pooled_vs_library_pooler_output_max_abs_diff": 0.0,
+    "test_rows_line_up_with_common_py": true,
+    "final_pooled_vs_main_pipeline_features": {
+      "train": {
+        "images": 2136,
+        "max_abs_difference": 0.0,
+        "mean_abs_value_of_a_feature": 0.2449,
+        "max_difference_in_predicted_rating": 0.0
+      },
+      "validation": {
+        "images": 703,
+        "max_abs_difference": 0.0,
+        "mean_abs_value_of_a_feature": 0.245,
+        "max_difference_in_predicted_rating": 0.0
+      },
+      "test": {
+        "images": 706,
+        "max_abs_difference": 0.0,
+        "mean_abs_value_of_a_feature": 0.2446,
+        "max_difference_in_predicted_rating": 0.0
+      }
+    },
+    "final_pooled_readout_vs_main_pipeline_test_predictions_max_abs_diff": 1.4406191990445905e-06,
+    "final_pooled_row_equals_paper_numbers_json": true,
+    "reproduction_of_fade_in_test_py": {
+      "our_fade_ratings_vs_saved_curves_max_abs_diff": 0.0,
+      "pairs_used": 165,
+      "median_share_of_rise_in_steepest_fifth": 0.59,
+      "jump_lands_within_10pct_in_mirror_image": 0.897,
+      "control_shuffled_readouts": {
+        "average": 0.612,
+        "sd": 0.06,
+        "runs": 199
+      },
+      "saved_by_fade_in_test_py": {
+        "pairs_used": 165,
+        "median_share_of_rise_in_steepest_fifth": 0.59,
+        "jump_lands_within_10pct_in_mirror_image": 0.897,
+        "control_shuffled_readouts": {
+          "average": 0.612,
+          "sd": 0.06,
+          "runs": 199
+        }
+      },
+      "reproduced": true
+    }
+  },
+  "pixel_anchor": {
+    "random_linear_readouts_of_pixels": 3,
+    "pairs": 301,
+    "median_share_in_steepest_fifth": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "share_of_pairs_within_0.0001_of_0.20": 0.9989,
+    "largest_departure_from_0.20": 0.00017,
+    "largest_departure_comes_from": "a pair whose random readout barely changes from the edited to the original image (change 0.06, against a median of 44), so the rounding of the blended pixels to single precision shows",
+    "largest_distance_from_a_straight_line_in_readout_units": 4.1e-05,
+    "median_change_edited_to_original_in_readout_units": 43.9,
+    "pixel_space_path_length_share_median": 0.2,
+    "pixel_space_path_length_largest_departure_from_0.20": 1.6e-07
+  },
+  "reference_curves_share_in_steepest_fifth": {
+    "straight line": 0.2,
+    "t squared (slow start, then faster)": 0.36,
+    "square root of t (fast start, then slower)": 0.447,
+    "one sudden step": 1.0,
+    "S-curve whose 10%-to-90% rise takes 100% of the fade": 0.27,
+    "S-curve whose 10%-to-90% rise takes 80% of the fade": 0.305,
+    "S-curve whose 10%-to-90% rise takes 67% of the fade": 0.341,
+    "S-curve whose 10%-to-90% rise takes 50% of the fade": 0.424,
+    "S-curve whose 10%-to-90% rise takes 44% of the fade": 0.468,
+    "S-curve whose 10%-to-90% rise takes 33% of the fade": 0.584,
+    "S-curve whose 10%-to-90% rise takes 25% of the fade": 0.706
+  },
+  "table": [
+    {
+      "layer": "layer 0 (patch embedding)",
+      "alpha": 1000.0,
+      "test_r": -0.001,
+      "test_r_interval": [
+        -0.065,
+        0.061
+      ],
+      "test_r_within_edit_status": -0.036,
+      "test_r_within_edit_status_interval": [
+        -0.109,
+        0.036
+      ],
+      "test_rmse": 1.902,
+      "test_rmse_interval": [
+        1.82,
+        1.981
+      ],
+      "funny_or_not": 0.506,
+      "pair_drop": 0.006,
+      "original_rated_higher": 0.555,
+      "pairs_with_clear_rise": 135,
+      "humor_share": 0.2,
+      "humor_share_interval": [
+        0.2,
+        0.2
+      ],
+      "shuffled_share": 0.2,
+      "shuffled_middle_95pct": [
+        0.2,
+        0.2
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": null,
+      "two_sided_p": null,
+      "same_pairs_difference": null,
+      "same_pairs_difference_interval": null,
+      "path_share": 0.2,
+      "path_share_interval": [
+        0.2,
+        0.2
+      ],
+      "progress_share": 0.2
+    },
+    {
+      "layer": "layer 1 (block 1)",
+      "alpha": 1000.0,
+      "test_r": 0.232,
+      "test_r_interval": [
+        0.163,
+        0.298
+      ],
+      "test_r_within_edit_status": 0.126,
+      "test_r_within_edit_status_interval": [
+        0.047,
+        0.203
+      ],
+      "test_rmse": 1.848,
+      "test_rmse_interval": [
+        1.768,
+        1.928
+      ],
+      "funny_or_not": 0.591,
+      "pair_drop": 0.126,
+      "original_rated_higher": 0.887,
+      "pairs_with_clear_rise": 177,
+      "humor_share": 0.304,
+      "humor_share_interval": [
+        0.29,
+        0.327
+      ],
+      "shuffled_share": 0.365,
+      "shuffled_middle_95pct": [
+        0.294,
+        0.464
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.949,
+      "two_sided_p": 0.1364,
+      "same_pairs_difference": -0.036,
+      "same_pairs_difference_interval": [
+        -0.052,
+        -0.016
+      ],
+      "path_share": 0.236,
+      "path_share_interval": [
+        0.23,
+        0.241
+      ],
+      "progress_share": 0.244
+    },
+    {
+      "layer": "layer 2 (block 2)",
+      "alpha": 1000.0,
+      "test_r": 0.296,
+      "test_r_interval": [
+        0.229,
+        0.359
+      ],
+      "test_r_within_edit_status": 0.174,
+      "test_r_within_edit_status_interval": [
+        0.092,
+        0.25
+      ],
+      "test_rmse": 1.823,
+      "test_rmse_interval": [
+        1.741,
+        1.903
+      ],
+      "funny_or_not": 0.605,
+      "pair_drop": 0.191,
+      "original_rated_higher": 0.92,
+      "pairs_with_clear_rise": 222,
+      "humor_share": 0.319,
+      "humor_share_interval": [
+        0.302,
+        0.342
+      ],
+      "shuffled_share": 0.447,
+      "shuffled_middle_95pct": [
+        0.343,
+        0.606
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.992,
+      "two_sided_p": 0.0582,
+      "same_pairs_difference": -0.093,
+      "same_pairs_difference_interval": [
+        -0.107,
+        -0.074
+      ],
+      "path_share": 0.263,
+      "path_share_interval": [
+        0.254,
+        0.279
+      ],
+      "progress_share": 0.251
+    },
+    {
+      "layer": "layer 3 (block 3)",
+      "alpha": 100.0,
+      "test_r": 0.313,
+      "test_r_interval": [
+        0.244,
+        0.377
+      ],
+      "test_r_within_edit_status": 0.191,
+      "test_r_within_edit_status_interval": [
+        0.11,
+        0.267
+      ],
+      "test_rmse": 1.802,
+      "test_rmse_interval": [
+        1.719,
+        1.885
+      ],
+      "funny_or_not": 0.599,
+      "pair_drop": 0.394,
+      "original_rated_higher": 0.867,
+      "pairs_with_clear_rise": 167,
+      "humor_share": 0.358,
+      "humor_share_interval": [
+        0.334,
+        0.385
+      ],
+      "shuffled_share": 0.469,
+      "shuffled_middle_95pct": [
+        0.376,
+        0.586
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.996,
+      "two_sided_p": 0.037,
+      "same_pairs_difference": -0.068,
+      "same_pairs_difference_interval": [
+        -0.089,
+        -0.051
+      ],
+      "path_share": 0.284,
+      "path_share_interval": [
+        0.272,
+        0.3
+      ],
+      "progress_share": 0.264
+    },
+    {
+      "layer": "layer 4 (block 4)",
+      "alpha": 100.0,
+      "test_r": 0.348,
+      "test_r_interval": [
+        0.28,
+        0.412
+      ],
+      "test_r_within_edit_status": 0.214,
+      "test_r_within_edit_status_interval": [
+        0.134,
+        0.291
+      ],
+      "test_rmse": 1.778,
+      "test_rmse_interval": [
+        1.694,
+        1.864
+      ],
+      "funny_or_not": 0.619,
+      "pair_drop": 0.48,
+      "original_rated_higher": 0.9,
+      "pairs_with_clear_rise": 172,
+      "humor_share": 0.395,
+      "humor_share_interval": [
+        0.375,
+        0.42
+      ],
+      "shuffled_share": 0.501,
+      "shuffled_middle_95pct": [
+        0.415,
+        0.616
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.993,
+      "two_sided_p": 0.039,
+      "same_pairs_difference": -0.082,
+      "same_pairs_difference_interval": [
+        -0.103,
+        -0.051
+      ],
+      "path_share": 0.301,
+      "path_share_interval": [
+        0.288,
+        0.319
+      ],
+      "progress_share": 0.281
+    },
+    {
+      "layer": "layer 5 (block 5)",
+      "alpha": 100.0,
+      "test_r": 0.411,
+      "test_r_interval": [
+        0.348,
+        0.472
+      ],
+      "test_r_within_edit_status": 0.273,
+      "test_r_within_edit_status_interval": [
+        0.196,
+        0.347
+      ],
+      "test_rmse": 1.726,
+      "test_rmse_interval": [
+        1.641,
+        1.813
+      ],
+      "funny_or_not": 0.639,
+      "pair_drop": 0.565,
+      "original_rated_higher": 0.907,
+      "pairs_with_clear_rise": 183,
+      "humor_share": 0.447,
+      "humor_share_interval": [
+        0.417,
+        0.471
+      ],
+      "shuffled_share": 0.52,
+      "shuffled_middle_95pct": [
+        0.436,
+        0.621
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.942,
+      "two_sided_p": 0.1344,
+      "same_pairs_difference": -0.062,
+      "same_pairs_difference_interval": [
+        -0.081,
+        -0.033
+      ],
+      "path_share": 0.312,
+      "path_share_interval": [
+        0.294,
+        0.33
+      ],
+      "progress_share": 0.295
+    },
+    {
+      "layer": "layer 6 (block 6)",
+      "alpha": 100.0,
+      "test_r": 0.45,
+      "test_r_interval": [
+        0.396,
+        0.501
+      ],
+      "test_r_within_edit_status": 0.319,
+      "test_r_within_edit_status_interval": [
+        0.249,
+        0.384
+      ],
+      "test_rmse": 1.691,
+      "test_rmse_interval": [
+        1.61,
+        1.772
+      ],
+      "funny_or_not": 0.65,
+      "pair_drop": 0.623,
+      "original_rated_higher": 0.93,
+      "pairs_with_clear_rise": 183,
+      "humor_share": 0.443,
+      "humor_share_interval": [
+        0.427,
+        0.491
+      ],
+      "shuffled_share": 0.535,
+      "shuffled_middle_95pct": [
+        0.441,
+        0.654
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.967,
+      "two_sided_p": 0.0976,
+      "same_pairs_difference": -0.059,
+      "same_pairs_difference_interval": [
+        -0.087,
+        -0.038
+      ],
+      "path_share": 0.318,
+      "path_share_interval": [
+        0.3,
+        0.334
+      ],
+      "progress_share": 0.306
+    },
+    {
+      "layer": "layer 7 (block 7)",
+      "alpha": 1000.0,
+      "test_r": 0.433,
+      "test_r_interval": [
+        0.377,
+        0.487
+      ],
+      "test_r_within_edit_status": 0.299,
+      "test_r_within_edit_status_interval": [
+        0.228,
+        0.368
+      ],
+      "test_rmse": 1.71,
+      "test_rmse_interval": [
+        1.63,
+        1.791
+      ],
+      "funny_or_not": 0.627,
+      "pair_drop": 0.497,
+      "original_rated_higher": 0.937,
+      "pairs_with_clear_rise": 194,
+      "humor_share": 0.472,
+      "humor_share_interval": [
+        0.444,
+        0.499
+      ],
+      "shuffled_share": 0.558,
+      "shuffled_middle_95pct": [
+        0.463,
+        0.699
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.953,
+      "two_sided_p": 0.1351,
+      "same_pairs_difference": -0.09,
+      "same_pairs_difference_interval": [
+        -0.107,
+        -0.067
+      ],
+      "path_share": 0.34,
+      "path_share_interval": [
+        0.317,
+        0.354
+      ],
+      "progress_share": 0.337
+    },
+    {
+      "layer": "layer 8 (block 8)",
+      "alpha": 1000.0,
+      "test_r": 0.459,
+      "test_r_interval": [
+        0.406,
+        0.511
+      ],
+      "test_r_within_edit_status": 0.31,
+      "test_r_within_edit_status_interval": [
+        0.243,
+        0.375
+      ],
+      "test_rmse": 1.684,
+      "test_rmse_interval": [
+        1.603,
+        1.765
+      ],
+      "funny_or_not": 0.639,
+      "pair_drop": 0.626,
+      "original_rated_higher": 0.94,
+      "pairs_with_clear_rise": 206,
+      "humor_share": 0.523,
+      "humor_share_interval": [
+        0.49,
+        0.551
+      ],
+      "shuffled_share": 0.57,
+      "shuffled_middle_95pct": [
+        0.489,
+        0.674
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.847,
+      "two_sided_p": 0.303,
+      "same_pairs_difference": -0.045,
+      "same_pairs_difference_interval": [
+        -0.065,
+        -0.022
+      ],
+      "path_share": 0.346,
+      "path_share_interval": [
+        0.327,
+        0.36
+      ],
+      "progress_share": 0.362
+    },
+    {
+      "layer": "layer 9 (block 9)",
+      "alpha": 1000.0,
+      "test_r": 0.438,
+      "test_r_interval": [
+        0.382,
+        0.494
+      ],
+      "test_r_within_edit_status": 0.275,
+      "test_r_within_edit_status_interval": [
+        0.205,
+        0.344
+      ],
+      "test_rmse": 1.703,
+      "test_rmse_interval": [
+        1.618,
+        1.787
+      ],
+      "funny_or_not": 0.65,
+      "pair_drop": 0.703,
+      "original_rated_higher": 0.927,
+      "pairs_with_clear_rise": 184,
+      "humor_share": 0.541,
+      "humor_share_interval": [
+        0.489,
+        0.575
+      ],
+      "shuffled_share": 0.565,
+      "shuffled_middle_95pct": [
+        0.491,
+        0.652
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.72,
+      "two_sided_p": 0.5504,
+      "same_pairs_difference": -0.002,
+      "same_pairs_difference_interval": [
+        -0.029,
+        0.029
+      ],
+      "path_share": 0.342,
+      "path_share_interval": [
+        0.327,
+        0.364
+      ],
+      "progress_share": 0.378
+    },
+    {
+      "layer": "layer 10 (block 10)",
+      "alpha": 10000.0,
+      "test_r": 0.434,
+      "test_r_interval": [
+        0.379,
+        0.488
+      ],
+      "test_r_within_edit_status": 0.298,
+      "test_r_within_edit_status_interval": [
+        0.229,
+        0.365
+      ],
+      "test_rmse": 1.725,
+      "test_rmse_interval": [
+        1.648,
+        1.804
+      ],
+      "funny_or_not": 0.627,
+      "pair_drop": 0.398,
+      "original_rated_higher": 0.96,
+      "pairs_with_clear_rise": 181,
+      "humor_share": 0.532,
+      "humor_share_interval": [
+        0.511,
+        0.577
+      ],
+      "shuffled_share": 0.566,
+      "shuffled_middle_95pct": [
+        0.495,
+        0.647
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.812,
+      "two_sided_p": 0.3786,
+      "same_pairs_difference": -0.002,
+      "same_pairs_difference_interval": [
+        -0.037,
+        0.012
+      ],
+      "path_share": 0.335,
+      "path_share_interval": [
+        0.324,
+        0.356
+      ],
+      "progress_share": 0.388
+    },
+    {
+      "layer": "layer 11 (block 11)",
+      "alpha": 10000.0,
+      "test_r": 0.453,
+      "test_r_interval": [
+        0.4,
+        0.503
+      ],
+      "test_r_within_edit_status": 0.302,
+      "test_r_within_edit_status_interval": [
+        0.232,
+        0.368
+      ],
+      "test_rmse": 1.707,
+      "test_rmse_interval": [
+        1.629,
+        1.783
+      ],
+      "funny_or_not": 0.647,
+      "pair_drop": 0.47,
+      "original_rated_higher": 0.953,
+      "pairs_with_clear_rise": 181,
+      "humor_share": 0.541,
+      "humor_share_interval": [
+        0.516,
+        0.568
+      ],
+      "shuffled_share": 0.569,
+      "shuffled_middle_95pct": [
+        0.491,
+        0.65
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.759,
+      "two_sided_p": 0.4795,
+      "same_pairs_difference": -0.009,
+      "same_pairs_difference_interval": [
+        -0.025,
+        0.007
+      ],
+      "path_share": 0.332,
+      "path_share_interval": [
+        0.315,
+        0.351
+      ],
+      "progress_share": 0.395
+    },
+    {
+      "layer": "layer 12 (block 12)",
+      "alpha": 10000.0,
+      "test_r": 0.496,
+      "test_r_interval": [
+        0.445,
+        0.545
+      ],
+      "test_r_within_edit_status": 0.322,
+      "test_r_within_edit_status_interval": [
+        0.254,
+        0.387
+      ],
+      "test_rmse": 1.662,
+      "test_rmse_interval": [
+        1.584,
+        1.739
+      ],
+      "funny_or_not": 0.684,
+      "pair_drop": 0.626,
+      "original_rated_higher": 0.957,
+      "pairs_with_clear_rise": 192,
+      "humor_share": 0.548,
+      "humor_share_interval": [
+        0.52,
+        0.584
+      ],
+      "shuffled_share": 0.578,
+      "shuffled_middle_95pct": [
+        0.495,
+        0.665
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.75,
+      "two_sided_p": 0.4945,
+      "same_pairs_difference": 0.0,
+      "same_pairs_difference_interval": [
+        -0.029,
+        0.023
+      ],
+      "path_share": 0.334,
+      "path_share_interval": [
+        0.32,
+        0.348
+      ],
+      "progress_share": 0.423
+    },
+    {
+      "layer": "final pooled",
+      "alpha": 10000.0,
+      "test_r": 0.528,
+      "test_r_interval": [
+        0.477,
+        0.575
+      ],
+      "test_r_within_edit_status": 0.337,
+      "test_r_within_edit_status_interval": [
+        0.27,
+        0.4
+      ],
+      "test_rmse": 1.633,
+      "test_rmse_interval": [
+        1.558,
+        1.707
+      ],
+      "funny_or_not": 0.701,
+      "pair_drop": 0.747,
+      "original_rated_higher": 0.953,
+      "pairs_with_clear_rise": 165,
+      "humor_share": 0.59,
+      "humor_share_interval": [
+        0.526,
+        0.643
+      ],
+      "shuffled_share": 0.611,
+      "shuffled_middle_95pct": [
+        0.504,
+        0.725
+      ],
+      "share_of_shuffles_at_least_as_abrupt_as_humor": 0.648,
+      "two_sided_p": 0.6878,
+      "same_pairs_difference": -0.004,
+      "same_pairs_difference_interval": [
+        -0.054,
+        0.023
+      ],
+      "path_share": 0.348,
+      "path_share_interval": [
+        0.331,
+        0.369
+      ],
+      "progress_share": 0.456
+    }
+  ],
+  "readouts": {
+    "layer 0 (patch embedding)": {
+      "alpha_chosen_on_validation": 1000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.8361,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.7877,
+          "validation_rmse": 1.992
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.8013,
+          "validation_rmse": 1.9693
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.8108,
+          "validation_rmse": 1.9406
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.8352,
+          "validation_rmse": 1.8931
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.8724,
+          "validation_rmse": 1.8603
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.9005,
+          "validation_rmse": 1.8443
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.9155,
+          "validation_rmse": 1.8361
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.9216,
+          "validation_rmse": 1.8363
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.9239,
+          "validation_rmse": 1.8381
+        }
+      ],
+      "test_pearson_r": {
+        "value": -0.001,
+        "interval": [
+          -0.065,
+          0.061
+        ]
+      },
+      "test_rmse": {
+        "value": 1.902,
+        "interval": [
+          1.82,
+          1.981
+        ]
+      },
+      "test_mae": {
+        "value": 1.56,
+        "interval": [
+          1.483,
+          1.638
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": -0.004,
+        "interval": [
+          -0.012,
+          0.004
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.506,
+        "interval": [
+          0.486,
+          0.528
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.506,
+      "test_pearson_r_within_edit_status": {
+        "value": -0.036,
+        "interval": [
+          -0.109,
+          0.036
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": -0.137,
+        "interval": [
+          -0.226,
+          -0.045
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.06,
+        "interval": [
+          -0.047,
+          0.164
+        ]
+      },
+      "sd_of_test_ratings": 0.122,
+      "pair_mean_drop": {
+        "value": 0.006,
+        "interval": [
+          0.002,
+          0.011
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.051,
+      "pair_original_rated_higher_share": {
+        "value": 0.555,
+        "interval": [
+          0.498,
+          0.611
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.023
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.529,
+        "interval": [
+          -0.607,
+          -0.452
+        ]
+      }
+    },
+    "layer 1 (block 1)": {
+      "alpha_chosen_on_validation": 1000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.8132,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.5383,
+          "validation_rmse": 2.3597
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.5409,
+          "validation_rmse": 2.2904
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.5701,
+          "validation_rmse": 2.1193
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.6441,
+          "validation_rmse": 1.9619
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.7383,
+          "validation_rmse": 1.8566
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.8185,
+          "validation_rmse": 1.8202
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.8715,
+          "validation_rmse": 1.8132
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.8982,
+          "validation_rmse": 1.8183
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.9164,
+          "validation_rmse": 1.8312
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.232,
+        "interval": [
+          0.163,
+          0.298
+        ]
+      },
+      "test_rmse": {
+        "value": 1.848,
+        "interval": [
+          1.768,
+          1.928
+        ]
+      },
+      "test_mae": {
+        "value": 1.522,
+        "interval": [
+          1.446,
+          1.599
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.049,
+        "interval": [
+          0.027,
+          0.071
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.591,
+        "interval": [
+          0.564,
+          0.615
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.589,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.126,
+        "interval": [
+          0.047,
+          0.203
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.042,
+        "interval": [
+          -0.059,
+          0.147
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.205,
+        "interval": [
+          0.098,
+          0.307
+        ]
+      },
+      "sd_of_test_ratings": 0.319,
+      "pair_mean_drop": {
+        "value": 0.126,
+        "interval": [
+          0.108,
+          0.144
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.394,
+      "pair_original_rated_higher_share": {
+        "value": 0.887,
+        "interval": [
+          0.85,
+          0.92
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.197
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.296,
+        "interval": [
+          -0.366,
+          -0.228
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.233,
+        "interval": [
+          0.158,
+          0.311
+        ]
+      }
+    },
+    "layer 2 (block 2)": {
+      "alpha_chosen_on_validation": 1000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.7898,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.4824,
+          "validation_rmse": 2.2528
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.4824,
+          "validation_rmse": 2.2434
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.485,
+          "validation_rmse": 2.1735
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.523,
+          "validation_rmse": 1.9846
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.6349,
+          "validation_rmse": 1.8488
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.7555,
+          "validation_rmse": 1.7975
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.841,
+          "validation_rmse": 1.7898
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.8947,
+          "validation_rmse": 1.8156
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.9189,
+          "validation_rmse": 1.8341
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.296,
+        "interval": [
+          0.229,
+          0.359
+        ]
+      },
+      "test_rmse": {
+        "value": 1.823,
+        "interval": [
+          1.741,
+          1.903
+        ]
+      },
+      "test_mae": {
+        "value": 1.498,
+        "interval": [
+          1.422,
+          1.575
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.075,
+        "interval": [
+          0.049,
+          0.101
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.605,
+        "interval": [
+          0.579,
+          0.632
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.605,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.174,
+        "interval": [
+          0.092,
+          0.25
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.087,
+        "interval": [
+          -0.022,
+          0.195
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.247,
+        "interval": [
+          0.144,
+          0.346
+        ]
+      },
+      "sd_of_test_ratings": 0.368,
+      "pair_mean_drop": {
+        "value": 0.191,
+        "interval": [
+          0.167,
+          0.217
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.519,
+      "pair_original_rated_higher_share": {
+        "value": 0.92,
+        "interval": [
+          0.887,
+          0.95
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.243
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.232,
+        "interval": [
+          -0.295,
+          -0.17
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.064,
+        "interval": [
+          0.033,
+          0.096
+        ]
+      }
+    },
+    "layer 3 (block 3)": {
+      "alpha_chosen_on_validation": 100.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.7703,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.4509,
+          "validation_rmse": 2.2506
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.451,
+          "validation_rmse": 2.2454
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.4518,
+          "validation_rmse": 2.2004
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.4747,
+          "validation_rmse": 2.0161
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.5774,
+          "validation_rmse": 1.8303
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.7096,
+          "validation_rmse": 1.7703
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.8119,
+          "validation_rmse": 1.7755
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.8877,
+          "validation_rmse": 1.8127
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.9187,
+          "validation_rmse": 1.8344
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.313,
+        "interval": [
+          0.244,
+          0.377
+        ]
+      },
+      "test_rmse": {
+        "value": 1.802,
+        "interval": [
+          1.719,
+          1.885
+        ]
+      },
+      "test_mae": {
+        "value": 1.47,
+        "interval": [
+          1.395,
+          1.55
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.095,
+        "interval": [
+          0.045,
+          0.144
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.599,
+        "interval": [
+          0.57,
+          0.623
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.598,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.191,
+        "interval": [
+          0.11,
+          0.267
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.097,
+        "interval": [
+          -0.006,
+          0.2
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.265,
+        "interval": [
+          0.157,
+          0.366
+        ]
+      },
+      "sd_of_test_ratings": 0.701,
+      "pair_mean_drop": {
+        "value": 0.394,
+        "interval": [
+          0.34,
+          0.452
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.562,
+      "pair_original_rated_higher_share": {
+        "value": 0.867,
+        "interval": [
+          0.827,
+          0.904
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.261
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.215,
+        "interval": [
+          -0.276,
+          -0.157
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.017,
+        "interval": [
+          -0.022,
+          0.055
+        ]
+      }
+    },
+    "layer 4 (block 4)": {
+      "alpha_chosen_on_validation": 100.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.7577,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.4033,
+          "validation_rmse": 2.2306
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.4033,
+          "validation_rmse": 2.2276
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.4037,
+          "validation_rmse": 2.2004
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.4186,
+          "validation_rmse": 2.0583
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.5143,
+          "validation_rmse": 1.8498
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.656,
+          "validation_rmse": 1.7577
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.775,
+          "validation_rmse": 1.7595
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.872,
+          "validation_rmse": 1.8042
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.9163,
+          "validation_rmse": 1.833
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.348,
+        "interval": [
+          0.28,
+          0.412
+        ]
+      },
+      "test_rmse": {
+        "value": 1.778,
+        "interval": [
+          1.694,
+          1.864
+        ]
+      },
+      "test_mae": {
+        "value": 1.443,
+        "interval": [
+          1.368,
+          1.522
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.119,
+        "interval": [
+          0.062,
+          0.174
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.619,
+        "interval": [
+          0.585,
+          0.642
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.603,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.214,
+        "interval": [
+          0.134,
+          0.291
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.131,
+        "interval": [
+          0.025,
+          0.235
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.283,
+        "interval": [
+          0.178,
+          0.38
+        ]
+      },
+      "sd_of_test_ratings": 0.781,
+      "pair_mean_drop": {
+        "value": 0.48,
+        "interval": [
+          0.419,
+          0.547
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.615,
+      "pair_original_rated_higher_share": {
+        "value": 0.9,
+        "interval": [
+          0.864,
+          0.934
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.286
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.18,
+        "interval": [
+          -0.24,
+          -0.122
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.035,
+        "interval": [
+          0.005,
+          0.066
+        ]
+      }
+    },
+    "layer 5 (block 5)": {
+      "alpha_chosen_on_validation": 100.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.7055,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.3796,
+          "validation_rmse": 2.1991
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.3796,
+          "validation_rmse": 2.1964
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.3798,
+          "validation_rmse": 2.1713
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.3896,
+          "validation_rmse": 2.0285
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.4685,
+          "validation_rmse": 1.7902
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.6176,
+          "validation_rmse": 1.7055
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.7405,
+          "validation_rmse": 1.731
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.8487,
+          "validation_rmse": 1.7894
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.912,
+          "validation_rmse": 1.8302
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.411,
+        "interval": [
+          0.348,
+          0.472
+        ]
+      },
+      "test_rmse": {
+        "value": 1.726,
+        "interval": [
+          1.641,
+          1.813
+        ]
+      },
+      "test_mae": {
+        "value": 1.389,
+        "interval": [
+          1.314,
+          1.468
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.172,
+        "interval": [
+          0.112,
+          0.229
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.639,
+        "interval": [
+          0.61,
+          0.667
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.619,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.273,
+        "interval": [
+          0.196,
+          0.347
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.196,
+        "interval": [
+          0.091,
+          0.299
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.336,
+        "interval": [
+          0.236,
+          0.429
+        ]
+      },
+      "sd_of_test_ratings": 0.833,
+      "pair_mean_drop": {
+        "value": 0.565,
+        "interval": [
+          0.494,
+          0.64
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.678,
+      "pair_original_rated_higher_share": {
+        "value": 0.907,
+        "interval": [
+          0.874,
+          0.937
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.339
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.117,
+        "interval": [
+          -0.171,
+          -0.064
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.063,
+        "interval": [
+          0.035,
+          0.093
+        ]
+      }
+    },
+    "layer 6 (block 6)": {
+      "alpha_chosen_on_validation": 100.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.6871,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.3804,
+          "validation_rmse": 2.0698
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.3804,
+          "validation_rmse": 2.068
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.3805,
+          "validation_rmse": 2.0508
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.388,
+          "validation_rmse": 1.945
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.4601,
+          "validation_rmse": 1.7604
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.6009,
+          "validation_rmse": 1.6871
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.7235,
+          "validation_rmse": 1.717
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.8388,
+          "validation_rmse": 1.7825
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.9101,
+          "validation_rmse": 1.8288
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.45,
+        "interval": [
+          0.396,
+          0.501
+        ]
+      },
+      "test_rmse": {
+        "value": 1.691,
+        "interval": [
+          1.61,
+          1.772
+        ]
+      },
+      "test_mae": {
+        "value": 1.371,
+        "interval": [
+          1.3,
+          1.446
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.207,
+        "interval": [
+          0.153,
+          0.261
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.65,
+        "interval": [
+          0.621,
+          0.68
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.636,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.319,
+        "interval": [
+          0.249,
+          0.384
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.246,
+        "interval": [
+          0.141,
+          0.345
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.375,
+        "interval": [
+          0.289,
+          0.456
+        ]
+      },
+      "sd_of_test_ratings": 0.872,
+      "pair_mean_drop": {
+        "value": 0.623,
+        "interval": [
+          0.551,
+          0.7
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.714,
+      "pair_original_rated_higher_share": {
+        "value": 0.93,
+        "interval": [
+          0.9,
+          0.957
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.356
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.078,
+        "interval": [
+          -0.123,
+          -0.031
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.039,
+        "interval": [
+          0.014,
+          0.066
+        ]
+      }
+    },
+    "layer 7 (block 7)": {
+      "alpha_chosen_on_validation": 1000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.7073,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.3618,
+          "validation_rmse": 2.1378
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.3618,
+          "validation_rmse": 2.1371
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.3619,
+          "validation_rmse": 2.1307
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.3635,
+          "validation_rmse": 2.0775
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.3988,
+          "validation_rmse": 1.8845
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.5255,
+          "validation_rmse": 1.7256
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.6732,
+          "validation_rmse": 1.7073
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.7991,
+          "validation_rmse": 1.7601
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.8985,
+          "validation_rmse": 1.8215
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.433,
+        "interval": [
+          0.377,
+          0.487
+        ]
+      },
+      "test_rmse": {
+        "value": 1.71,
+        "interval": [
+          1.63,
+          1.791
+        ]
+      },
+      "test_mae": {
+        "value": 1.391,
+        "interval": [
+          1.318,
+          1.467
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.187,
+        "interval": [
+          0.141,
+          0.234
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.627,
+        "interval": [
+          0.597,
+          0.656
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.615,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.299,
+        "interval": [
+          0.228,
+          0.368
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.188,
+        "interval": [
+          0.087,
+          0.286
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.385,
+        "interval": [
+          0.294,
+          0.469
+        ]
+      },
+      "sd_of_test_ratings": 0.707,
+      "pair_mean_drop": {
+        "value": 0.497,
+        "interval": [
+          0.439,
+          0.559
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.703,
+      "pair_original_rated_higher_share": {
+        "value": 0.937,
+        "interval": [
+          0.907,
+          0.963
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.39
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.095,
+        "interval": [
+          -0.14,
+          -0.049
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": -0.017,
+        "interval": [
+          -0.039,
+          0.004
+        ]
+      }
+    },
+    "layer 8 (block 8)": {
+      "alpha_chosen_on_validation": 1000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.6909,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.346,
+          "validation_rmse": 2.1884
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.346,
+          "validation_rmse": 2.1881
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.346,
+          "validation_rmse": 2.1847
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.3464,
+          "validation_rmse": 2.1536
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.3605,
+          "validation_rmse": 1.9899
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.4549,
+          "validation_rmse": 1.7666
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.6067,
+          "validation_rmse": 1.6909
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.7565,
+          "validation_rmse": 1.732
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.8847,
+          "validation_rmse": 1.8112
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.459,
+        "interval": [
+          0.406,
+          0.511
+        ]
+      },
+      "test_rmse": {
+        "value": 1.684,
+        "interval": [
+          1.603,
+          1.765
+        ]
+      },
+      "test_mae": {
+        "value": 1.363,
+        "interval": [
+          1.29,
+          1.437
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.214,
+        "interval": [
+          0.163,
+          0.265
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.639,
+        "interval": [
+          0.606,
+          0.664
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.627,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.31,
+        "interval": [
+          0.243,
+          0.375
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.184,
+        "interval": [
+          0.085,
+          0.281
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.41,
+        "interval": [
+          0.323,
+          0.49
+        ]
+      },
+      "sd_of_test_ratings": 0.802,
+      "pair_mean_drop": {
+        "value": 0.626,
+        "interval": [
+          0.559,
+          0.697
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.78,
+      "pair_original_rated_higher_share": {
+        "value": 0.94,
+        "interval": [
+          0.914,
+          0.967
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.419
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.069,
+        "interval": [
+          -0.107,
+          -0.029
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.026,
+        "interval": [
+          0.006,
+          0.047
+        ]
+      }
+    },
+    "layer 9 (block 9)": {
+      "alpha_chosen_on_validation": 1000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.6921,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.3493,
+          "validation_rmse": 2.1036
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.3493,
+          "validation_rmse": 2.1035
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.3493,
+          "validation_rmse": 2.1025
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.3494,
+          "validation_rmse": 2.0924
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.3531,
+          "validation_rmse": 2.0223
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.4047,
+          "validation_rmse": 1.8404
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.5525,
+          "validation_rmse": 1.6921
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.7263,
+          "validation_rmse": 1.7096
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.873,
+          "validation_rmse": 1.8011
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.438,
+        "interval": [
+          0.382,
+          0.494
+        ]
+      },
+      "test_rmse": {
+        "value": 1.703,
+        "interval": [
+          1.618,
+          1.787
+        ]
+      },
+      "test_mae": {
+        "value": 1.376,
+        "interval": [
+          1.301,
+          1.452
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.195,
+        "interval": [
+          0.136,
+          0.253
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.65,
+        "interval": [
+          0.621,
+          0.677
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.639,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.275,
+        "interval": [
+          0.205,
+          0.344
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.141,
+        "interval": [
+          0.045,
+          0.238
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.39,
+        "interval": [
+          0.3,
+          0.473
+        ]
+      },
+      "sd_of_test_ratings": 0.902,
+      "pair_mean_drop": {
+        "value": 0.703,
+        "interval": [
+          0.626,
+          0.784
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.78,
+      "pair_original_rated_higher_share": {
+        "value": 0.927,
+        "interval": [
+          0.897,
+          0.953
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.42
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.09,
+        "interval": [
+          -0.13,
+          -0.048
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": -0.021,
+        "interval": [
+          -0.044,
+          0.002
+        ]
+      }
+    },
+    "layer 10 (block 10)": {
+      "alpha_chosen_on_validation": 10000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.6885,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.3343,
+          "validation_rmse": 2.1947
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.3343,
+          "validation_rmse": 2.1946
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.3343,
+          "validation_rmse": 2.1936
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.3343,
+          "validation_rmse": 2.184
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.3369,
+          "validation_rmse": 2.1109
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.3774,
+          "validation_rmse": 1.882
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.5121,
+          "validation_rmse": 1.6985
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.6912,
+          "validation_rmse": 1.6885
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.856,
+          "validation_rmse": 1.7875
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.434,
+        "interval": [
+          0.379,
+          0.488
+        ]
+      },
+      "test_rmse": {
+        "value": 1.725,
+        "interval": [
+          1.648,
+          1.804
+        ]
+      },
+      "test_mae": {
+        "value": 1.412,
+        "interval": [
+          1.339,
+          1.486
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.173,
+        "interval": [
+          0.136,
+          0.21
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.627,
+        "interval": [
+          0.598,
+          0.654
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.625,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.298,
+        "interval": [
+          0.229,
+          0.365
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.169,
+        "interval": [
+          0.074,
+          0.263
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.411,
+        "interval": [
+          0.321,
+          0.491
+        ]
+      },
+      "sd_of_test_ratings": 0.57,
+      "pair_mean_drop": {
+        "value": 0.398,
+        "interval": [
+          0.35,
+          0.447
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.698,
+      "pair_original_rated_higher_share": {
+        "value": 0.96,
+        "interval": [
+          0.937,
+          0.98
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.434
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.094,
+        "interval": [
+          -0.13,
+          -0.056
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": -0.004,
+        "interval": [
+          -0.033,
+          0.024
+        ]
+      }
+    },
+    "layer 11 (block 11)": {
+      "alpha_chosen_on_validation": 10000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.673,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.3131,
+          "validation_rmse": 2.1669
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.3131,
+          "validation_rmse": 2.1668
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.3131,
+          "validation_rmse": 2.1661
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.3131,
+          "validation_rmse": 2.1593
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.3152,
+          "validation_rmse": 2.1046
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.3496,
+          "validation_rmse": 1.9007
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.4802,
+          "validation_rmse": 1.6943
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.6629,
+          "validation_rmse": 1.673
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.8462,
+          "validation_rmse": 1.7804
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.453,
+        "interval": [
+          0.4,
+          0.503
+        ]
+      },
+      "test_rmse": {
+        "value": 1.707,
+        "interval": [
+          1.629,
+          1.783
+        ]
+      },
+      "test_mae": {
+        "value": 1.392,
+        "interval": [
+          1.319,
+          1.467
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.191,
+        "interval": [
+          0.152,
+          0.23
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.647,
+        "interval": [
+          0.619,
+          0.679
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.652,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.302,
+        "interval": [
+          0.232,
+          0.368
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.191,
+        "interval": [
+          0.096,
+          0.285
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.402,
+        "interval": [
+          0.313,
+          0.484
+        ]
+      },
+      "sd_of_test_ratings": 0.612,
+      "pair_mean_drop": {
+        "value": 0.47,
+        "interval": [
+          0.417,
+          0.525
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.767,
+      "pair_original_rated_higher_share": {
+        "value": 0.953,
+        "interval": [
+          0.927,
+          0.977
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.453
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.075,
+        "interval": [
+          -0.11,
+          -0.04
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.019,
+        "interval": [
+          0.0,
+          0.037
+        ]
+      }
+    },
+    "layer 12 (block 12)": {
+      "alpha_chosen_on_validation": 10000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.6431,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.2566,
+          "validation_rmse": 2.1367
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.2566,
+          "validation_rmse": 2.1366
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.2566,
+          "validation_rmse": 2.1358
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.2567,
+          "validation_rmse": 2.1287
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.2604,
+          "validation_rmse": 2.0756
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.3012,
+          "validation_rmse": 1.8892
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.4318,
+          "validation_rmse": 1.6901
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.6119,
+          "validation_rmse": 1.6431
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.8167,
+          "validation_rmse": 1.7586
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.496,
+        "interval": [
+          0.445,
+          0.545
+        ]
+      },
+      "test_rmse": {
+        "value": 1.662,
+        "interval": [
+          1.584,
+          1.739
+        ]
+      },
+      "test_mae": {
+        "value": 1.362,
+        "interval": [
+          1.292,
+          1.435
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.236,
+        "interval": [
+          0.192,
+          0.28
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.684,
+        "interval": [
+          0.651,
+          0.71
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.673,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.322,
+        "interval": [
+          0.254,
+          0.387
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.244,
+        "interval": [
+          0.151,
+          0.334
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.402,
+        "interval": [
+          0.31,
+          0.485
+        ]
+      },
+      "sd_of_test_ratings": 0.691,
+      "pair_mean_drop": {
+        "value": 0.626,
+        "interval": [
+          0.563,
+          0.69
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 0.905,
+      "pair_original_rated_higher_share": {
+        "value": 0.957,
+        "interval": [
+          0.934,
+          0.977
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.496
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": -0.032,
+        "interval": [
+          -0.058,
+          -0.005
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.043,
+        "interval": [
+          0.023,
+          0.064
+        ]
+      }
+    },
+    "final pooled": {
+      "alpha_chosen_on_validation": 10000.0,
+      "alpha_is_at_edge_of_grid": false,
+      "validation_rmse": 1.5905,
+      "alpha_search": [
+        {
+          "alpha": 0.001,
+          "train_rmse": 1.2369,
+          "validation_rmse": 2.0169
+        },
+        {
+          "alpha": 0.01,
+          "train_rmse": 1.2369,
+          "validation_rmse": 2.0163
+        },
+        {
+          "alpha": 0.1,
+          "train_rmse": 1.237,
+          "validation_rmse": 2.0113
+        },
+        {
+          "alpha": 1.0,
+          "train_rmse": 1.2392,
+          "validation_rmse": 1.9822
+        },
+        {
+          "alpha": 10.0,
+          "train_rmse": 1.255,
+          "validation_rmse": 1.916
+        },
+        {
+          "alpha": 100.0,
+          "train_rmse": 1.2914,
+          "validation_rmse": 1.804
+        },
+        {
+          "alpha": 1000.0,
+          "train_rmse": 1.3837,
+          "validation_rmse": 1.6436
+        },
+        {
+          "alpha": 10000.0,
+          "train_rmse": 1.5569,
+          "validation_rmse": 1.5905
+        },
+        {
+          "alpha": 100000.0,
+          "train_rmse": 1.8053,
+          "validation_rmse": 1.7429
+        }
+      ],
+      "test_pearson_r": {
+        "value": 0.528,
+        "interval": [
+          0.477,
+          0.575
+        ]
+      },
+      "test_rmse": {
+        "value": 1.633,
+        "interval": [
+          1.558,
+          1.707
+        ]
+      },
+      "test_mae": {
+        "value": 1.331,
+        "interval": [
+          1.263,
+          1.401
+        ]
+      },
+      "rmse_lead_over_training_mean_baseline": {
+        "value": 0.265,
+        "interval": [
+          0.22,
+          0.31
+        ]
+      },
+      "funny_or_not_accuracy_top_half": {
+        "value": 0.701,
+        "interval": [
+          0.671,
+          0.73
+        ]
+      },
+      "funny_or_not_accuracy_threshold_from_validation": 0.704,
+      "test_pearson_r_within_edit_status": {
+        "value": 0.337,
+        "interval": [
+          0.27,
+          0.4
+        ]
+      },
+      "test_pearson_r_among_unedited_images": {
+        "value": 0.242,
+        "interval": [
+          0.149,
+          0.333
+        ]
+      },
+      "test_pearson_r_among_edited_copies": {
+        "value": 0.432,
+        "interval": [
+          0.341,
+          0.513
+        ]
+      },
+      "sd_of_test_ratings": 0.713,
+      "pair_mean_drop": {
+        "value": 0.747,
+        "interval": [
+          0.678,
+          0.815
+        ]
+      },
+      "pair_mean_drop_in_sd_of_test_ratings": 1.048,
+      "pair_original_rated_higher_share": {
+        "value": 0.953,
+        "interval": [
+          0.927,
+          0.977
+        ]
+      },
+      "with_alpha_10000_at_every_layer": {
+        "test_pearson_r": 0.528
+      },
+      "test_pearson_r_minus_final_pooled": {
+        "value": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "test_pearson_r_minus_previous_layer": {
+        "value": 0.032,
+        "interval": [
+          0.005,
+          0.058
+        ]
+      }
+    }
+  },
+  "fade_in": {
+    "layer 0 (patch embedding)": {
+      "wiggle_in_rating_points": 2.062e-08,
+      "bar_in_rating_points": 1.598e-07,
+      "curves_are_straight_lines": true,
+      "median_change_edited_to_original_in_rating_points": 0.0034,
+      "pairs_with_a_clear_rise": 135,
+      "pairs_with_a_clear_fall": 99,
+      "pairs_with_a_clear_rise_interval": [
+        118,
+        152
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.2,
+        "interval": [
+          0.2,
+          0.2
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.2,
+      "median_share_of_steps_that_go_up": 1.0,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 234,
+          "median_share": 0.2
+        },
+        "bar_halved": {
+          "pairs": 135,
+          "median_share": 0.2
+        },
+        "bar_doubled": {
+          "pairs": 135,
+          "median_share": 0.2
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 90,
+          "median_share": 0.2
+        },
+        "other_pairs_only": {
+          "pairs": 45,
+          "median_share": 0.2
+        },
+        "cross_fitted_bar": {
+          "pairs": 135,
+          "median_share": 0.2
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.2
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 1000,
+        "median_pairs_with_a_clear_change": 201,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          104,
+          269
+        ],
+        "mean_of_median_share": 0.2,
+        "sd": 0.0,
+        "middle_95pct_of_shuffles": [
+          0.2,
+          0.2
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 1.0,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 1000,
+          "mean_of_median_share": 0.2
+        },
+        "all_shuffles_pooled_median_share": 0.2,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.2,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.2,
+          "middle_95pct_of_shuffles": [
+            0.2,
+            0.2
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "note": "at this layer every rating curve is a straight line, so every readout gives 0.20 and there is nothing to compare"
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 141,
+        "humor_median_share": 0.2,
+        "shuffled_mean_of_median_share_200_shuffles": 0.2
+      }
+    },
+    "layer 1 (block 1)": {
+      "wiggle_in_rating_points": 0.006542,
+      "bar_in_rating_points": 0.05073,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.0855,
+      "pairs_with_a_clear_rise": 177,
+      "pairs_with_a_clear_fall": 8,
+      "pairs_with_a_clear_rise_interval": [
+        158,
+        194
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.304,
+        "interval": [
+          0.29,
+          0.327
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.341,
+      "median_share_of_steps_that_go_up": 0.925,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.06,
+        0.33,
+        0.67
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.836,
+      "median_centre_of_steepest_window_pct_of_fade": 67.5,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 185,
+          "median_share": 0.306
+        },
+        "bar_halved": {
+          "pairs": 208,
+          "median_share": 0.306
+        },
+        "bar_doubled": {
+          "pairs": 118,
+          "median_share": 0.296
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 107,
+          "median_share": 0.283
+        },
+        "other_pairs_only": {
+          "pairs": 70,
+          "median_share": 0.35
+        },
+        "cross_fitted_bar": {
+          "pairs": 178,
+          "median_share": 0.303
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.299
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 967,
+        "median_pairs_with_a_clear_change": 62,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          5,
+          176
+        ],
+        "mean_of_median_share": 0.365,
+        "sd": 0.042,
+        "middle_95pct_of_shuffles": [
+          0.294,
+          0.464
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.925,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 907,
+          "mean_of_median_share": 0.366
+        },
+        "all_shuffles_pooled_median_share": 0.362,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.349,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.458,
+          "middle_95pct_of_shuffles": [
+            0.34,
+            0.622
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.061,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.949,
+        "two_sided_p_among_shuffles": 0.1364,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 172,
+          "median_shuffled_readouts_per_pair": 266,
+          "humor_median_share": 0.306,
+          "shuffled_median_share": 0.349,
+          "median_difference": {
+            "value": -0.036,
+            "interval": [
+              -0.052,
+              -0.016
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.407,
+            "interval": [
+              0.365,
+              0.451
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 216,
+        "humor_median_share": 0.305,
+        "shuffled_mean_of_median_share_200_shuffles": 0.387
+      }
+    },
+    "layer 2 (block 2)": {
+      "wiggle_in_rating_points": 0.005906,
+      "bar_in_rating_points": 0.04579,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.1299,
+      "pairs_with_a_clear_rise": 222,
+      "pairs_with_a_clear_fall": 7,
+      "pairs_with_a_clear_rise_interval": [
+        206,
+        238
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.319,
+        "interval": [
+          0.302,
+          0.342
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.366,
+      "median_share_of_steps_that_go_up": 0.95,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.14,
+        0.44,
+        0.73
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.905,
+      "median_centre_of_steepest_window_pct_of_fade": 41.2,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 229,
+          "median_share": 0.319
+        },
+        "bar_halved": {
+          "pairs": 248,
+          "median_share": 0.327
+        },
+        "bar_doubled": {
+          "pairs": 176,
+          "median_share": 0.308
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 146,
+          "median_share": 0.314
+        },
+        "other_pairs_only": {
+          "pairs": 76,
+          "median_share": 0.342
+        },
+        "cross_fitted_bar": {
+          "pairs": 223,
+          "median_share": 0.321
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.291
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 996,
+        "median_pairs_with_a_clear_change": 83,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          13,
+          197
+        ],
+        "mean_of_median_share": 0.447,
+        "sd": 0.068,
+        "middle_95pct_of_shuffles": [
+          0.343,
+          0.606
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.875,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 971,
+          "mean_of_median_share": 0.447
+        },
+        "all_shuffles_pooled_median_share": 0.438,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.42,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.579,
+          "middle_95pct_of_shuffles": [
+            0.409,
+            0.834
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.128,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.992,
+        "two_sided_p_among_shuffles": 0.0582,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 212,
+          "median_shuffled_readouts_per_pair": 330,
+          "humor_median_share": 0.317,
+          "shuffled_median_share": 0.416,
+          "median_difference": {
+            "value": -0.093,
+            "interval": [
+              -0.107,
+              -0.074
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.297,
+            "interval": [
+              0.267,
+              0.328
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 246,
+        "humor_median_share": 0.335,
+        "shuffled_mean_of_median_share_200_shuffles": 0.441
+      }
+    },
+    "layer 3 (block 3)": {
+      "wiggle_in_rating_points": 0.02265,
+      "bar_in_rating_points": 0.1756,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.2393,
+      "pairs_with_a_clear_rise": 167,
+      "pairs_with_a_clear_fall": 4,
+      "pairs_with_a_clear_rise_interval": [
+        149,
+        184
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.358,
+        "interval": [
+          0.334,
+          0.385
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.417,
+      "median_share_of_steps_that_go_up": 0.95,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.2,
+        0.52,
+        0.78
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.85,
+      "median_centre_of_steepest_window_pct_of_fade": 30.0,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 171,
+          "median_share": 0.358
+        },
+        "bar_halved": {
+          "pairs": 202,
+          "median_share": 0.375
+        },
+        "bar_doubled": {
+          "pairs": 114,
+          "median_share": 0.339
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 105,
+          "median_share": 0.361
+        },
+        "other_pairs_only": {
+          "pairs": 62,
+          "median_share": 0.336
+        },
+        "cross_fitted_bar": {
+          "pairs": 163,
+          "median_share": 0.346
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.335
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 998,
+        "median_pairs_with_a_clear_change": 49,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          17,
+          90
+        ],
+        "mean_of_median_share": 0.469,
+        "sd": 0.053,
+        "middle_95pct_of_shuffles": [
+          0.376,
+          0.586
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.85,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 956,
+          "mean_of_median_share": 0.469
+        },
+        "all_shuffles_pooled_median_share": 0.464,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.457,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.646,
+          "middle_95pct_of_shuffles": [
+            0.511,
+            0.828
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.111,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.996,
+        "two_sided_p_among_shuffles": 0.037,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 161,
+          "median_shuffled_readouts_per_pair": 210,
+          "humor_median_share": 0.361,
+          "shuffled_median_share": 0.434,
+          "median_difference": {
+            "value": -0.068,
+            "interval": [
+              -0.089,
+              -0.051
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.373,
+            "interval": [
+              0.335,
+              0.412
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 238,
+        "humor_median_share": 0.348,
+        "shuffled_mean_of_median_share_200_shuffles": 0.481
+      }
+    },
+    "layer 4 (block 4)": {
+      "wiggle_in_rating_points": 0.02979,
+      "bar_in_rating_points": 0.231,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.3292,
+      "pairs_with_a_clear_rise": 172,
+      "pairs_with_a_clear_fall": 5,
+      "pairs_with_a_clear_rise_interval": [
+        154,
+        191
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.395,
+        "interval": [
+          0.375,
+          0.42
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.44,
+      "median_share_of_steps_that_go_up": 0.925,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.22,
+        0.57,
+        0.83
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.866,
+      "median_centre_of_steepest_window_pct_of_fade": 25.0,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 177,
+          "median_share": 0.396
+        },
+        "bar_halved": {
+          "pairs": 220,
+          "median_share": 0.413
+        },
+        "bar_doubled": {
+          "pairs": 115,
+          "median_share": 0.384
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 108,
+          "median_share": 0.41
+        },
+        "other_pairs_only": {
+          "pairs": 64,
+          "median_share": 0.377
+        },
+        "cross_fitted_bar": {
+          "pairs": 168,
+          "median_share": 0.396
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.384
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 998,
+        "median_pairs_with_a_clear_change": 53,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          17,
+          86
+        ],
+        "mean_of_median_share": 0.501,
+        "sd": 0.05,
+        "middle_95pct_of_shuffles": [
+          0.415,
+          0.616
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.825,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 986,
+          "mean_of_median_share": 0.501
+        },
+        "all_shuffles_pooled_median_share": 0.497,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.478,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.71,
+          "middle_95pct_of_shuffles": [
+            0.579,
+            0.903
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.106,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.993,
+        "two_sided_p_among_shuffles": 0.039,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 165,
+          "median_shuffled_readouts_per_pair": 229,
+          "humor_median_share": 0.394,
+          "shuffled_median_share": 0.471,
+          "median_difference": {
+            "value": -0.082,
+            "interval": [
+              -0.103,
+              -0.051
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.373,
+            "interval": [
+              0.34,
+              0.408
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 226,
+        "humor_median_share": 0.375,
+        "shuffled_mean_of_median_share_200_shuffles": 0.494
+      }
+    },
+    "layer 5 (block 5)": {
+      "wiggle_in_rating_points": 0.03406,
+      "bar_in_rating_points": 0.2641,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.3992,
+      "pairs_with_a_clear_rise": 183,
+      "pairs_with_a_clear_fall": 5,
+      "pairs_with_a_clear_rise_interval": [
+        164,
+        198
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.447,
+        "interval": [
+          0.417,
+          0.471
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.482,
+      "median_share_of_steps_that_go_up": 0.9,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.27,
+        0.61,
+        0.86
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.869,
+      "median_centre_of_steepest_window_pct_of_fade": 27.5,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 188,
+          "median_share": 0.447
+        },
+        "bar_halved": {
+          "pairs": 219,
+          "median_share": 0.458
+        },
+        "bar_doubled": {
+          "pairs": 114,
+          "median_share": 0.445
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 114,
+          "median_share": 0.449
+        },
+        "other_pairs_only": {
+          "pairs": 69,
+          "median_share": 0.444
+        },
+        "cross_fitted_bar": {
+          "pairs": 177,
+          "median_share": 0.447
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.453
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 996,
+        "median_pairs_with_a_clear_change": 53,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          10,
+          84
+        ],
+        "mean_of_median_share": 0.52,
+        "sd": 0.049,
+        "middle_95pct_of_shuffles": [
+          0.436,
+          0.621
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.825,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 974,
+          "mean_of_median_share": 0.52
+        },
+        "all_shuffles_pooled_median_share": 0.516,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.497,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.728,
+          "middle_95pct_of_shuffles": [
+            0.609,
+            0.892
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.073,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.942,
+        "two_sided_p_among_shuffles": 0.1344,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 171,
+          "median_shuffled_readouts_per_pair": 215,
+          "humor_median_share": 0.447,
+          "shuffled_median_share": 0.49,
+          "median_difference": {
+            "value": -0.062,
+            "interval": [
+              -0.081,
+              -0.033
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.428,
+            "interval": [
+              0.39,
+              0.466
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 204,
+        "humor_median_share": 0.43,
+        "shuffled_mean_of_median_share_200_shuffles": 0.491
+      }
+    },
+    "layer 6 (block 6)": {
+      "wiggle_in_rating_points": 0.03753,
+      "bar_in_rating_points": 0.291,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.4513,
+      "pairs_with_a_clear_rise": 183,
+      "pairs_with_a_clear_fall": 5,
+      "pairs_with_a_clear_rise_interval": [
+        165,
+        198
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.443,
+        "interval": [
+          0.427,
+          0.491
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.489,
+      "median_share_of_steps_that_go_up": 0.875,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.23,
+        0.6,
+        0.88
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.869,
+      "median_centre_of_steepest_window_pct_of_fade": 30.0,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 188,
+          "median_share": 0.444
+        },
+        "bar_halved": {
+          "pairs": 228,
+          "median_share": 0.454
+        },
+        "bar_doubled": {
+          "pairs": 122,
+          "median_share": 0.444
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 114,
+          "median_share": 0.441
+        },
+        "other_pairs_only": {
+          "pairs": 69,
+          "median_share": 0.454
+        },
+        "cross_fitted_bar": {
+          "pairs": 182,
+          "median_share": 0.446
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.44
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 993,
+        "median_pairs_with_a_clear_change": 49,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          10,
+          81
+        ],
+        "mean_of_median_share": 0.535,
+        "sd": 0.055,
+        "middle_95pct_of_shuffles": [
+          0.441,
+          0.654
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.8,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 947,
+          "mean_of_median_share": 0.535
+        },
+        "all_shuffles_pooled_median_share": 0.532,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.512,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.769,
+          "middle_95pct_of_shuffles": [
+            0.63,
+            0.96
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.091,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.967,
+        "two_sided_p_among_shuffles": 0.0976,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 173,
+          "median_shuffled_readouts_per_pair": 206,
+          "humor_median_share": 0.444,
+          "shuffled_median_share": 0.51,
+          "median_difference": {
+            "value": -0.059,
+            "interval": [
+              -0.087,
+              -0.038
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.413,
+            "interval": [
+              0.377,
+              0.45
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 205,
+        "humor_median_share": 0.469,
+        "shuffled_mean_of_median_share_200_shuffles": 0.498
+      }
+    },
+    "layer 7 (block 7)": {
+      "wiggle_in_rating_points": 0.02696,
+      "bar_in_rating_points": 0.2091,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.3546,
+      "pairs_with_a_clear_rise": 194,
+      "pairs_with_a_clear_fall": 2,
+      "pairs_with_a_clear_rise_interval": [
+        178,
+        210
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.472,
+        "interval": [
+          0.444,
+          0.499
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.491,
+      "median_share_of_steps_that_go_up": 0.9,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.26,
+        0.65,
+        0.9
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.871,
+      "median_centre_of_steepest_window_pct_of_fade": 30.0,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 196,
+          "median_share": 0.473
+        },
+        "bar_halved": {
+          "pairs": 236,
+          "median_share": 0.468
+        },
+        "bar_doubled": {
+          "pairs": 129,
+          "median_share": 0.466
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 121,
+          "median_share": 0.471
+        },
+        "other_pairs_only": {
+          "pairs": 73,
+          "median_share": 0.473
+        },
+        "cross_fitted_bar": {
+          "pairs": 194,
+          "median_share": 0.471
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.474
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 998,
+        "median_pairs_with_a_clear_change": 68,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          16,
+          108
+        ],
+        "mean_of_median_share": 0.558,
+        "sd": 0.061,
+        "middle_95pct_of_shuffles": [
+          0.463,
+          0.699
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.8,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 996,
+          "mean_of_median_share": 0.558
+        },
+        "all_shuffles_pooled_median_share": 0.554,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.53,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.778,
+          "middle_95pct_of_shuffles": [
+            0.631,
+            1.039
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.086,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.953,
+        "two_sided_p_among_shuffles": 0.1351,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 188,
+          "median_shuffled_readouts_per_pair": 285,
+          "humor_median_share": 0.471,
+          "shuffled_median_share": 0.549,
+          "median_difference": {
+            "value": -0.09,
+            "interval": [
+              -0.107,
+              -0.067
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.379,
+            "interval": [
+              0.345,
+              0.413
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 192,
+        "humor_median_share": 0.477,
+        "shuffled_mean_of_median_share_200_shuffles": 0.535
+      }
+    },
+    "layer 8 (block 8)": {
+      "wiggle_in_rating_points": 0.03467,
+      "bar_in_rating_points": 0.2688,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.5082,
+      "pairs_with_a_clear_rise": 206,
+      "pairs_with_a_clear_fall": 1,
+      "pairs_with_a_clear_rise_interval": [
+        190,
+        221
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.523,
+        "interval": [
+          0.49,
+          0.551
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.53,
+      "median_share_of_steps_that_go_up": 0.875,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.23,
+        0.68,
+        0.92
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.879,
+      "median_centre_of_steepest_window_pct_of_fade": 32.5,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 207,
+          "median_share": 0.522
+        },
+        "bar_halved": {
+          "pairs": 240,
+          "median_share": 0.527
+        },
+        "bar_doubled": {
+          "pairs": 133,
+          "median_share": 0.541
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 131,
+          "median_share": 0.534
+        },
+        "other_pairs_only": {
+          "pairs": 75,
+          "median_share": 0.485
+        },
+        "cross_fitted_bar": {
+          "pairs": 200,
+          "median_share": 0.524
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.539
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 999,
+        "median_pairs_with_a_clear_change": 65,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          18,
+          99
+        ],
+        "mean_of_median_share": 0.57,
+        "sd": 0.047,
+        "middle_95pct_of_shuffles": [
+          0.489,
+          0.674
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.775,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 999,
+          "mean_of_median_share": 0.57
+        },
+        "all_shuffles_pooled_median_share": 0.568,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.547,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.789,
+          "middle_95pct_of_shuffles": [
+            0.671,
+            0.962
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.047,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.847,
+        "two_sided_p_among_shuffles": 0.303,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 189,
+          "median_shuffled_readouts_per_pair": 269,
+          "humor_median_share": 0.522,
+          "shuffled_median_share": 0.565,
+          "median_difference": {
+            "value": -0.045,
+            "interval": [
+              -0.065,
+              -0.022
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.444,
+            "interval": [
+              0.411,
+              0.479
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 198,
+        "humor_median_share": 0.524,
+        "shuffled_mean_of_median_share_200_shuffles": 0.557
+      }
+    },
+    "layer 9 (block 9)": {
+      "wiggle_in_rating_points": 0.04504,
+      "bar_in_rating_points": 0.3492,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.5357,
+      "pairs_with_a_clear_rise": 184,
+      "pairs_with_a_clear_fall": 2,
+      "pairs_with_a_clear_rise_interval": [
+        167,
+        201
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.541,
+        "interval": [
+          0.489,
+          0.575
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.56,
+      "median_share_of_steps_that_go_up": 0.85,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.23,
+        0.69,
+        0.93
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.875,
+      "median_centre_of_steepest_window_pct_of_fade": 32.5,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 186,
+          "median_share": 0.536
+        },
+        "bar_halved": {
+          "pairs": 234,
+          "median_share": 0.543
+        },
+        "bar_doubled": {
+          "pairs": 117,
+          "median_share": 0.544
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 113,
+          "median_share": 0.543
+        },
+        "other_pairs_only": {
+          "pairs": 71,
+          "median_share": 0.531
+        },
+        "cross_fitted_bar": {
+          "pairs": 180,
+          "median_share": 0.536
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.57
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 1000,
+        "median_pairs_with_a_clear_change": 59,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          38,
+          83
+        ],
+        "mean_of_median_share": 0.565,
+        "sd": 0.042,
+        "middle_95pct_of_shuffles": [
+          0.491,
+          0.652
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.775,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 1000,
+          "mean_of_median_share": 0.565
+        },
+        "all_shuffles_pooled_median_share": 0.562,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.542,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.777,
+          "middle_95pct_of_shuffles": [
+            0.667,
+            0.918
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.024,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.72,
+        "two_sided_p_among_shuffles": 0.5504,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 171,
+          "median_shuffled_readouts_per_pair": 254,
+          "humor_median_share": 0.546,
+          "shuffled_median_share": 0.551,
+          "median_difference": {
+            "value": -0.002,
+            "interval": [
+              -0.029,
+              0.029
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.494,
+            "interval": [
+              0.457,
+              0.531
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 191,
+        "humor_median_share": 0.545,
+        "shuffled_mean_of_median_share_200_shuffles": 0.558
+      }
+    },
+    "layer 10 (block 10)": {
+      "wiggle_in_rating_points": 0.02499,
+      "bar_in_rating_points": 0.1938,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.2788,
+      "pairs_with_a_clear_rise": 181,
+      "pairs_with_a_clear_fall": 2,
+      "pairs_with_a_clear_rise_interval": [
+        166,
+        199
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.532,
+        "interval": [
+          0.511,
+          0.577
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.558,
+      "median_share_of_steps_that_go_up": 0.875,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.22,
+        0.68,
+        0.91
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.906,
+      "median_centre_of_steepest_window_pct_of_fade": 32.5,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 183,
+          "median_share": 0.533
+        },
+        "bar_halved": {
+          "pairs": 221,
+          "median_share": 0.532
+        },
+        "bar_doubled": {
+          "pairs": 109,
+          "median_share": 0.532
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 107,
+          "median_share": 0.521
+        },
+        "other_pairs_only": {
+          "pairs": 74,
+          "median_share": 0.576
+        },
+        "cross_fitted_bar": {
+          "pairs": 182,
+          "median_share": 0.533
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.58
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 1000,
+        "median_pairs_with_a_clear_change": 71,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          43,
+          104
+        ],
+        "mean_of_median_share": 0.566,
+        "sd": 0.039,
+        "middle_95pct_of_shuffles": [
+          0.495,
+          0.647
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.775,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 1000,
+          "mean_of_median_share": 0.566
+        },
+        "all_shuffles_pooled_median_share": 0.565,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.546,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.732,
+          "middle_95pct_of_shuffles": [
+            0.634,
+            0.855
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.033,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.812,
+        "two_sided_p_among_shuffles": 0.3786,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 176,
+          "median_shuffled_readouts_per_pair": 319,
+          "humor_median_share": 0.533,
+          "shuffled_median_share": 0.541,
+          "median_difference": {
+            "value": -0.002,
+            "interval": [
+              -0.037,
+              0.012
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.485,
+            "interval": [
+              0.451,
+              0.519
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 181,
+        "humor_median_share": 0.532,
+        "shuffled_mean_of_median_share_200_shuffles": 0.565
+      }
+    },
+    "layer 11 (block 11)": {
+      "wiggle_in_rating_points": 0.02825,
+      "bar_in_rating_points": 0.219,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.3319,
+      "pairs_with_a_clear_rise": 181,
+      "pairs_with_a_clear_fall": 2,
+      "pairs_with_a_clear_rise_interval": [
+        167,
+        200
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.541,
+        "interval": [
+          0.516,
+          0.568
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.553,
+      "median_share_of_steps_that_go_up": 0.875,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.23,
+        0.69,
+        0.91
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.912,
+      "median_centre_of_steepest_window_pct_of_fade": 30.0,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 183,
+          "median_share": 0.54
+        },
+        "bar_halved": {
+          "pairs": 238,
+          "median_share": 0.531
+        },
+        "bar_doubled": {
+          "pairs": 113,
+          "median_share": 0.546
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 107,
+          "median_share": 0.537
+        },
+        "other_pairs_only": {
+          "pairs": 74,
+          "median_share": 0.546
+        },
+        "cross_fitted_bar": {
+          "pairs": 185,
+          "median_share": 0.541
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.544
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 1000,
+        "median_pairs_with_a_clear_change": 62,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          41,
+          95
+        ],
+        "mean_of_median_share": 0.569,
+        "sd": 0.041,
+        "middle_95pct_of_shuffles": [
+          0.491,
+          0.65
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.75,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 1000,
+          "mean_of_median_share": 0.569
+        },
+        "all_shuffles_pooled_median_share": 0.567,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.548,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.735,
+          "middle_95pct_of_shuffles": [
+            0.638,
+            0.856
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.028,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.759,
+        "two_sided_p_among_shuffles": 0.4795,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 174,
+          "median_shuffled_readouts_per_pair": 281,
+          "humor_median_share": 0.54,
+          "shuffled_median_share": 0.552,
+          "median_difference": {
+            "value": -0.009,
+            "interval": [
+              -0.025,
+              0.007
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.484,
+            "interval": [
+              0.448,
+              0.519
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 181,
+        "humor_median_share": 0.541,
+        "shuffled_mean_of_median_share_200_shuffles": 0.566
+      }
+    },
+    "layer 12 (block 12)": {
+      "wiggle_in_rating_points": 0.03946,
+      "bar_in_rating_points": 0.3059,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.4996,
+      "pairs_with_a_clear_rise": 192,
+      "pairs_with_a_clear_fall": 2,
+      "pairs_with_a_clear_rise_interval": [
+        177,
+        208
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.548,
+        "interval": [
+          0.52,
+          0.584
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.573,
+      "median_share_of_steps_that_go_up": 0.825,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.24,
+        0.69,
+        0.91
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.922,
+      "median_centre_of_steepest_window_pct_of_fade": 32.5,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 194,
+          "median_share": 0.548
+        },
+        "bar_halved": {
+          "pairs": 237,
+          "median_share": 0.547
+        },
+        "bar_doubled": {
+          "pairs": 119,
+          "median_share": 0.571
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 115,
+          "median_share": 0.534
+        },
+        "other_pairs_only": {
+          "pairs": 77,
+          "median_share": 0.571
+        },
+        "cross_fitted_bar": {
+          "pairs": 190,
+          "median_share": 0.552
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.582
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 1000,
+        "median_pairs_with_a_clear_change": 59,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          33,
+          97
+        ],
+        "mean_of_median_share": 0.578,
+        "sd": 0.043,
+        "middle_95pct_of_shuffles": [
+          0.495,
+          0.665
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.75,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 1000,
+          "mean_of_median_share": 0.578
+        },
+        "all_shuffles_pooled_median_share": 0.577,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.554,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.728,
+          "middle_95pct_of_shuffles": [
+            0.627,
+            0.856
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.03,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.75,
+        "two_sided_p_among_shuffles": 0.4945,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 185,
+          "median_shuffled_readouts_per_pair": 274,
+          "humor_median_share": 0.553,
+          "shuffled_median_share": 0.547,
+          "median_difference": {
+            "value": 0.0,
+            "interval": [
+              -0.029,
+              0.023
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.51,
+            "interval": [
+              0.476,
+              0.545
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 192,
+        "humor_median_share": 0.548,
+        "shuffled_mean_of_median_share_200_shuffles": 0.573
+      }
+    },
+    "final pooled": {
+      "wiggle_in_rating_points": 0.06449,
+      "bar_in_rating_points": 0.5,
+      "curves_are_straight_lines": false,
+      "median_change_edited_to_original_in_rating_points": 0.6412,
+      "pairs_with_a_clear_rise": 165,
+      "pairs_with_a_clear_fall": 0,
+      "pairs_with_a_clear_rise_interval": [
+        149,
+        181
+      ],
+      "median_share_in_steepest_fifth": {
+        "value": 0.59,
+        "interval": [
+          0.526,
+          0.643
+        ],
+        "resamples_with_too_few_pairs": 0
+      },
+      "mean_share_in_steepest_fifth": 0.62,
+      "median_share_of_steps_that_go_up": 0.775,
+      "median_rescaled_curve_at_25_50_75pct_of_fade": [
+        0.17,
+        0.69,
+        0.91
+      ],
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.897,
+      "median_centre_of_steepest_window_pct_of_fade": 37.5,
+      "sensitivity": {
+        "clear_change_in_either_direction": {
+          "pairs": 165,
+          "median_share": 0.59
+        },
+        "bar_halved": {
+          "pairs": 219,
+          "median_share": 0.582
+        },
+        "bar_doubled": {
+          "pairs": 84,
+          "median_share": 0.607
+        },
+        "well_aligned_pairs_only": {
+          "pairs": 98,
+          "median_share": 0.618
+        },
+        "other_pairs_only": {
+          "pairs": 67,
+          "median_share": 0.569
+        },
+        "cross_fitted_bar": {
+          "pairs": 165,
+          "median_share": 0.59
+        },
+        "pairs_with_a_clear_rise_at_every_layer_from_1_up": {
+          "pairs": 86,
+          "median_share": 0.649
+        }
+      },
+      "shuffled_readouts": {
+        "shuffles": 1000,
+        "shuffles_with_at_least_20_pairs": 995,
+        "median_pairs_with_a_clear_change": 36,
+        "fewest_and_most_pairs_with_a_clear_change": [
+          17,
+          72
+        ],
+        "mean_of_median_share": 0.611,
+        "sd": 0.056,
+        "middle_95pct_of_shuffles": [
+          0.504,
+          0.725
+        ],
+        "median_share_of_steps_in_the_direction_of_the_change": 0.725,
+        "if_at_least_30_pairs_are_required": {
+          "shuffles": 836,
+          "mean_of_median_share": 0.611
+        },
+        "all_shuffles_pooled_median_share": 0.61,
+        "changes_at_least_twice_the_bar_pooled_median_share": 0.572,
+        "on_the_humor_readouts_pairs_with_no_bar_on_the_size_of_the_change": {
+          "mean_of_median_share": 0.815,
+          "middle_95pct_of_shuffles": [
+            0.692,
+            0.959
+          ]
+        }
+      },
+      "humor_minus_shuffled": {
+        "difference": -0.02,
+        "share_of_shuffles_at_least_as_abrupt_as_humor": 0.648,
+        "two_sided_p_among_shuffles": 0.6878,
+        "pair_by_pair_on_the_same_pairs": {
+          "pairs": 165,
+          "median_shuffled_readouts_per_pair": 175,
+          "humor_median_share": 0.59,
+          "shuffled_median_share": 0.6,
+          "median_difference": {
+            "value": -0.004,
+            "interval": [
+              -0.054,
+              0.023
+            ]
+          },
+          "share_of_shuffled_readouts_less_abrupt_than_humor": {
+            "value": 0.502,
+            "interval": [
+              0.465,
+              0.541
+            ]
+          }
+        }
+      },
+      "with_alpha_10000_at_every_layer": {
+        "pairs_with_a_clear_rise": 165,
+        "humor_median_share": 0.59,
+        "shuffled_mean_of_median_share_200_shuffles": 0.608
+      }
+    }
+  },
+  "path_length": {
+    "layer 0 (patch embedding)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": true,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.2,
+        "interval": [
+          0.2,
+          0.2
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.2,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": null,
+      "median_centre_of_steepest_window_pct_of_fade": null,
+      "median_share_on_pairs_with_a_clear_rise": 0.2,
+      "median_share_well_aligned_pairs_only": 0.2,
+      "median_share_window_found_and_measured_in_same_copy": 0.2,
+      "median_share_raw_features_not_standardized": 0.2,
+      "median_straightness_of_path": 1.0,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.2,
+        "interval": [
+          0.2,
+          0.2
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.2
+    },
+    "layer 1 (block 1)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.236,
+        "interval": [
+          0.23,
+          0.241
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.25,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.967,
+      "median_centre_of_steepest_window_pct_of_fade": 20.0,
+      "median_share_on_pairs_with_a_clear_rise": 0.241,
+      "median_share_well_aligned_pairs_only": 0.243,
+      "median_share_window_found_and_measured_in_same_copy": 0.236,
+      "median_share_raw_features_not_standardized": 0.237,
+      "median_straightness_of_path": 0.832,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.28,
+        0.53,
+        0.76
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.244,
+        "interval": [
+          0.241,
+          0.249
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.246
+    },
+    "layer 2 (block 2)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.263,
+        "interval": [
+          0.254,
+          0.279
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.287,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.96,
+      "median_centre_of_steepest_window_pct_of_fade": 12.5,
+      "median_share_on_pairs_with_a_clear_rise": 0.278,
+      "median_share_well_aligned_pairs_only": 0.281,
+      "median_share_window_found_and_measured_in_same_copy": 0.263,
+      "median_share_raw_features_not_standardized": 0.267,
+      "median_straightness_of_path": 0.735,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.31,
+        0.56,
+        0.78
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.251,
+        "interval": [
+          0.245,
+          0.256
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.253
+    },
+    "layer 3 (block 3)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.284,
+        "interval": [
+          0.272,
+          0.3
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.313,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.99,
+      "median_centre_of_steepest_window_pct_of_fade": 10.0,
+      "median_share_on_pairs_with_a_clear_rise": 0.302,
+      "median_share_well_aligned_pairs_only": 0.305,
+      "median_share_window_found_and_measured_in_same_copy": 0.284,
+      "median_share_raw_features_not_standardized": 0.284,
+      "median_straightness_of_path": 0.684,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.33,
+        0.57,
+        0.79
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.264,
+        "interval": [
+          0.255,
+          0.27
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.267
+    },
+    "layer 4 (block 4)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.301,
+        "interval": [
+          0.288,
+          0.319
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.33,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.977,
+      "median_centre_of_steepest_window_pct_of_fade": 10.0,
+      "median_share_on_pairs_with_a_clear_rise": 0.322,
+      "median_share_well_aligned_pairs_only": 0.335,
+      "median_share_window_found_and_measured_in_same_copy": 0.301,
+      "median_share_raw_features_not_standardized": 0.303,
+      "median_straightness_of_path": 0.623,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.35,
+        0.59,
+        0.8
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.281,
+        "interval": [
+          0.271,
+          0.292
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.291
+    },
+    "layer 5 (block 5)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.312,
+        "interval": [
+          0.294,
+          0.33
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.339,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.973,
+      "median_centre_of_steepest_window_pct_of_fade": 15.0,
+      "median_share_on_pairs_with_a_clear_rise": 0.331,
+      "median_share_well_aligned_pairs_only": 0.343,
+      "median_share_window_found_and_measured_in_same_copy": 0.312,
+      "median_share_raw_features_not_standardized": 0.316,
+      "median_straightness_of_path": 0.599,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.35,
+        0.6,
+        0.81
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.295,
+        "interval": [
+          0.286,
+          0.306
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.301
+    },
+    "layer 6 (block 6)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.318,
+        "interval": [
+          0.3,
+          0.334
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.34,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.96,
+      "median_centre_of_steepest_window_pct_of_fade": 15.0,
+      "median_share_on_pairs_with_a_clear_rise": 0.334,
+      "median_share_well_aligned_pairs_only": 0.34,
+      "median_share_window_found_and_measured_in_same_copy": 0.318,
+      "median_share_raw_features_not_standardized": 0.321,
+      "median_straightness_of_path": 0.575,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.35,
+        0.61,
+        0.81
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.306,
+        "interval": [
+          0.297,
+          0.32
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.318
+    },
+    "layer 7 (block 7)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.34,
+        "interval": [
+          0.317,
+          0.354
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.356,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.95,
+      "median_centre_of_steepest_window_pct_of_fade": 15.0,
+      "median_share_on_pairs_with_a_clear_rise": 0.362,
+      "median_share_well_aligned_pairs_only": 0.363,
+      "median_share_window_found_and_measured_in_same_copy": 0.342,
+      "median_share_raw_features_not_standardized": 0.34,
+      "median_straightness_of_path": 0.516,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.37,
+        0.64,
+        0.83
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.337,
+        "interval": [
+          0.321,
+          0.353
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.362
+    },
+    "layer 8 (block 8)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.346,
+        "interval": [
+          0.327,
+          0.36
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.368,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.96,
+      "median_centre_of_steepest_window_pct_of_fade": 15.0,
+      "median_share_on_pairs_with_a_clear_rise": 0.369,
+      "median_share_well_aligned_pairs_only": 0.374,
+      "median_share_window_found_and_measured_in_same_copy": 0.351,
+      "median_share_raw_features_not_standardized": 0.349,
+      "median_straightness_of_path": 0.488,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.37,
+        0.65,
+        0.84
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.362,
+        "interval": [
+          0.35,
+          0.384
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.394
+    },
+    "layer 9 (block 9)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.342,
+        "interval": [
+          0.327,
+          0.364
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.366,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.95,
+      "median_centre_of_steepest_window_pct_of_fade": 17.5,
+      "median_share_on_pairs_with_a_clear_rise": 0.363,
+      "median_share_well_aligned_pairs_only": 0.368,
+      "median_share_window_found_and_measured_in_same_copy": 0.345,
+      "median_share_raw_features_not_standardized": 0.346,
+      "median_straightness_of_path": 0.463,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.35,
+        0.66,
+        0.85
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.378,
+        "interval": [
+          0.358,
+          0.407
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.41
+    },
+    "layer 10 (block 10)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.335,
+        "interval": [
+          0.324,
+          0.356
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.363,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.914,
+      "median_centre_of_steepest_window_pct_of_fade": 20.0,
+      "median_share_on_pairs_with_a_clear_rise": 0.351,
+      "median_share_well_aligned_pairs_only": 0.362,
+      "median_share_window_found_and_measured_in_same_copy": 0.34,
+      "median_share_raw_features_not_standardized": 0.34,
+      "median_straightness_of_path": 0.443,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.34,
+        0.65,
+        0.85
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.388,
+        "interval": [
+          0.372,
+          0.407
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.416
+    },
+    "layer 11 (block 11)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.332,
+        "interval": [
+          0.315,
+          0.351
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.36,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.924,
+      "median_centre_of_steepest_window_pct_of_fade": 20.0,
+      "median_share_on_pairs_with_a_clear_rise": 0.349,
+      "median_share_well_aligned_pairs_only": 0.353,
+      "median_share_window_found_and_measured_in_same_copy": 0.335,
+      "median_share_raw_features_not_standardized": 0.334,
+      "median_straightness_of_path": 0.418,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.33,
+        0.64,
+        0.85
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.395,
+        "interval": [
+          0.381,
+          0.428
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.434
+    },
+    "layer 12 (block 12)": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.334,
+        "interval": [
+          0.32,
+          0.348
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.361,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.914,
+      "median_centre_of_steepest_window_pct_of_fade": 22.5,
+      "median_share_on_pairs_with_a_clear_rise": 0.353,
+      "median_share_well_aligned_pairs_only": 0.351,
+      "median_share_window_found_and_measured_in_same_copy": 0.337,
+      "median_share_raw_features_not_standardized": 0.335,
+      "median_straightness_of_path": 0.406,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.33,
+        0.64,
+        0.85
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.423,
+        "interval": [
+          0.401,
+          0.443
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.448
+    },
+    "final pooled": {
+      "pairs": 301,
+      "path_is_a_straight_line_at_constant_speed": false,
+      "median_share_of_path_in_steepest_fifth": {
+        "value": 0.348,
+        "interval": [
+          0.331,
+          0.369
+        ]
+      },
+      "mean_share_of_path_in_steepest_fifth": 0.372,
+      "steepest_window_in_same_place_in_mirror_image_within_10pct": 0.874,
+      "median_centre_of_steepest_window_pct_of_fade": 27.5,
+      "median_share_on_pairs_with_a_clear_rise": 0.375,
+      "median_share_well_aligned_pairs_only": 0.371,
+      "median_share_window_found_and_measured_in_same_copy": 0.364,
+      "median_share_raw_features_not_standardized": 0.353,
+      "median_straightness_of_path": 0.371,
+      "median_share_of_path_covered_at_25_50_75pct_of_fade": [
+        0.3,
+        0.63,
+        0.85
+      ],
+      "progress_along_straight_line_median_share_in_steepest_fifth": {
+        "value": 0.456,
+        "interval": [
+          0.436,
+          0.475
+        ]
+      },
+      "progress_along_straight_line_median_share_on_pairs_with_a_clear_rise": 0.489
+    }
+  }
+}

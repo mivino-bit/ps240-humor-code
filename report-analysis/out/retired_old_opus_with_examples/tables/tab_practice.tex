@@ -1,0 +1,13 @@
+% made by report-analysis/make_paper_tables.py
+\begin{tabular}{lcccc}
+\toprule
+Way of asking & MAE & RMSE & Pearson $r$ & Mean error \\
+\midrule
+Claude Fable 5.2, no examples & 1.482 & 1.849 & 0.574 [0.479, 0.657] & $-$0.76 \\
+Claude Opus 5.5, no examples & 1.504 & 1.835 & 0.613 [0.527, 0.692] & $-$0.95 \\
+Claude Fable 5.2, 24 examples & 1.241 & 1.660 & 0.619 [0.528, 0.698] & $+$0.03 \\
+Claude Opus 5.5, 24 examples & 1.278 & 1.632 & 0.630 [0.548, 0.704] & $-$0.12 \\
+\midrule
+SigLIP 2 readout & 1.305 & 1.603 & 0.512 [0.416, 0.602] & $-$0.02 \\
+\bottomrule
+\end{tabular}

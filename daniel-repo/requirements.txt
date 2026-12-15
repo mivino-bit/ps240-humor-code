@@ -1,0 +1,18 @@
+# Core pipeline
+torch
+torchvision
+transformers>=4.49
+datasets
+pillow
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+joblib
+tqdm
+
+# Optional: zero-shot frontier-model comparison (install only the one you use)
+# openai
+# anthropic
+# google-genai

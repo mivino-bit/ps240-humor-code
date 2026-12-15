@@ -1,0 +1,15 @@
+% made by report-analysis/make_paper_tables.py
+\begin{tabular}{llccccc}
+\toprule
+ & & & & & Reasoning tokens & $r$ between \\
+Model and reasoning effort & Run & MAE & RMSE & Pearson $r$ & (images with any) & the two runs \\
+\midrule
+GPT-6.1 Terra, no reasoning & API & 1.379 & 1.756 & 0.601 & 0 (0) & \\
+ & Codex & 1.431 & 1.857 & 0.577 & not logged & 0.913 [0.897, 0.928] \\
+GPT-6.1 Terra, medium reasoning & API & 1.434 & 1.797 & 0.578 & 18,394 (674) & \\
+ & Codex & 1.491 & 1.900 & 0.563 & not logged & 0.908 [0.891, 0.923] \\
+GPT-6.2 Sol, medium reasoning & API & 1.255 & 1.597 & 0.635 & 183 (7) & \\
+ & Codex & 1.281 & 1.626 & 0.631 & not logged & 0.956 [0.948, 0.963] \\
+GPT-6.2 Sol, high reasoning & API & 1.254 & 1.592 & 0.639 & 3,761 (124) & \\
+\bottomrule
+\end{tabular}

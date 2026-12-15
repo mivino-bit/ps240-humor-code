@@ -1,0 +1,66 @@
+{"name": "F20_010", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_060", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_050", "rating": 7.0, "answer": "7.0", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_070", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_020", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_030", "rating": 5.5, "answer": "5.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_040", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_000", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_100", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F251_010", "rating": 1.3, "answer": "1.3", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_080", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F20_090", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F251_000", "rating": 1.3, "answer": "1.3", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F251_020", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 60}
+{"name": "F251_060", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F251_030", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 71}
+{"name": "F251_080", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F251_070", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F251_090", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F251_050", "rating": 5.5, "answer": "Image: a reflection/ghostly dog face appearing on a granite wall, looks like a dog peeking out of the wall. Moderately funny.\n\n5.5", "model": "claude-opus-5-5", "output_tokens": 53}
+{"name": "F251_040", "rating": 3.0, "answer": "3", "model": "claude-opus-5-5", "output_tokens": 81}
+{"name": "F881_000", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_030", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_010", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F251_100", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_040", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_020", "rating": 7.0, "answer": "7.0", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_080", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_090", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_050", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_060", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_100", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F881_070", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F996_000", "rating": 3.0, "answer": "3", "model": "claude-opus-5-5", "output_tokens": 3}
+{"name": "F996_010", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 90}
+{"name": "F996_020", "rating": 4.5, "answer": "Costume: man as chef with faint red lobster ghost behind \u2014 a \"lobster ghost\" costume joke. Moderately funny.\n\n4.5", "model": "claude-opus-5-5", "output_tokens": 48}
+{"name": "F996_060", "rating": 7.2, "answer": "7.2", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F996_040", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F996_030", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F996_070", "rating": 7.0, "answer": "7.0", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F996_050", "rating": 7.0, "answer": "7", "model": "claude-opus-5-5", "output_tokens": 3}
+{"name": "F996_080", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O764_020", "rating": 2.5, "answer": "2.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O764_010", "rating": 2.1, "answer": "2.1", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O764_000", "rating": 2.3, "answer": "Image: woman picking a hair off a leather couch, stock photo. Mildly odd.\n\n2.3", "model": "claude-opus-5-5", "output_tokens": 35}
+{"name": "O764_040", "rating": 3.5, "answer": "Image: a translucent, fading chihuahua high-fiving a person over a couch. Mildly amusing.\n\n3.5", "model": "claude-opus-5-5", "output_tokens": 41}
+{"name": "O764_030", "rating": 3.5, "answer": "Image: woman gesturing \"stop\" at a faded ghostly cat jumping onto leather couch \u2014 composite showing cat motion. Mildly amusing.\n\n3.5", "model": "claude-opus-5-5", "output_tokens": 56}
+{"name": "F996_100", "rating": 7.0, "answer": "7.0", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "F996_090", "rating": 7.5, "answer": "7.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O764_050", "rating": 4.5, "answer": "4.5", "model": "claude-opus-5-5", "output_tokens": 48}
+{"name": "O764_070", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O764_060", "rating": 4.5, "answer": "4.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O764_090", "rating": 3.5, "answer": "3.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_010", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O764_100", "rating": 4.5, "answer": "4.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_000", "rating": 1.5, "answer": "1.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O764_080", "rating": 4.5, "answer": "4.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_030", "rating": 5.5, "answer": "5.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_040", "rating": 5.5, "answer": "5.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_020", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_050", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_060", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_070", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_090", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_100", "rating": 5.5, "answer": "5.5", "model": "claude-opus-5-5", "output_tokens": 5}
+{"name": "O1229_080", "rating": 6.5, "answer": "6.5", "model": "claude-opus-5-5", "output_tokens": 5}

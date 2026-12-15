@@ -1,0 +1,7125 @@
+{
+  "what_this_is": "Ranking versus use of the 1 to 10 scale for the six runs on the 706 HumorDB test images. Written by calibration.py.",
+  "how_intervals_were_made": "10000 bootstrap resamples of scenes (an original and its edited copy stay together), seed 240, the same resamples for every run; percentile 95% intervals. Straight lines fitted on test images are refitted inside every resample.",
+  "people": {
+    "images": 706,
+    "scenes": 405,
+    "mean": 4.4927,
+    "sd_population": 1.8893,
+    "sd_sample": 1.8906
+  },
+  "mse_parts": {
+    "formula": "MSE = bias^2 + scale + ranking; bias^2 = (mean_run - mean_people)^2, scale = (SD_run - SD_people)^2, ranking = 2 SD_run SD_people (1 - r); population SDs",
+    "second_split": "MSE = SD_people^2 (1 - r^2) + (SD_run - r SD_people)^2 + bias^2; the first part is what no straight-line rescaling can remove",
+    "units": "squared rating points",
+    "runs": {
+      "CLIP + ridge": {
+        "mse": {
+          "value": 2.754,
+          "interval": [
+            2.51,
+            3.006
+          ]
+        },
+        "rmse": {
+          "value": 1.659,
+          "interval": [
+            1.584,
+            1.734
+          ]
+        },
+        "mean_of_ratings": 4.593,
+        "sd_of_ratings_population": 0.654,
+        "pearson_r": 0.507,
+        "bias2": {
+          "value": 0.01,
+          "interval": [
+            0.0,
+            0.045
+          ],
+          "share_of_mse": {
+            "value": 0.004,
+            "interval": [
+              0.0,
+              0.016
+            ]
+          }
+        },
+        "scale": {
+          "value": 1.526,
+          "interval": [
+            1.331,
+            1.732
+          ],
+          "share_of_mse": {
+            "value": 0.554,
+            "interval": [
+              0.513,
+              0.595
+            ]
+          }
+        },
+        "ranking": {
+          "value": 1.217,
+          "interval": [
+            1.09,
+            1.343
+          ],
+          "share_of_mse": {
+            "value": 0.442,
+            "interval": [
+              0.401,
+              0.482
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.651,
+          "interval": [
+            2.401,
+            2.895
+          ],
+          "share_of_mse": {
+            "value": 0.963,
+            "interval": [
+              0.931,
+              0.983
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.093,
+          "interval": [
+            0.038,
+            0.173
+          ],
+          "share_of_mse": {
+            "value": 0.034,
+            "interval": [
+              0.014,
+              0.063
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 0.958,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 3.518,
+          "interval": [
+            3.118,
+            3.92
+          ]
+        }
+      },
+      "SigLIP 2 + ridge": {
+        "mse": {
+          "value": 2.667,
+          "interval": [
+            2.427,
+            2.915
+          ]
+        },
+        "rmse": {
+          "value": 1.633,
+          "interval": [
+            1.558,
+            1.707
+          ]
+        },
+        "mean_of_ratings": 4.592,
+        "sd_of_ratings_population": 0.712,
+        "pearson_r": 0.528,
+        "bias2": {
+          "value": 0.01,
+          "interval": [
+            0.0,
+            0.045
+          ],
+          "share_of_mse": {
+            "value": 0.004,
+            "interval": [
+              0.0,
+              0.017
+            ]
+          }
+        },
+        "scale": {
+          "value": 1.386,
+          "interval": [
+            1.205,
+            1.577
+          ],
+          "share_of_mse": {
+            "value": 0.52,
+            "interval": [
+              0.48,
+              0.559
+            ]
+          }
+        },
+        "ranking": {
+          "value": 1.271,
+          "interval": [
+            1.141,
+            1.4
+          ],
+          "share_of_mse": {
+            "value": 0.477,
+            "interval": [
+              0.436,
+              0.515
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.576,
+          "interval": [
+            2.329,
+            2.82
+          ],
+          "share_of_mse": {
+            "value": 0.966,
+            "interval": [
+              0.937,
+              0.985
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.081,
+          "interval": [
+            0.033,
+            0.15
+          ],
+          "share_of_mse": {
+            "value": 0.03,
+            "interval": [
+              0.012,
+              0.056
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 0.997,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 3.373,
+          "interval": [
+            2.988,
+            3.761
+          ]
+        }
+      },
+      "GPT-6.1 Terra (no reasoning)": {
+        "mse": {
+          "value": 3.084,
+          "interval": [
+            2.774,
+            3.417
+          ]
+        },
+        "rmse": {
+          "value": 1.756,
+          "interval": [
+            1.665,
+            1.848
+          ]
+        },
+        "mean_of_ratings": 4.058,
+        "sd_of_ratings_population": 1.919,
+        "pearson_r": 0.601,
+        "bias2": {
+          "value": 0.189,
+          "interval": [
+            0.087,
+            0.327
+          ],
+          "share_of_mse": {
+            "value": 0.061,
+            "interval": [
+              0.029,
+              0.102
+            ]
+          }
+        },
+        "scale": {
+          "value": 0.001,
+          "interval": [
+            0.0,
+            0.013
+          ],
+          "share_of_mse": {
+            "value": 0.0,
+            "interval": [
+              0.0,
+              0.004
+            ]
+          }
+        },
+        "ranking": {
+          "value": 2.895,
+          "interval": [
+            2.599,
+            3.195
+          ],
+          "share_of_mse": {
+            "value": 0.938,
+            "interval": [
+              0.897,
+              0.97
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.281,
+          "interval": [
+            2.062,
+            2.501
+          ],
+          "share_of_mse": {
+            "value": 0.739,
+            "interval": [
+              0.685,
+              0.79
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.615,
+          "interval": [
+            0.462,
+            0.792
+          ],
+          "share_of_mse": {
+            "value": 0.199,
+            "interval": [
+              0.159,
+              0.241
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 1.135,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 2.85,
+          "interval": [
+            2.528,
+            3.178
+          ]
+        }
+      },
+      "GPT-6.1 Terra (medium reasoning)": {
+        "mse": {
+          "value": 3.23,
+          "interval": [
+            2.918,
+            3.562
+          ]
+        },
+        "rmse": {
+          "value": 1.797,
+          "interval": [
+            1.708,
+            1.887
+          ]
+        },
+        "mean_of_ratings": 3.874,
+        "sd_of_ratings_population": 1.777,
+        "pearson_r": 0.578,
+        "bias2": {
+          "value": 0.382,
+          "interval": [
+            0.234,
+            0.565
+          ],
+          "share_of_mse": {
+            "value": 0.118,
+            "interval": [
+              0.075,
+              0.169
+            ]
+          }
+        },
+        "scale": {
+          "value": 0.013,
+          "interval": [
+            0.001,
+            0.041
+          ],
+          "share_of_mse": {
+            "value": 0.004,
+            "interval": [
+              0.0,
+              0.013
+            ]
+          }
+        },
+        "ranking": {
+          "value": 2.835,
+          "interval": [
+            2.548,
+            3.127
+          ],
+          "share_of_mse": {
+            "value": 0.878,
+            "interval": [
+              0.827,
+              0.921
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.378,
+          "interval": [
+            2.154,
+            2.606
+          ],
+          "share_of_mse": {
+            "value": 0.736,
+            "interval": [
+              0.679,
+              0.789
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.469,
+          "interval": [
+            0.333,
+            0.628
+          ],
+          "share_of_mse": {
+            "value": 0.145,
+            "interval": [
+              0.109,
+              0.185
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 1.092,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 3.014,
+          "interval": [
+            2.676,
+            3.365
+          ]
+        }
+      },
+      "GPT-6.2 Sol": {
+        "mse": {
+          "value": 2.552,
+          "interval": [
+            2.291,
+            2.827
+          ]
+        },
+        "rmse": {
+          "value": 1.597,
+          "interval": [
+            1.514,
+            1.681
+          ]
+        },
+        "mean_of_ratings": 4.161,
+        "sd_of_ratings_population": 1.76,
+        "pearson_r": 0.635,
+        "bias2": {
+          "value": 0.11,
+          "interval": [
+            0.043,
+            0.208
+          ],
+          "share_of_mse": {
+            "value": 0.043,
+            "interval": [
+              0.017,
+              0.08
+            ]
+          }
+        },
+        "scale": {
+          "value": 0.017,
+          "interval": [
+            0.002,
+            0.046
+          ],
+          "share_of_mse": {
+            "value": 0.007,
+            "interval": [
+              0.001,
+              0.018
+            ]
+          }
+        },
+        "ranking": {
+          "value": 2.425,
+          "interval": [
+            2.165,
+            2.684
+          ],
+          "share_of_mse": {
+            "value": 0.95,
+            "interval": [
+              0.913,
+              0.976
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.129,
+          "interval": [
+            1.917,
+            2.341
+          ],
+          "share_of_mse": {
+            "value": 0.834,
+            "interval": [
+              0.782,
+              0.878
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.313,
+          "interval": [
+            0.209,
+            0.44
+          ],
+          "share_of_mse": {
+            "value": 0.123,
+            "interval": [
+              0.086,
+              0.163
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 1.2,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 2.603,
+          "interval": [
+            2.304,
+            2.914
+          ]
+        }
+      },
+      "Claude Opus 5.5": {
+        "mse": {
+          "value": 2.353,
+          "interval": [
+            2.11,
+            2.613
+          ]
+        },
+        "rmse": {
+          "value": 1.534,
+          "interval": [
+            1.453,
+            1.616
+          ]
+        },
+        "mean_of_ratings": 4.502,
+        "sd_of_ratings_population": 1.901,
+        "pearson_r": 0.672,
+        "bias2": {
+          "value": 0.0,
+          "interval": [
+            0.0,
+            0.018
+          ],
+          "share_of_mse": {
+            "value": 0.0,
+            "interval": [
+              0.0,
+              0.008
+            ]
+          }
+        },
+        "scale": {
+          "value": 0.0,
+          "interval": [
+            0.0,
+            0.009
+          ],
+          "share_of_mse": {
+            "value": 0.0,
+            "interval": [
+              0.0,
+              0.004
+            ]
+          }
+        },
+        "ranking": {
+          "value": 2.353,
+          "interval": [
+            2.104,
+            2.607
+          ],
+          "share_of_mse": {
+            "value": 1.0,
+            "interval": [
+              0.991,
+              1.0
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 1.956,
+          "interval": [
+            1.766,
+            2.146
+          ],
+          "share_of_mse": {
+            "value": 0.831,
+            "interval": [
+              0.784,
+              0.872
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.397,
+          "interval": [
+            0.279,
+            0.531
+          ],
+          "share_of_mse": {
+            "value": 0.169,
+            "interval": [
+              0.126,
+              0.214
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 1.27,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 2.339,
+          "interval": [
+            2.074,
+            2.609
+          ]
+        }
+      },
+      "Training-mean baseline": {
+        "mse": {
+          "value": 3.602,
+          "interval": [
+            3.297,
+            3.911
+          ]
+        },
+        "rmse": {
+          "value": 1.898,
+          "interval": [
+            1.816,
+            1.978
+          ]
+        },
+        "mean_of_ratings": 4.673,
+        "sd_of_ratings_population": 0.0,
+        "pearson_r": null,
+        "bias2": {
+          "value": 0.032,
+          "interval": [
+            0.004,
+            0.09
+          ],
+          "share_of_mse": {
+            "value": 0.009,
+            "interval": [
+              0.001,
+              0.024
+            ]
+          }
+        },
+        "scale": {
+          "value": 3.569,
+          "interval": [
+            3.273,
+            3.864
+          ],
+          "share_of_mse": {
+            "value": 0.991,
+            "interval": [
+              0.976,
+              0.999
+            ]
+          }
+        },
+        "ranking": {
+          "value": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "share_of_mse": {
+            "value": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 3.569,
+          "interval": [
+            3.273,
+            3.864
+          ],
+          "share_of_mse": {
+            "value": 0.991,
+            "interval": [
+              0.976,
+              0.999
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "share_of_mse": {
+            "value": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": null,
+        "mse_if_the_run_had_peoples_mean_and_spread": null
+      }
+    }
+  },
+  "training_mean": 4.6726,
+  "rescaling": {
+    "what": "new rating = a + b x rating. in_sample: a, b fitted on all 706 test images. cross_validated: fitted on nine folds of scenes, applied to the tenth (10 folds, fold seed 240); refitted inside every bootstrap resample. Both use test ratings, so they describe ranking and are not deployable results. monotone_curve_cross_validated: isotonic regression in place of the straight line, same folds; its interval resamples scenes with the fitted line and curve held fixed.",
+    "runs": {
+      "CLIP + ridge": {
+        "as_given": {
+          "rmse": {
+            "value": 1.659,
+            "interval": [
+              1.584,
+              1.734
+            ]
+          },
+          "mae": {
+            "value": 1.355,
+            "interval": [
+              1.285,
+              1.426
+            ]
+          },
+          "pearson_r": {
+            "value": 0.507,
+            "interval": [
+              0.457,
+              0.558
+            ]
+          }
+        },
+        "in_sample": {
+          "slope_b": {
+            "value": 1.466,
+            "interval": [
+              1.296,
+              1.642
+            ]
+          },
+          "intercept_a": {
+            "value": -2.239,
+            "interval": [
+              -3.052,
+              -1.452
+            ]
+          },
+          "rmse": {
+            "value": 1.628,
+            "interval": [
+              1.55,
+              1.701
+            ]
+          },
+          "mae": {
+            "value": 1.328,
+            "interval": [
+              1.254,
+              1.399
+            ]
+          },
+          "rmse_from_formula_sd_people_sqrt_1_minus_r2": 1.6282,
+          "rmse_minus_formula": 1.3322676295501878e-15
+        },
+        "cross_validated": {
+          "rmse": {
+            "value": 1.631,
+            "interval": [
+              1.556,
+              1.71
+            ]
+          },
+          "mae": {
+            "value": 1.331,
+            "interval": [
+              1.262,
+              1.407
+            ]
+          },
+          "pearson_r": {
+            "value": 0.504,
+            "interval": [
+              0.447,
+              0.553
+            ]
+          },
+          "sd_of_rescaled_ratings": 0.958,
+          "rmse_over_200_other_fold_splits": {
+            "lowest": 1.6297,
+            "mean": 1.6326,
+            "highest": 1.6393
+          }
+        },
+        "change_cross_validated_minus_as_given": {
+          "rmse": {
+            "value": -0.028,
+            "interval": [
+              -0.051,
+              -0.006
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0072,
+            "normal_approximation_p": 0.0174
+          },
+          "mae": {
+            "value": -0.024,
+            "interval": [
+              -0.051,
+              0.002
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.0824,
+            "normal_approximation_p": 0.091
+          }
+        },
+        "monotone_curve_cross_validated": {
+          "rmse": 1.623,
+          "mae": 1.306,
+          "rmse_minus_straight_line": {
+            "value": -0.008,
+            "interval": [
+              -0.027,
+              0.01
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.3866,
+            "normal_approximation_p": 0.387
+          },
+          "rmse_minus_straight_line_mean_over_200_other_fold_splits": -0.01
+        }
+      },
+      "SigLIP 2 + ridge": {
+        "as_given": {
+          "rmse": {
+            "value": 1.633,
+            "interval": [
+              1.558,
+              1.707
+            ]
+          },
+          "mae": {
+            "value": 1.331,
+            "interval": [
+              1.263,
+              1.401
+            ]
+          },
+          "pearson_r": {
+            "value": 0.528,
+            "interval": [
+              0.477,
+              0.575
+            ]
+          }
+        },
+        "in_sample": {
+          "slope_b": {
+            "value": 1.4,
+            "interval": [
+              1.257,
+              1.549
+            ]
+          },
+          "intercept_a": {
+            "value": -1.935,
+            "interval": [
+              -2.629,
+              -1.266
+            ]
+          },
+          "rmse": {
+            "value": 1.605,
+            "interval": [
+              1.526,
+              1.679
+            ]
+          },
+          "mae": {
+            "value": 1.306,
+            "interval": [
+              1.235,
+              1.375
+            ]
+          },
+          "rmse_from_formula_sd_people_sqrt_1_minus_r2": 1.605,
+          "rmse_minus_formula": 1.1102230246251565e-15
+        },
+        "cross_validated": {
+          "rmse": {
+            "value": 1.609,
+            "interval": [
+              1.533,
+              1.688
+            ]
+          },
+          "mae": {
+            "value": 1.31,
+            "interval": [
+              1.241,
+              1.383
+            ]
+          },
+          "pearson_r": {
+            "value": 0.524,
+            "interval": [
+              0.469,
+              0.57
+            ]
+          },
+          "sd_of_rescaled_ratings": 0.997,
+          "rmse_over_200_other_fold_splits": {
+            "lowest": 1.6065,
+            "mean": 1.6093,
+            "highest": 1.6159
+          }
+        },
+        "change_cross_validated_minus_as_given": {
+          "rmse": {
+            "value": -0.024,
+            "interval": [
+              -0.045,
+              -0.003
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0148,
+            "normal_approximation_p": 0.0225
+          },
+          "mae": {
+            "value": -0.021,
+            "interval": [
+              -0.045,
+              0.002
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.0724,
+            "normal_approximation_p": 0.078
+          }
+        },
+        "monotone_curve_cross_validated": {
+          "rmse": 1.607,
+          "mae": 1.288,
+          "rmse_minus_straight_line": {
+            "value": -0.002,
+            "interval": [
+              -0.021,
+              0.017
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.8389,
+            "normal_approximation_p": 0.829
+          },
+          "rmse_minus_straight_line_mean_over_200_other_fold_splits": -0.006
+        }
+      },
+      "GPT-6.1 Terra (no reasoning)": {
+        "as_given": {
+          "rmse": {
+            "value": 1.756,
+            "interval": [
+              1.665,
+              1.848
+            ]
+          },
+          "mae": {
+            "value": 1.379,
+            "interval": [
+              1.298,
+              1.463
+            ]
+          },
+          "pearson_r": {
+            "value": 0.601,
+            "interval": [
+              0.554,
+              0.645
+            ]
+          }
+        },
+        "in_sample": {
+          "slope_b": {
+            "value": 0.592,
+            "interval": [
+              0.538,
+              0.644
+            ]
+          },
+          "intercept_a": {
+            "value": 2.092,
+            "interval": [
+              1.836,
+              2.35
+            ]
+          },
+          "rmse": {
+            "value": 1.51,
+            "interval": [
+              1.436,
+              1.582
+            ]
+          },
+          "mae": {
+            "value": 1.224,
+            "interval": [
+              1.158,
+              1.289
+            ]
+          },
+          "rmse_from_formula_sd_people_sqrt_1_minus_r2": 1.5103,
+          "rmse_minus_formula": -2.4424906541753444e-15
+        },
+        "cross_validated": {
+          "rmse": {
+            "value": 1.513,
+            "interval": [
+              1.441,
+              1.589
+            ]
+          },
+          "mae": {
+            "value": 1.226,
+            "interval": [
+              1.163,
+              1.295
+            ]
+          },
+          "pearson_r": {
+            "value": 0.599,
+            "interval": [
+              0.549,
+              0.641
+            ]
+          },
+          "sd_of_rescaled_ratings": 1.135,
+          "rmse_over_200_other_fold_splits": {
+            "lowest": 1.5116,
+            "mean": 1.5146,
+            "highest": 1.5227
+          }
+        },
+        "change_cross_validated_minus_as_given": {
+          "rmse": {
+            "value": -0.244,
+            "interval": [
+              -0.305,
+              -0.183
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 5.03e-15
+          },
+          "mae": {
+            "value": -0.153,
+            "interval": [
+              -0.218,
+              -0.091
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.29e-06
+          }
+        },
+        "monotone_curve_cross_validated": {
+          "rmse": 1.52,
+          "mae": 1.233,
+          "rmse_minus_straight_line": {
+            "value": 0.007,
+            "interval": [
+              -0.003,
+              0.018
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.175,
+            "normal_approximation_p": 0.167
+          },
+          "rmse_minus_straight_line_mean_over_200_other_fold_splits": 0.0061
+        }
+      },
+      "GPT-6.1 Terra (medium reasoning)": {
+        "as_given": {
+          "rmse": {
+            "value": 1.797,
+            "interval": [
+              1.708,
+              1.887
+            ]
+          },
+          "mae": {
+            "value": 1.434,
+            "interval": [
+              1.355,
+              1.517
+            ]
+          },
+          "pearson_r": {
+            "value": 0.578,
+            "interval": [
+              0.529,
+              0.623
+            ]
+          }
+        },
+        "in_sample": {
+          "slope_b": {
+            "value": 0.614,
+            "interval": [
+              0.555,
+              0.673
+            ]
+          },
+          "intercept_a": {
+            "value": 2.112,
+            "interval": [
+              1.852,
+              2.377
+            ]
+          },
+          "rmse": {
+            "value": 1.542,
+            "interval": [
+              1.468,
+              1.614
+            ]
+          },
+          "mae": {
+            "value": 1.258,
+            "interval": [
+              1.191,
+              1.323
+            ]
+          },
+          "rmse_from_formula_sd_people_sqrt_1_minus_r2": 1.5421,
+          "rmse_minus_formula": -1.9984014443252818e-15
+        },
+        "cross_validated": {
+          "rmse": {
+            "value": 1.545,
+            "interval": [
+              1.474,
+              1.622
+            ]
+          },
+          "mae": {
+            "value": 1.259,
+            "interval": [
+              1.196,
+              1.328
+            ]
+          },
+          "pearson_r": {
+            "value": 0.576,
+            "interval": [
+              0.523,
+              0.618
+            ]
+          },
+          "sd_of_rescaled_ratings": 1.092,
+          "rmse_over_200_other_fold_splits": {
+            "lowest": 1.5434,
+            "mean": 1.5464,
+            "highest": 1.5531
+          }
+        },
+        "change_cross_validated_minus_as_given": {
+          "rmse": {
+            "value": -0.252,
+            "interval": [
+              -0.317,
+              -0.189
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.18e-14
+          },
+          "mae": {
+            "value": -0.175,
+            "interval": [
+              -0.243,
+              -0.109
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.74e-07
+          }
+        },
+        "monotone_curve_cross_validated": {
+          "rmse": 1.552,
+          "mae": 1.266,
+          "rmse_minus_straight_line": {
+            "value": 0.008,
+            "interval": [
+              -0.005,
+              0.02
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.254,
+            "normal_approximation_p": 0.251
+          },
+          "rmse_minus_straight_line_mean_over_200_other_fold_splits": 0.0057
+        }
+      },
+      "GPT-6.2 Sol": {
+        "as_given": {
+          "rmse": {
+            "value": 1.597,
+            "interval": [
+              1.514,
+              1.681
+            ]
+          },
+          "mae": {
+            "value": 1.255,
+            "interval": [
+              1.183,
+              1.329
+            ]
+          },
+          "pearson_r": {
+            "value": 0.635,
+            "interval": [
+              0.59,
+              0.678
+            ]
+          }
+        },
+        "in_sample": {
+          "slope_b": {
+            "value": 0.682,
+            "interval": [
+              0.623,
+              0.739
+            ]
+          },
+          "intercept_a": {
+            "value": 1.655,
+            "interval": [
+              1.384,
+              1.931
+            ]
+          },
+          "rmse": {
+            "value": 1.459,
+            "interval": [
+              1.385,
+              1.53
+            ]
+          },
+          "mae": {
+            "value": 1.175,
+            "interval": [
+              1.109,
+              1.237
+            ]
+          },
+          "rmse_from_formula_sd_people_sqrt_1_minus_r2": 1.459,
+          "rmse_minus_formula": -1.7763568394002505e-15
+        },
+        "cross_validated": {
+          "rmse": {
+            "value": 1.462,
+            "interval": [
+              1.392,
+              1.537
+            ]
+          },
+          "mae": {
+            "value": 1.177,
+            "interval": [
+              1.115,
+              1.243
+            ]
+          },
+          "pearson_r": {
+            "value": 0.634,
+            "interval": [
+              0.585,
+              0.674
+            ]
+          },
+          "sd_of_rescaled_ratings": 1.2,
+          "rmse_over_200_other_fold_splits": {
+            "lowest": 1.4604,
+            "mean": 1.4634,
+            "highest": 1.4705
+          }
+        },
+        "change_cross_validated_minus_as_given": {
+          "rmse": {
+            "value": -0.136,
+            "interval": [
+              -0.183,
+              -0.091
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 5.79e-09
+          },
+          "mae": {
+            "value": -0.078,
+            "interval": [
+              -0.124,
+              -0.035
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 0.000654
+          }
+        },
+        "monotone_curve_cross_validated": {
+          "rmse": 1.474,
+          "mae": 1.17,
+          "rmse_minus_straight_line": {
+            "value": 0.012,
+            "interval": [
+              -0.002,
+              0.027
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.104,
+            "normal_approximation_p": 0.106
+          },
+          "rmse_minus_straight_line_mean_over_200_other_fold_splits": 0.0066
+        }
+      },
+      "Claude Opus 5.5": {
+        "as_given": {
+          "rmse": {
+            "value": 1.534,
+            "interval": [
+              1.453,
+              1.616
+            ]
+          },
+          "mae": {
+            "value": 1.208,
+            "interval": [
+              1.139,
+              1.278
+            ]
+          },
+          "pearson_r": {
+            "value": 0.672,
+            "interval": [
+              0.631,
+              0.711
+            ]
+          }
+        },
+        "in_sample": {
+          "slope_b": {
+            "value": 0.668,
+            "interval": [
+              0.616,
+              0.721
+            ]
+          },
+          "intercept_a": {
+            "value": 1.483,
+            "interval": [
+              1.217,
+              1.752
+            ]
+          },
+          "rmse": {
+            "value": 1.399,
+            "interval": [
+              1.329,
+              1.465
+            ]
+          },
+          "mae": {
+            "value": 1.134,
+            "interval": [
+              1.072,
+              1.194
+            ]
+          },
+          "rmse_from_formula_sd_people_sqrt_1_minus_r2": 1.3985,
+          "rmse_minus_formula": -3.1086244689504383e-15
+        },
+        "cross_validated": {
+          "rmse": {
+            "value": 1.402,
+            "interval": [
+              1.335,
+              1.473
+            ]
+          },
+          "mae": {
+            "value": 1.137,
+            "interval": [
+              1.077,
+              1.201
+            ]
+          },
+          "pearson_r": {
+            "value": 0.671,
+            "interval": [
+              0.625,
+              0.708
+            ]
+          },
+          "sd_of_rescaled_ratings": 1.271,
+          "rmse_over_200_other_fold_splits": {
+            "lowest": 1.4002,
+            "mean": 1.4028,
+            "highest": 1.4087
+          }
+        },
+        "change_cross_validated_minus_as_given": {
+          "rmse": {
+            "value": -0.132,
+            "interval": [
+              -0.172,
+              -0.092
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.09e-10
+          },
+          "mae": {
+            "value": -0.071,
+            "interval": [
+              -0.112,
+              -0.032
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 0.00039
+          }
+        },
+        "monotone_curve_cross_validated": {
+          "rmse": 1.43,
+          "mae": 1.148,
+          "rmse_minus_straight_line": {
+            "value": 0.028,
+            "interval": [
+              0.015,
+              0.042
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 5.84e-05
+          },
+          "rmse_minus_straight_line_mean_over_200_other_fold_splits": 0.021
+        }
+      }
+    },
+    "line_fitted_on_validation_images": {
+      "what": "a and b fitted on validation images and applied unchanged to the test ratings, so no test rating is used. Intervals resample test scenes with the line held fixed.",
+      "runs": {
+        "CLIP + ridge": {
+          "validation_images_used": 703,
+          "slope_b": 1.364,
+          "intercept_a": -1.704,
+          "rmse": {
+            "value": 1.631,
+            "interval": [
+              1.555,
+              1.707
+            ]
+          },
+          "mae": {
+            "value": 1.33,
+            "interval": [
+              1.261,
+              1.402
+            ]
+          },
+          "pearson_r": 0.507,
+          "change_from_as_given": {
+            "rmse": {
+              "value": -0.029,
+              "interval": [
+                -0.045,
+                -0.012
+              ],
+              "interval_excludes_zero": true,
+              "borderline": false,
+              "bootstrap_p": 0.0008,
+              "normal_approximation_p": 0.000699
+            },
+            "mae": {
+              "value": -0.024,
+              "interval": [
+                -0.041,
+                -0.007
+              ],
+              "interval_excludes_zero": true,
+              "borderline": false,
+              "bootstrap_p": 0.0066,
+              "normal_approximation_p": 0.00546
+            }
+          }
+        },
+        "SigLIP 2 + ridge": {
+          "validation_images_used": 703,
+          "slope_b": 1.273,
+          "intercept_a": -1.324,
+          "rmse": {
+            "value": 1.608,
+            "interval": [
+              1.532,
+              1.683
+            ]
+          },
+          "mae": {
+            "value": 1.31,
+            "interval": [
+              1.242,
+              1.379
+            ]
+          },
+          "pearson_r": 0.528,
+          "change_from_as_given": {
+            "rmse": {
+              "value": -0.025,
+              "interval": [
+                -0.039,
+                -0.012
+              ],
+              "interval_excludes_zero": true,
+              "borderline": false,
+              "bootstrap_p": 0.0006,
+              "normal_approximation_p": 0.000275
+            },
+            "mae": {
+              "value": -0.021,
+              "interval": [
+                -0.035,
+                -0.006
+              ],
+              "interval_excludes_zero": true,
+              "borderline": false,
+              "bootstrap_p": 0.0038,
+              "normal_approximation_p": 0.00378
+            }
+          }
+        },
+        "GPT-6.1 Terra (no reasoning)": "UNKNOWN: this run has no ratings of validation images. Rating validation images with the same prompt would settle it.",
+        "GPT-6.1 Terra (medium reasoning)": "UNKNOWN: this run has no ratings of validation images. Rating validation images with the same prompt would settle it.",
+        "GPT-6.2 Sol": "UNKNOWN: this run has no ratings of validation images. Rating validation images with the same prompt would settle it.",
+        "Claude Opus 5.5": {
+          "validation_images_used": 240,
+          "slope_b": 0.606,
+          "intercept_a": 1.917,
+          "rmse": {
+            "value": 1.412,
+            "interval": [
+              1.344,
+              1.481
+            ]
+          },
+          "mae": {
+            "value": 1.14,
+            "interval": [
+              1.081,
+              1.202
+            ]
+          },
+          "pearson_r": 0.672,
+          "change_from_as_given": {
+            "rmse": {
+              "value": -0.122,
+              "interval": [
+                -0.172,
+                -0.072
+              ],
+              "interval_excludes_zero": true,
+              "borderline": false,
+              "bootstrap_p": 0.0002,
+              "normal_approximation_p": 1.9e-06
+            },
+            "mae": {
+              "value": -0.068,
+              "interval": [
+                -0.118,
+                -0.017
+              ],
+              "interval_excludes_zero": true,
+              "borderline": false,
+              "bootstrap_p": 0.0064,
+              "normal_approximation_p": 0.00808
+            }
+          }
+        }
+      },
+      "differences_after_the_validation_line": {
+        "Claude Opus 5.5 minus SigLIP 2 + ridge": {
+          "rmse": {
+            "value": -0.196,
+            "interval": [
+              -0.257,
+              -0.136
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.81e-10
+          },
+          "mae": {
+            "value": -0.17,
+            "interval": [
+              -0.224,
+              -0.116
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 8.77e-10
+          }
+        },
+        "Claude Opus 5.5 minus CLIP + ridge": {
+          "rmse": {
+            "value": -0.219,
+            "interval": [
+              -0.279,
+              -0.16
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 9.36e-13
+          },
+          "mae": {
+            "value": -0.19,
+            "interval": [
+              -0.247,
+              -0.134
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 5.12e-11
+          }
+        },
+        "SigLIP 2 + ridge minus CLIP + ridge": {
+          "rmse": {
+            "value": -0.023,
+            "interval": [
+              -0.063,
+              0.017
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.252,
+            "normal_approximation_p": 0.254
+          },
+          "mae": {
+            "value": -0.02,
+            "interval": [
+              -0.058,
+              0.018
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.289,
+            "normal_approximation_p": 0.295
+          }
+        }
+      }
+    }
+  },
+  "pairwise": {
+    "what": "difference = first run minus second run, on the same scene resamples. For pearson_r a positive difference means the first run tracks people more closely; for rmse and mae a negative difference means the first run has the smaller error.",
+    "comparisons": 45,
+    "intervals": "95% percentile intervals, not corrected for the number of comparisons. borderline = an end of the interval is within 0.005 of zero.",
+    "p_values": "bootstrap_p = twice the smaller share of resampled differences on one side of zero (cannot go below 2/10001). holm_p_15: Holm correction over the 15 pairs of one measure. holm_p_45: over all 45 comparisons. normal_approximation_p and the Holm values ending in _normal_approximation use difference / bootstrap SD instead.",
+    "pairs": {
+      "SigLIP 2 + ridge minus CLIP + ridge": {
+        "pearson_r": {
+          "value": 0.02,
+          "interval": [
+            -0.018,
+            0.059
+          ],
+          "interval_excludes_zero": false,
+          "borderline": false,
+          "bootstrap_p": 0.2912,
+          "normal_approximation_p": 0.294,
+          "holm_p_45": 1.0,
+          "holm_p_45_normal_approximation": 1.0,
+          "holm_p_15": 0.2912,
+          "holm_p_15_normal_approximation": 0.294
+        },
+        "rmse": {
+          "value": -0.026,
+          "interval": [
+            -0.056,
+            0.004
+          ],
+          "interval_excludes_zero": false,
+          "borderline": true,
+          "bootstrap_p": 0.0854,
+          "normal_approximation_p": 0.0821,
+          "holm_p_45": 0.9288,
+          "holm_p_45_normal_approximation": 0.9408,
+          "holm_p_15": 0.387,
+          "holm_p_15_normal_approximation": 0.392
+        },
+        "mae": {
+          "value": -0.024,
+          "interval": [
+            -0.052,
+            0.005
+          ],
+          "interval_excludes_zero": false,
+          "borderline": true,
+          "bootstrap_p": 0.1038,
+          "normal_approximation_p": 0.101,
+          "holm_p_45": 0.9288,
+          "holm_p_45_normal_approximation": 0.9408,
+          "holm_p_15": 0.5568,
+          "holm_p_15_normal_approximation": 0.5742
+        }
+      },
+      "GPT-6.1 Terra (no reasoning) minus CLIP + ridge": {
+        "pearson_r": {
+          "value": 0.094,
+          "interval": [
+            0.043,
+            0.145
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0012,
+          "normal_approximation_p": 0.00041,
+          "holm_p_45": 0.036,
+          "holm_p_45_normal_approximation": 0.0123,
+          "holm_p_15": 0.0096,
+          "holm_p_15_normal_approximation": 0.0033
+        },
+        "rmse": {
+          "value": 0.097,
+          "interval": [
+            -0.012,
+            0.207
+          ],
+          "interval_excludes_zero": false,
+          "borderline": false,
+          "bootstrap_p": 0.0784,
+          "normal_approximation_p": 0.0801,
+          "holm_p_45": 0.9288,
+          "holm_p_45_normal_approximation": 0.9408,
+          "holm_p_15": 0.387,
+          "holm_p_15_normal_approximation": 0.392
+        },
+        "mae": {
+          "value": 0.024,
+          "interval": [
+            -0.082,
+            0.13
+          ],
+          "interval_excludes_zero": false,
+          "borderline": false,
+          "bootstrap_p": 0.6587,
+          "normal_approximation_p": 0.657,
+          "holm_p_45": 1.0,
+          "holm_p_45_normal_approximation": 1.0,
+          "holm_p_15": 0.7596,
+          "holm_p_15_normal_approximation": 0.756
+        }
+      },
+      "GPT-6.1 Terra (medium reasoning) minus CLIP + ridge": {
+        "pearson_r": {
+          "value": 0.07,
+          "interval": [
+            0.018,
+            0.123
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0092,
+          "normal_approximation_p": 0.00903,
+          "holm_p_45": 0.2116,
+          "holm_p_45_normal_approximation": 0.2077,
+          "holm_p_15": 0.0368,
+          "holm_p_15_normal_approximation": 0.0361
+        },
+        "rmse": {
+          "value": 0.138,
+          "interval": [
+            0.033,
+            0.246
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0126,
+          "normal_approximation_p": 0.0115,
+          "holm_p_45": 0.2684,
+          "holm_p_45_normal_approximation": 0.253,
+          "holm_p_15": 0.122,
+          "holm_p_15_normal_approximation": 0.115
+        },
+        "mae": {
+          "value": 0.079,
+          "interval": [
+            -0.022,
+            0.182
+          ],
+          "interval_excludes_zero": false,
+          "borderline": false,
+          "bootstrap_p": 0.1284,
+          "normal_approximation_p": 0.127,
+          "holm_p_45": 0.9288,
+          "holm_p_45_normal_approximation": 0.9408,
+          "holm_p_15": 0.5568,
+          "holm_p_15_normal_approximation": 0.5742
+        }
+      },
+      "GPT-6.2 Sol minus CLIP + ridge": {
+        "pearson_r": {
+          "value": 0.128,
+          "interval": [
+            0.079,
+            0.177
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 2.38e-07,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        },
+        "rmse": {
+          "value": -0.062,
+          "interval": [
+            -0.159,
+            0.037
+          ],
+          "interval_excludes_zero": false,
+          "borderline": false,
+          "bootstrap_p": 0.2152,
+          "normal_approximation_p": 0.214,
+          "holm_p_45": 1.0,
+          "holm_p_45_normal_approximation": 1.0,
+          "holm_p_15": 0.4304,
+          "holm_p_15_normal_approximation": 0.428
+        },
+        "mae": {
+          "value": -0.1,
+          "interval": [
+            -0.192,
+            -0.005
+          ],
+          "interval_excludes_zero": true,
+          "borderline": true,
+          "bootstrap_p": 0.0392,
+          "normal_approximation_p": 0.0366,
+          "holm_p_45": 0.6664,
+          "holm_p_45_normal_approximation": 0.6222,
+          "holm_p_15": 0.3136,
+          "holm_p_15_normal_approximation": 0.2928
+        }
+      },
+      "Claude Opus 5.5 minus CLIP + ridge": {
+        "pearson_r": {
+          "value": 0.165,
+          "interval": [
+            0.119,
+            0.212
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 6.05e-12,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        },
+        "rmse": {
+          "value": -0.125,
+          "interval": [
+            -0.223,
+            -0.028
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0122,
+          "normal_approximation_p": 0.0128,
+          "holm_p_45": 0.2684,
+          "holm_p_45_normal_approximation": 0.2688,
+          "holm_p_15": 0.122,
+          "holm_p_15_normal_approximation": 0.1152
+        },
+        "mae": {
+          "value": -0.147,
+          "interval": [
+            -0.237,
+            -0.054
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0012,
+          "normal_approximation_p": 0.00175,
+          "holm_p_45": 0.036,
+          "holm_p_45_normal_approximation": 0.0508,
+          "holm_p_15": 0.0132,
+          "holm_p_15_normal_approximation": 0.0192
+        }
+      },
+      "GPT-6.1 Terra (no reasoning) minus SigLIP 2 + ridge": {
+        "pearson_r": {
+          "value": 0.073,
+          "interval": [
+            0.021,
+            0.126
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0056,
+          "normal_approximation_p": 0.00612,
+          "holm_p_45": 0.1456,
+          "holm_p_45_normal_approximation": 0.153,
+          "holm_p_15": 0.0336,
+          "holm_p_15_normal_approximation": 0.0353
+        },
+        "rmse": {
+          "value": 0.123,
+          "interval": [
+            0.014,
+            0.236
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.027,
+          "normal_approximation_p": 0.0279,
+          "holm_p_45": 0.513,
+          "holm_p_45_normal_approximation": 0.5301,
+          "holm_p_15": 0.216,
+          "holm_p_15_normal_approximation": 0.2232
+        },
+        "mae": {
+          "value": 0.048,
+          "interval": [
+            -0.058,
+            0.155
+          ],
+          "interval_excludes_zero": false,
+          "borderline": false,
+          "bootstrap_p": 0.3798,
+          "normal_approximation_p": 0.378,
+          "holm_p_45": 1.0,
+          "holm_p_45_normal_approximation": 1.0,
+          "holm_p_15": 0.7596,
+          "holm_p_15_normal_approximation": 0.756
+        }
+      },
+      "GPT-6.1 Terra (medium reasoning) minus SigLIP 2 + ridge": {
+        "pearson_r": {
+          "value": 0.05,
+          "interval": [
+            -0.001,
+            0.103
+          ],
+          "interval_excludes_zero": false,
+          "borderline": true,
+          "bootstrap_p": 0.0612,
+          "normal_approximation_p": 0.0618,
+          "holm_p_45": 0.7956,
+          "holm_p_45_normal_approximation": 0.8034,
+          "holm_p_15": 0.1224,
+          "holm_p_15_normal_approximation": 0.1236
+        },
+        "rmse": {
+          "value": 0.164,
+          "interval": [
+            0.058,
+            0.273
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0026,
+          "normal_approximation_p": 0.00279,
+          "holm_p_45": 0.0728,
+          "holm_p_45_normal_approximation": 0.0781,
+          "holm_p_15": 0.0286,
+          "holm_p_15_normal_approximation": 0.0307
+        },
+        "mae": {
+          "value": 0.103,
+          "interval": [
+            0.003,
+            0.207
+          ],
+          "interval_excludes_zero": true,
+          "borderline": true,
+          "bootstrap_p": 0.0454,
+          "normal_approximation_p": 0.0479,
+          "holm_p_45": 0.681,
+          "holm_p_45_normal_approximation": 0.7168,
+          "holm_p_15": 0.3178,
+          "holm_p_15_normal_approximation": 0.3353
+        }
+      },
+      "GPT-6.2 Sol minus SigLIP 2 + ridge": {
+        "pearson_r": {
+          "value": 0.108,
+          "interval": [
+            0.06,
+            0.156
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 1.68e-05,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0006,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0002
+        },
+        "rmse": {
+          "value": -0.036,
+          "interval": [
+            -0.133,
+            0.064
+          ],
+          "interval_excludes_zero": false,
+          "borderline": false,
+          "bootstrap_p": 0.4726,
+          "normal_approximation_p": 0.479,
+          "holm_p_45": 1.0,
+          "holm_p_45_normal_approximation": 1.0,
+          "holm_p_15": 0.4726,
+          "holm_p_15_normal_approximation": 0.479
+        },
+        "mae": {
+          "value": -0.076,
+          "interval": [
+            -0.168,
+            0.019
+          ],
+          "interval_excludes_zero": false,
+          "borderline": false,
+          "bootstrap_p": 0.1118,
+          "normal_approximation_p": 0.11,
+          "holm_p_45": 0.9288,
+          "holm_p_45_normal_approximation": 0.9408,
+          "holm_p_15": 0.5568,
+          "holm_p_15_normal_approximation": 0.5742
+        }
+      },
+      "Claude Opus 5.5 minus SigLIP 2 + ridge": {
+        "pearson_r": {
+          "value": 0.145,
+          "interval": [
+            0.1,
+            0.19
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 3.45e-10,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        },
+        "rmse": {
+          "value": -0.099,
+          "interval": [
+            -0.197,
+            -0.001
+          ],
+          "interval_excludes_zero": true,
+          "borderline": true,
+          "bootstrap_p": 0.0482,
+          "normal_approximation_p": 0.0476,
+          "holm_p_45": 0.681,
+          "holm_p_45_normal_approximation": 0.7168,
+          "holm_p_15": 0.294,
+          "holm_p_15_normal_approximation": 0.3136
+        },
+        "mae": {
+          "value": -0.123,
+          "interval": [
+            -0.213,
+            -0.032
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0076,
+          "normal_approximation_p": 0.00777,
+          "holm_p_45": 0.1824,
+          "holm_p_45_normal_approximation": 0.1865,
+          "holm_p_15": 0.076,
+          "holm_p_15_normal_approximation": 0.0777
+        }
+      },
+      "GPT-6.1 Terra (medium reasoning) minus GPT-6.1 Terra (no reasoning)": {
+        "pearson_r": {
+          "value": -0.023,
+          "interval": [
+            -0.045,
+            -0.002
+          ],
+          "interval_excludes_zero": true,
+          "borderline": true,
+          "bootstrap_p": 0.0306,
+          "normal_approximation_p": 0.0344,
+          "holm_p_45": 0.5508,
+          "holm_p_45_normal_approximation": 0.6192,
+          "holm_p_15": 0.0918,
+          "holm_p_15_normal_approximation": 0.1032
+        },
+        "rmse": {
+          "value": 0.041,
+          "interval": [
+            -0.005,
+            0.087
+          ],
+          "interval_excludes_zero": false,
+          "borderline": true,
+          "bootstrap_p": 0.0774,
+          "normal_approximation_p": 0.0784,
+          "holm_p_45": 0.9288,
+          "holm_p_45_normal_approximation": 0.9408,
+          "holm_p_15": 0.387,
+          "holm_p_15_normal_approximation": 0.392
+        },
+        "mae": {
+          "value": 0.056,
+          "interval": [
+            0.01,
+            0.102
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0148,
+          "normal_approximation_p": 0.0168,
+          "holm_p_45": 0.296,
+          "holm_p_45_normal_approximation": 0.336,
+          "holm_p_15": 0.1332,
+          "holm_p_15_normal_approximation": 0.1512
+        }
+      },
+      "GPT-6.2 Sol minus GPT-6.1 Terra (no reasoning)": {
+        "pearson_r": {
+          "value": 0.034,
+          "interval": [
+            0.011,
+            0.058
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0048,
+          "normal_approximation_p": 0.00505,
+          "holm_p_45": 0.1296,
+          "holm_p_45_normal_approximation": 0.1363,
+          "holm_p_15": 0.0336,
+          "holm_p_15_normal_approximation": 0.0353
+        },
+        "rmse": {
+          "value": -0.159,
+          "interval": [
+            -0.212,
+            -0.104
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 6.98e-09,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        },
+        "mae": {
+          "value": -0.124,
+          "interval": [
+            -0.172,
+            -0.074
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 9.28e-07,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        }
+      },
+      "Claude Opus 5.5 minus GPT-6.1 Terra (no reasoning)": {
+        "pearson_r": {
+          "value": 0.072,
+          "interval": [
+            0.039,
+            0.105
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 3.34e-05,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.001,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0003
+        },
+        "rmse": {
+          "value": -0.222,
+          "interval": [
+            -0.306,
+            -0.14
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 1.53e-07,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        },
+        "mae": {
+          "value": -0.171,
+          "interval": [
+            -0.243,
+            -0.099
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 3.52e-06,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0001,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        }
+      },
+      "GPT-6.2 Sol minus GPT-6.1 Terra (medium reasoning)": {
+        "pearson_r": {
+          "value": 0.058,
+          "interval": [
+            0.031,
+            0.085
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 3e-05,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.001,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0003
+        },
+        "rmse": {
+          "value": -0.2,
+          "interval": [
+            -0.258,
+            -0.14
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 2.59e-11,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        },
+        "mae": {
+          "value": -0.179,
+          "interval": [
+            -0.231,
+            -0.128
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 6.54e-12,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        }
+      },
+      "Claude Opus 5.5 minus GPT-6.1 Terra (medium reasoning)": {
+        "pearson_r": {
+          "value": 0.095,
+          "interval": [
+            0.06,
+            0.131
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 1.98e-07,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        },
+        "rmse": {
+          "value": -0.263,
+          "interval": [
+            -0.351,
+            -0.178
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 2.42e-09,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        },
+        "mae": {
+          "value": -0.226,
+          "interval": [
+            -0.303,
+            -0.152
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0002,
+          "normal_approximation_p": 3.91e-09,
+          "holm_p_45": 0.009,
+          "holm_p_45_normal_approximation": 0.0,
+          "holm_p_15": 0.003,
+          "holm_p_15_normal_approximation": 0.0
+        }
+      },
+      "Claude Opus 5.5 minus GPT-6.2 Sol": {
+        "pearson_r": {
+          "value": 0.037,
+          "interval": [
+            0.011,
+            0.064
+          ],
+          "interval_excludes_zero": true,
+          "borderline": false,
+          "bootstrap_p": 0.0058,
+          "normal_approximation_p": 0.00513,
+          "holm_p_45": 0.1456,
+          "holm_p_45_normal_approximation": 0.1363,
+          "holm_p_15": 0.0336,
+          "holm_p_15_normal_approximation": 0.0353
+        },
+        "rmse": {
+          "value": -0.063,
+          "interval": [
+            -0.128,
+            -0.003
+          ],
+          "interval_excludes_zero": true,
+          "borderline": true,
+          "bootstrap_p": 0.042,
+          "normal_approximation_p": 0.0448,
+          "holm_p_45": 0.672,
+          "holm_p_45_normal_approximation": 0.7168,
+          "holm_p_15": 0.294,
+          "holm_p_15_normal_approximation": 0.3136
+        },
+        "mae": {
+          "value": -0.047,
+          "interval": [
+            -0.103,
+            0.007
+          ],
+          "interval_excludes_zero": false,
+          "borderline": false,
+          "bootstrap_p": 0.0928,
+          "normal_approximation_p": 0.0957,
+          "holm_p_45": 0.9288,
+          "holm_p_45_normal_approximation": 0.9408,
+          "holm_p_15": 0.5568,
+          "holm_p_15_normal_approximation": 0.5742
+        }
+      }
+    },
+    "matrix_row_minus_column": {
+      "pearson_r": {
+        "CLIP + ridge": {
+          "CLIP + ridge": null,
+          "SigLIP 2 + ridge": {
+            "value": -0.02,
+            "interval": [
+              -0.059,
+              0.018
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.2912,
+            "normal_approximation_p": 0.294,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.2912,
+            "holm_p_15_normal_approximation": 0.294
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.094,
+            "interval": [
+              -0.145,
+              -0.043
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0012,
+            "normal_approximation_p": 0.00041,
+            "holm_p_45": 0.036,
+            "holm_p_45_normal_approximation": 0.0123,
+            "holm_p_15": 0.0096,
+            "holm_p_15_normal_approximation": 0.0033
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.07,
+            "interval": [
+              -0.123,
+              -0.018
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0092,
+            "normal_approximation_p": 0.00903,
+            "holm_p_45": 0.2116,
+            "holm_p_45_normal_approximation": 0.2077,
+            "holm_p_15": 0.0368,
+            "holm_p_15_normal_approximation": 0.0361
+          },
+          "GPT-6.2 Sol": {
+            "value": -0.128,
+            "interval": [
+              -0.177,
+              -0.079
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.38e-07,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "Claude Opus 5.5": {
+            "value": -0.165,
+            "interval": [
+              -0.212,
+              -0.119
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 6.05e-12,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "SigLIP 2 + ridge": {
+          "CLIP + ridge": {
+            "value": 0.02,
+            "interval": [
+              -0.018,
+              0.059
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.2912,
+            "normal_approximation_p": 0.294,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.2912,
+            "holm_p_15_normal_approximation": 0.294
+          },
+          "SigLIP 2 + ridge": null,
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.073,
+            "interval": [
+              -0.126,
+              -0.021
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0056,
+            "normal_approximation_p": 0.00612,
+            "holm_p_45": 0.1456,
+            "holm_p_45_normal_approximation": 0.153,
+            "holm_p_15": 0.0336,
+            "holm_p_15_normal_approximation": 0.0353
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.05,
+            "interval": [
+              -0.103,
+              0.001
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.0612,
+            "normal_approximation_p": 0.0618,
+            "holm_p_45": 0.7956,
+            "holm_p_45_normal_approximation": 0.8034,
+            "holm_p_15": 0.1224,
+            "holm_p_15_normal_approximation": 0.1236
+          },
+          "GPT-6.2 Sol": {
+            "value": -0.108,
+            "interval": [
+              -0.156,
+              -0.06
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.68e-05,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0006,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0002
+          },
+          "Claude Opus 5.5": {
+            "value": -0.145,
+            "interval": [
+              -0.19,
+              -0.1
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.45e-10,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "GPT-6.1 Terra (no reasoning)": {
+          "CLIP + ridge": {
+            "value": 0.094,
+            "interval": [
+              0.043,
+              0.145
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0012,
+            "normal_approximation_p": 0.00041,
+            "holm_p_45": 0.036,
+            "holm_p_45_normal_approximation": 0.0123,
+            "holm_p_15": 0.0096,
+            "holm_p_15_normal_approximation": 0.0033
+          },
+          "SigLIP 2 + ridge": {
+            "value": 0.073,
+            "interval": [
+              0.021,
+              0.126
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0056,
+            "normal_approximation_p": 0.00612,
+            "holm_p_45": 0.1456,
+            "holm_p_45_normal_approximation": 0.153,
+            "holm_p_15": 0.0336,
+            "holm_p_15_normal_approximation": 0.0353
+          },
+          "GPT-6.1 Terra (no reasoning)": null,
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": 0.023,
+            "interval": [
+              0.002,
+              0.045
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0306,
+            "normal_approximation_p": 0.0344,
+            "holm_p_45": 0.5508,
+            "holm_p_45_normal_approximation": 0.6192,
+            "holm_p_15": 0.0918,
+            "holm_p_15_normal_approximation": 0.1032
+          },
+          "GPT-6.2 Sol": {
+            "value": -0.034,
+            "interval": [
+              -0.058,
+              -0.011
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0048,
+            "normal_approximation_p": 0.00505,
+            "holm_p_45": 0.1296,
+            "holm_p_45_normal_approximation": 0.1363,
+            "holm_p_15": 0.0336,
+            "holm_p_15_normal_approximation": 0.0353
+          },
+          "Claude Opus 5.5": {
+            "value": -0.072,
+            "interval": [
+              -0.105,
+              -0.039
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.34e-05,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.001,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0003
+          }
+        },
+        "GPT-6.1 Terra (medium reasoning)": {
+          "CLIP + ridge": {
+            "value": 0.07,
+            "interval": [
+              0.018,
+              0.123
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0092,
+            "normal_approximation_p": 0.00903,
+            "holm_p_45": 0.2116,
+            "holm_p_45_normal_approximation": 0.2077,
+            "holm_p_15": 0.0368,
+            "holm_p_15_normal_approximation": 0.0361
+          },
+          "SigLIP 2 + ridge": {
+            "value": 0.05,
+            "interval": [
+              -0.001,
+              0.103
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.0612,
+            "normal_approximation_p": 0.0618,
+            "holm_p_45": 0.7956,
+            "holm_p_45_normal_approximation": 0.8034,
+            "holm_p_15": 0.1224,
+            "holm_p_15_normal_approximation": 0.1236
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.023,
+            "interval": [
+              -0.045,
+              -0.002
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0306,
+            "normal_approximation_p": 0.0344,
+            "holm_p_45": 0.5508,
+            "holm_p_45_normal_approximation": 0.6192,
+            "holm_p_15": 0.0918,
+            "holm_p_15_normal_approximation": 0.1032
+          },
+          "GPT-6.1 Terra (medium reasoning)": null,
+          "GPT-6.2 Sol": {
+            "value": -0.058,
+            "interval": [
+              -0.085,
+              -0.031
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3e-05,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.001,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0003
+          },
+          "Claude Opus 5.5": {
+            "value": -0.095,
+            "interval": [
+              -0.131,
+              -0.06
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.98e-07,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "GPT-6.2 Sol": {
+          "CLIP + ridge": {
+            "value": 0.128,
+            "interval": [
+              0.079,
+              0.177
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.38e-07,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "SigLIP 2 + ridge": {
+            "value": 0.108,
+            "interval": [
+              0.06,
+              0.156
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.68e-05,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0006,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0002
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": 0.034,
+            "interval": [
+              0.011,
+              0.058
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0048,
+            "normal_approximation_p": 0.00505,
+            "holm_p_45": 0.1296,
+            "holm_p_45_normal_approximation": 0.1363,
+            "holm_p_15": 0.0336,
+            "holm_p_15_normal_approximation": 0.0353
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": 0.058,
+            "interval": [
+              0.031,
+              0.085
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3e-05,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.001,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0003
+          },
+          "GPT-6.2 Sol": null,
+          "Claude Opus 5.5": {
+            "value": -0.037,
+            "interval": [
+              -0.064,
+              -0.011
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0058,
+            "normal_approximation_p": 0.00513,
+            "holm_p_45": 0.1456,
+            "holm_p_45_normal_approximation": 0.1363,
+            "holm_p_15": 0.0336,
+            "holm_p_15_normal_approximation": 0.0353
+          }
+        },
+        "Claude Opus 5.5": {
+          "CLIP + ridge": {
+            "value": 0.165,
+            "interval": [
+              0.119,
+              0.212
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 6.05e-12,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "SigLIP 2 + ridge": {
+            "value": 0.145,
+            "interval": [
+              0.1,
+              0.19
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.45e-10,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": 0.072,
+            "interval": [
+              0.039,
+              0.105
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.34e-05,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.001,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0003
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": 0.095,
+            "interval": [
+              0.06,
+              0.131
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.98e-07,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.2 Sol": {
+            "value": 0.037,
+            "interval": [
+              0.011,
+              0.064
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0058,
+            "normal_approximation_p": 0.00513,
+            "holm_p_45": 0.1456,
+            "holm_p_45_normal_approximation": 0.1363,
+            "holm_p_15": 0.0336,
+            "holm_p_15_normal_approximation": 0.0353
+          },
+          "Claude Opus 5.5": null
+        }
+      },
+      "rmse": {
+        "CLIP + ridge": {
+          "CLIP + ridge": null,
+          "SigLIP 2 + ridge": {
+            "value": 0.026,
+            "interval": [
+              -0.004,
+              0.056
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.0854,
+            "normal_approximation_p": 0.0821,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.387,
+            "holm_p_15_normal_approximation": 0.392
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.097,
+            "interval": [
+              -0.207,
+              0.012
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.0784,
+            "normal_approximation_p": 0.0801,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.387,
+            "holm_p_15_normal_approximation": 0.392
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.138,
+            "interval": [
+              -0.246,
+              -0.033
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0126,
+            "normal_approximation_p": 0.0115,
+            "holm_p_45": 0.2684,
+            "holm_p_45_normal_approximation": 0.253,
+            "holm_p_15": 0.122,
+            "holm_p_15_normal_approximation": 0.115
+          },
+          "GPT-6.2 Sol": {
+            "value": 0.062,
+            "interval": [
+              -0.037,
+              0.159
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.2152,
+            "normal_approximation_p": 0.214,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.4304,
+            "holm_p_15_normal_approximation": 0.428
+          },
+          "Claude Opus 5.5": {
+            "value": 0.125,
+            "interval": [
+              0.028,
+              0.223
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0122,
+            "normal_approximation_p": 0.0128,
+            "holm_p_45": 0.2684,
+            "holm_p_45_normal_approximation": 0.2688,
+            "holm_p_15": 0.122,
+            "holm_p_15_normal_approximation": 0.1152
+          }
+        },
+        "SigLIP 2 + ridge": {
+          "CLIP + ridge": {
+            "value": -0.026,
+            "interval": [
+              -0.056,
+              0.004
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.0854,
+            "normal_approximation_p": 0.0821,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.387,
+            "holm_p_15_normal_approximation": 0.392
+          },
+          "SigLIP 2 + ridge": null,
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.123,
+            "interval": [
+              -0.236,
+              -0.014
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.027,
+            "normal_approximation_p": 0.0279,
+            "holm_p_45": 0.513,
+            "holm_p_45_normal_approximation": 0.5301,
+            "holm_p_15": 0.216,
+            "holm_p_15_normal_approximation": 0.2232
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.164,
+            "interval": [
+              -0.273,
+              -0.058
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0026,
+            "normal_approximation_p": 0.00279,
+            "holm_p_45": 0.0728,
+            "holm_p_45_normal_approximation": 0.0781,
+            "holm_p_15": 0.0286,
+            "holm_p_15_normal_approximation": 0.0307
+          },
+          "GPT-6.2 Sol": {
+            "value": 0.036,
+            "interval": [
+              -0.064,
+              0.133
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.4726,
+            "normal_approximation_p": 0.479,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.4726,
+            "holm_p_15_normal_approximation": 0.479
+          },
+          "Claude Opus 5.5": {
+            "value": 0.099,
+            "interval": [
+              0.001,
+              0.197
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0482,
+            "normal_approximation_p": 0.0476,
+            "holm_p_45": 0.681,
+            "holm_p_45_normal_approximation": 0.7168,
+            "holm_p_15": 0.294,
+            "holm_p_15_normal_approximation": 0.3136
+          }
+        },
+        "GPT-6.1 Terra (no reasoning)": {
+          "CLIP + ridge": {
+            "value": 0.097,
+            "interval": [
+              -0.012,
+              0.207
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.0784,
+            "normal_approximation_p": 0.0801,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.387,
+            "holm_p_15_normal_approximation": 0.392
+          },
+          "SigLIP 2 + ridge": {
+            "value": 0.123,
+            "interval": [
+              0.014,
+              0.236
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.027,
+            "normal_approximation_p": 0.0279,
+            "holm_p_45": 0.513,
+            "holm_p_45_normal_approximation": 0.5301,
+            "holm_p_15": 0.216,
+            "holm_p_15_normal_approximation": 0.2232
+          },
+          "GPT-6.1 Terra (no reasoning)": null,
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.041,
+            "interval": [
+              -0.087,
+              0.005
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.0774,
+            "normal_approximation_p": 0.0784,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.387,
+            "holm_p_15_normal_approximation": 0.392
+          },
+          "GPT-6.2 Sol": {
+            "value": 0.159,
+            "interval": [
+              0.104,
+              0.212
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 6.98e-09,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "Claude Opus 5.5": {
+            "value": 0.222,
+            "interval": [
+              0.14,
+              0.306
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.53e-07,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "GPT-6.1 Terra (medium reasoning)": {
+          "CLIP + ridge": {
+            "value": 0.138,
+            "interval": [
+              0.033,
+              0.246
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0126,
+            "normal_approximation_p": 0.0115,
+            "holm_p_45": 0.2684,
+            "holm_p_45_normal_approximation": 0.253,
+            "holm_p_15": 0.122,
+            "holm_p_15_normal_approximation": 0.115
+          },
+          "SigLIP 2 + ridge": {
+            "value": 0.164,
+            "interval": [
+              0.058,
+              0.273
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0026,
+            "normal_approximation_p": 0.00279,
+            "holm_p_45": 0.0728,
+            "holm_p_45_normal_approximation": 0.0781,
+            "holm_p_15": 0.0286,
+            "holm_p_15_normal_approximation": 0.0307
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": 0.041,
+            "interval": [
+              -0.005,
+              0.087
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.0774,
+            "normal_approximation_p": 0.0784,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.387,
+            "holm_p_15_normal_approximation": 0.392
+          },
+          "GPT-6.1 Terra (medium reasoning)": null,
+          "GPT-6.2 Sol": {
+            "value": 0.2,
+            "interval": [
+              0.14,
+              0.258
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.59e-11,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "Claude Opus 5.5": {
+            "value": 0.263,
+            "interval": [
+              0.178,
+              0.351
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.42e-09,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "GPT-6.2 Sol": {
+          "CLIP + ridge": {
+            "value": -0.062,
+            "interval": [
+              -0.159,
+              0.037
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.2152,
+            "normal_approximation_p": 0.214,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.4304,
+            "holm_p_15_normal_approximation": 0.428
+          },
+          "SigLIP 2 + ridge": {
+            "value": -0.036,
+            "interval": [
+              -0.133,
+              0.064
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.4726,
+            "normal_approximation_p": 0.479,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.4726,
+            "holm_p_15_normal_approximation": 0.479
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.159,
+            "interval": [
+              -0.212,
+              -0.104
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 6.98e-09,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.2,
+            "interval": [
+              -0.258,
+              -0.14
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.59e-11,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.2 Sol": null,
+          "Claude Opus 5.5": {
+            "value": 0.063,
+            "interval": [
+              0.003,
+              0.128
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.042,
+            "normal_approximation_p": 0.0448,
+            "holm_p_45": 0.672,
+            "holm_p_45_normal_approximation": 0.7168,
+            "holm_p_15": 0.294,
+            "holm_p_15_normal_approximation": 0.3136
+          }
+        },
+        "Claude Opus 5.5": {
+          "CLIP + ridge": {
+            "value": -0.125,
+            "interval": [
+              -0.223,
+              -0.028
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0122,
+            "normal_approximation_p": 0.0128,
+            "holm_p_45": 0.2684,
+            "holm_p_45_normal_approximation": 0.2688,
+            "holm_p_15": 0.122,
+            "holm_p_15_normal_approximation": 0.1152
+          },
+          "SigLIP 2 + ridge": {
+            "value": -0.099,
+            "interval": [
+              -0.197,
+              -0.001
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0482,
+            "normal_approximation_p": 0.0476,
+            "holm_p_45": 0.681,
+            "holm_p_45_normal_approximation": 0.7168,
+            "holm_p_15": 0.294,
+            "holm_p_15_normal_approximation": 0.3136
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.222,
+            "interval": [
+              -0.306,
+              -0.14
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.53e-07,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.263,
+            "interval": [
+              -0.351,
+              -0.178
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.42e-09,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.2 Sol": {
+            "value": -0.063,
+            "interval": [
+              -0.128,
+              -0.003
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.042,
+            "normal_approximation_p": 0.0448,
+            "holm_p_45": 0.672,
+            "holm_p_45_normal_approximation": 0.7168,
+            "holm_p_15": 0.294,
+            "holm_p_15_normal_approximation": 0.3136
+          },
+          "Claude Opus 5.5": null
+        }
+      },
+      "mae": {
+        "CLIP + ridge": {
+          "CLIP + ridge": null,
+          "SigLIP 2 + ridge": {
+            "value": 0.024,
+            "interval": [
+              -0.005,
+              0.052
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.1038,
+            "normal_approximation_p": 0.101,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.5568,
+            "holm_p_15_normal_approximation": 0.5742
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.024,
+            "interval": [
+              -0.13,
+              0.082
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.6587,
+            "normal_approximation_p": 0.657,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.7596,
+            "holm_p_15_normal_approximation": 0.756
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.079,
+            "interval": [
+              -0.182,
+              0.022
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.1284,
+            "normal_approximation_p": 0.127,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.5568,
+            "holm_p_15_normal_approximation": 0.5742
+          },
+          "GPT-6.2 Sol": {
+            "value": 0.1,
+            "interval": [
+              0.005,
+              0.192
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0392,
+            "normal_approximation_p": 0.0366,
+            "holm_p_45": 0.6664,
+            "holm_p_45_normal_approximation": 0.6222,
+            "holm_p_15": 0.3136,
+            "holm_p_15_normal_approximation": 0.2928
+          },
+          "Claude Opus 5.5": {
+            "value": 0.147,
+            "interval": [
+              0.054,
+              0.237
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0012,
+            "normal_approximation_p": 0.00175,
+            "holm_p_45": 0.036,
+            "holm_p_45_normal_approximation": 0.0508,
+            "holm_p_15": 0.0132,
+            "holm_p_15_normal_approximation": 0.0192
+          }
+        },
+        "SigLIP 2 + ridge": {
+          "CLIP + ridge": {
+            "value": -0.024,
+            "interval": [
+              -0.052,
+              0.005
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.1038,
+            "normal_approximation_p": 0.101,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.5568,
+            "holm_p_15_normal_approximation": 0.5742
+          },
+          "SigLIP 2 + ridge": null,
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.048,
+            "interval": [
+              -0.155,
+              0.058
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.3798,
+            "normal_approximation_p": 0.378,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.7596,
+            "holm_p_15_normal_approximation": 0.756
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.103,
+            "interval": [
+              -0.207,
+              -0.003
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0454,
+            "normal_approximation_p": 0.0479,
+            "holm_p_45": 0.681,
+            "holm_p_45_normal_approximation": 0.7168,
+            "holm_p_15": 0.3178,
+            "holm_p_15_normal_approximation": 0.3353
+          },
+          "GPT-6.2 Sol": {
+            "value": 0.076,
+            "interval": [
+              -0.019,
+              0.168
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.1118,
+            "normal_approximation_p": 0.11,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.5568,
+            "holm_p_15_normal_approximation": 0.5742
+          },
+          "Claude Opus 5.5": {
+            "value": 0.123,
+            "interval": [
+              0.032,
+              0.213
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0076,
+            "normal_approximation_p": 0.00777,
+            "holm_p_45": 0.1824,
+            "holm_p_45_normal_approximation": 0.1865,
+            "holm_p_15": 0.076,
+            "holm_p_15_normal_approximation": 0.0777
+          }
+        },
+        "GPT-6.1 Terra (no reasoning)": {
+          "CLIP + ridge": {
+            "value": 0.024,
+            "interval": [
+              -0.082,
+              0.13
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.6587,
+            "normal_approximation_p": 0.657,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.7596,
+            "holm_p_15_normal_approximation": 0.756
+          },
+          "SigLIP 2 + ridge": {
+            "value": 0.048,
+            "interval": [
+              -0.058,
+              0.155
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.3798,
+            "normal_approximation_p": 0.378,
+            "holm_p_45": 1.0,
+            "holm_p_45_normal_approximation": 1.0,
+            "holm_p_15": 0.7596,
+            "holm_p_15_normal_approximation": 0.756
+          },
+          "GPT-6.1 Terra (no reasoning)": null,
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.056,
+            "interval": [
+              -0.102,
+              -0.01
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0148,
+            "normal_approximation_p": 0.0168,
+            "holm_p_45": 0.296,
+            "holm_p_45_normal_approximation": 0.336,
+            "holm_p_15": 0.1332,
+            "holm_p_15_normal_approximation": 0.1512
+          },
+          "GPT-6.2 Sol": {
+            "value": 0.124,
+            "interval": [
+              0.074,
+              0.172
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 9.28e-07,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "Claude Opus 5.5": {
+            "value": 0.171,
+            "interval": [
+              0.099,
+              0.243
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.52e-06,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0001,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "GPT-6.1 Terra (medium reasoning)": {
+          "CLIP + ridge": {
+            "value": 0.079,
+            "interval": [
+              -0.022,
+              0.182
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.1284,
+            "normal_approximation_p": 0.127,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.5568,
+            "holm_p_15_normal_approximation": 0.5742
+          },
+          "SigLIP 2 + ridge": {
+            "value": 0.103,
+            "interval": [
+              0.003,
+              0.207
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0454,
+            "normal_approximation_p": 0.0479,
+            "holm_p_45": 0.681,
+            "holm_p_45_normal_approximation": 0.7168,
+            "holm_p_15": 0.3178,
+            "holm_p_15_normal_approximation": 0.3353
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": 0.056,
+            "interval": [
+              0.01,
+              0.102
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0148,
+            "normal_approximation_p": 0.0168,
+            "holm_p_45": 0.296,
+            "holm_p_45_normal_approximation": 0.336,
+            "holm_p_15": 0.1332,
+            "holm_p_15_normal_approximation": 0.1512
+          },
+          "GPT-6.1 Terra (medium reasoning)": null,
+          "GPT-6.2 Sol": {
+            "value": 0.179,
+            "interval": [
+              0.128,
+              0.231
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 6.54e-12,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "Claude Opus 5.5": {
+            "value": 0.226,
+            "interval": [
+              0.152,
+              0.303
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.91e-09,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "GPT-6.2 Sol": {
+          "CLIP + ridge": {
+            "value": -0.1,
+            "interval": [
+              -0.192,
+              -0.005
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0392,
+            "normal_approximation_p": 0.0366,
+            "holm_p_45": 0.6664,
+            "holm_p_45_normal_approximation": 0.6222,
+            "holm_p_15": 0.3136,
+            "holm_p_15_normal_approximation": 0.2928
+          },
+          "SigLIP 2 + ridge": {
+            "value": -0.076,
+            "interval": [
+              -0.168,
+              0.019
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.1118,
+            "normal_approximation_p": 0.11,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.5568,
+            "holm_p_15_normal_approximation": 0.5742
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.124,
+            "interval": [
+              -0.172,
+              -0.074
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 9.28e-07,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.179,
+            "interval": [
+              -0.231,
+              -0.128
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 6.54e-12,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.2 Sol": null,
+          "Claude Opus 5.5": {
+            "value": 0.047,
+            "interval": [
+              -0.007,
+              0.103
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.0928,
+            "normal_approximation_p": 0.0957,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.5568,
+            "holm_p_15_normal_approximation": 0.5742
+          }
+        },
+        "Claude Opus 5.5": {
+          "CLIP + ridge": {
+            "value": -0.147,
+            "interval": [
+              -0.237,
+              -0.054
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0012,
+            "normal_approximation_p": 0.00175,
+            "holm_p_45": 0.036,
+            "holm_p_45_normal_approximation": 0.0508,
+            "holm_p_15": 0.0132,
+            "holm_p_15_normal_approximation": 0.0192
+          },
+          "SigLIP 2 + ridge": {
+            "value": -0.123,
+            "interval": [
+              -0.213,
+              -0.032
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0076,
+            "normal_approximation_p": 0.00777,
+            "holm_p_45": 0.1824,
+            "holm_p_45_normal_approximation": 0.1865,
+            "holm_p_15": 0.076,
+            "holm_p_15_normal_approximation": 0.0777
+          },
+          "GPT-6.1 Terra (no reasoning)": {
+            "value": -0.171,
+            "interval": [
+              -0.243,
+              -0.099
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.52e-06,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0001,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.1 Terra (medium reasoning)": {
+            "value": -0.226,
+            "interval": [
+              -0.303,
+              -0.152
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.91e-09,
+            "holm_p_45": 0.009,
+            "holm_p_45_normal_approximation": 0.0,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "GPT-6.2 Sol": {
+            "value": -0.047,
+            "interval": [
+              -0.103,
+              0.007
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.0928,
+            "normal_approximation_p": 0.0957,
+            "holm_p_45": 0.9288,
+            "holm_p_45_normal_approximation": 0.9408,
+            "holm_p_15": 0.5568,
+            "holm_p_15_normal_approximation": 0.5742
+          },
+          "Claude Opus 5.5": null
+        }
+      }
+    },
+    "summary": {
+      "intervals_that_exclude_zero": {
+        "pearson_r": 13,
+        "rmse": 10,
+        "mae": 9
+      },
+      "of_those_borderline": [
+        "GPT-6.2 Sol minus CLIP + ridge: mae",
+        "GPT-6.1 Terra (medium reasoning) minus SigLIP 2 + ridge: mae",
+        "Claude Opus 5.5 minus SigLIP 2 + ridge: rmse",
+        "GPT-6.1 Terra (medium reasoning) minus GPT-6.1 Terra (no reasoning): pearson_r",
+        "Claude Opus 5.5 minus GPT-6.2 Sol: rmse"
+      ],
+      "holm_p_45_below_0.05": {
+        "pearson_r": 8,
+        "rmse": 4,
+        "mae": 5
+      },
+      "holm_p_15_below_0.05": {
+        "pearson_r": 12,
+        "rmse": 5,
+        "mae": 5
+      },
+      "holm_p_45_below_0.05_normal_approximation": {
+        "pearson_r": 8,
+        "rmse": 4,
+        "mae": 4
+      },
+      "holm_p_15_below_0.05_normal_approximation": {
+        "pearson_r": 12,
+        "rmse": 5,
+        "mae": 5
+      },
+      "interval_excludes_zero_but_holm_p_45_is_0.05_or_more": [
+        "GPT-6.1 Terra (medium reasoning) minus CLIP + ridge: pearson_r",
+        "GPT-6.1 Terra (medium reasoning) minus CLIP + ridge: rmse",
+        "GPT-6.2 Sol minus CLIP + ridge: mae",
+        "Claude Opus 5.5 minus CLIP + ridge: rmse",
+        "GPT-6.1 Terra (no reasoning) minus SigLIP 2 + ridge: pearson_r",
+        "GPT-6.1 Terra (no reasoning) minus SigLIP 2 + ridge: rmse",
+        "GPT-6.1 Terra (medium reasoning) minus SigLIP 2 + ridge: rmse",
+        "GPT-6.1 Terra (medium reasoning) minus SigLIP 2 + ridge: mae",
+        "Claude Opus 5.5 minus SigLIP 2 + ridge: rmse",
+        "Claude Opus 5.5 minus SigLIP 2 + ridge: mae",
+        "GPT-6.1 Terra (medium reasoning) minus GPT-6.1 Terra (no reasoning): pearson_r",
+        "GPT-6.1 Terra (medium reasoning) minus GPT-6.1 Terra (no reasoning): mae",
+        "GPT-6.2 Sol minus GPT-6.1 Terra (no reasoning): pearson_r",
+        "Claude Opus 5.5 minus GPT-6.2 Sol: pearson_r",
+        "Claude Opus 5.5 minus GPT-6.2 Sol: rmse"
+      ],
+      "interval_excludes_zero_but_holm_p_15_is_0.05_or_more": [
+        "GPT-6.1 Terra (medium reasoning) minus CLIP + ridge: rmse",
+        "GPT-6.2 Sol minus CLIP + ridge: mae",
+        "Claude Opus 5.5 minus CLIP + ridge: rmse",
+        "GPT-6.1 Terra (no reasoning) minus SigLIP 2 + ridge: rmse",
+        "GPT-6.1 Terra (medium reasoning) minus SigLIP 2 + ridge: mae",
+        "Claude Opus 5.5 minus SigLIP 2 + ridge: rmse",
+        "Claude Opus 5.5 minus SigLIP 2 + ridge: mae",
+        "GPT-6.1 Terra (medium reasoning) minus GPT-6.1 Terra (no reasoning): pearson_r",
+        "GPT-6.1 Terra (medium reasoning) minus GPT-6.1 Terra (no reasoning): mae",
+        "Claude Opus 5.5 minus GPT-6.2 Sol: rmse"
+      ]
+    },
+    "after_cross_validated_rescaling": {
+      "what": "the same 15 pairs on the cross-validated rescaled ratings. Descriptive; not among the 45 comparisons.",
+      "pairs": {
+        "SigLIP 2 + ridge minus CLIP + ridge": {
+          "rmse": {
+            "value": -0.023,
+            "interval": [
+              -0.067,
+              0.022
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.304,
+            "normal_approximation_p": 0.313,
+            "holm_p_15": 0.304,
+            "holm_p_15_normal_approximation": 0.313
+          },
+          "mae": {
+            "value": -0.021,
+            "interval": [
+              -0.066,
+              0.023
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.324,
+            "normal_approximation_p": 0.342,
+            "holm_p_15": 0.324,
+            "holm_p_15_normal_approximation": 0.342
+          }
+        },
+        "GPT-6.1 Terra (no reasoning) minus CLIP + ridge": {
+          "rmse": {
+            "value": -0.119,
+            "interval": [
+              -0.185,
+              -0.054
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0012,
+            "normal_approximation_p": 0.000408,
+            "holm_p_15": 0.0096,
+            "holm_p_15_normal_approximation": 0.0033
+          },
+          "mae": {
+            "value": -0.105,
+            "interval": [
+              -0.167,
+              -0.043
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0012,
+            "normal_approximation_p": 0.000902,
+            "holm_p_15": 0.0096,
+            "holm_p_15_normal_approximation": 0.0072
+          }
+        },
+        "GPT-6.1 Terra (medium reasoning) minus CLIP + ridge": {
+          "rmse": {
+            "value": -0.087,
+            "interval": [
+              -0.151,
+              -0.022
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0092,
+            "normal_approximation_p": 0.00951,
+            "holm_p_15": 0.0372,
+            "holm_p_15_normal_approximation": 0.0395
+          },
+          "mae": {
+            "value": -0.072,
+            "interval": [
+              -0.133,
+              -0.01
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0226,
+            "normal_approximation_p": 0.0228,
+            "holm_p_15": 0.0904,
+            "holm_p_15_normal_approximation": 0.0912
+          }
+        },
+        "GPT-6.2 Sol minus CLIP + ridge": {
+          "rmse": {
+            "value": -0.17,
+            "interval": [
+              -0.235,
+              -0.104
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.77e-07,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "mae": {
+            "value": -0.154,
+            "interval": [
+              -0.219,
+              -0.092
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.82e-06,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "Claude Opus 5.5 minus CLIP + ridge": {
+          "rmse": {
+            "value": -0.23,
+            "interval": [
+              -0.297,
+              -0.164
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.96e-11,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "mae": {
+            "value": -0.194,
+            "interval": [
+              -0.26,
+              -0.131
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.96e-09,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "GPT-6.1 Terra (no reasoning) minus SigLIP 2 + ridge": {
+          "rmse": {
+            "value": -0.096,
+            "interval": [
+              -0.166,
+              -0.027
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0052,
+            "normal_approximation_p": 0.00637,
+            "holm_p_15": 0.0364,
+            "holm_p_15_normal_approximation": 0.0395
+          },
+          "mae": {
+            "value": -0.084,
+            "interval": [
+              -0.146,
+              -0.022
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0074,
+            "normal_approximation_p": 0.00794,
+            "holm_p_15": 0.0444,
+            "holm_p_15_normal_approximation": 0.0476
+          }
+        },
+        "GPT-6.1 Terra (medium reasoning) minus SigLIP 2 + ridge": {
+          "rmse": {
+            "value": -0.064,
+            "interval": [
+              -0.131,
+              0.003
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.0636,
+            "normal_approximation_p": 0.0633,
+            "holm_p_15": 0.1272,
+            "holm_p_15_normal_approximation": 0.1266
+          },
+          "mae": {
+            "value": -0.05,
+            "interval": [
+              -0.111,
+              0.011
+            ],
+            "interval_excludes_zero": false,
+            "borderline": false,
+            "bootstrap_p": 0.1074,
+            "normal_approximation_p": 0.107,
+            "holm_p_15": 0.2148,
+            "holm_p_15_normal_approximation": 0.214
+          }
+        },
+        "GPT-6.2 Sol minus SigLIP 2 + ridge": {
+          "rmse": {
+            "value": -0.147,
+            "interval": [
+              -0.217,
+              -0.08
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.69e-05,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0003
+          },
+          "mae": {
+            "value": -0.133,
+            "interval": [
+              -0.198,
+              -0.072
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.53e-05,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0004
+          }
+        },
+        "Claude Opus 5.5 minus SigLIP 2 + ridge": {
+          "rmse": {
+            "value": -0.207,
+            "interval": [
+              -0.276,
+              -0.141
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.81e-09,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "mae": {
+            "value": -0.173,
+            "interval": [
+              -0.236,
+              -0.113
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.96e-08,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "GPT-6.1 Terra (medium reasoning) minus GPT-6.1 Terra (no reasoning)": {
+          "rmse": {
+            "value": 0.032,
+            "interval": [
+              0.003,
+              0.062
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0296,
+            "normal_approximation_p": 0.0346,
+            "holm_p_15": 0.0888,
+            "holm_p_15_normal_approximation": 0.1038
+          },
+          "mae": {
+            "value": 0.034,
+            "interval": [
+              0.007,
+              0.062
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0142,
+            "normal_approximation_p": 0.0172,
+            "holm_p_15": 0.071,
+            "holm_p_15_normal_approximation": 0.086
+          }
+        },
+        "GPT-6.2 Sol minus GPT-6.1 Terra (no reasoning)": {
+          "rmse": {
+            "value": -0.051,
+            "interval": [
+              -0.088,
+              -0.015
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0064,
+            "normal_approximation_p": 0.0067,
+            "holm_p_15": 0.0372,
+            "holm_p_15_normal_approximation": 0.0395
+          },
+          "mae": {
+            "value": -0.049,
+            "interval": [
+              -0.083,
+              -0.016
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.005,
+            "normal_approximation_p": 0.00453,
+            "holm_p_15": 0.035,
+            "holm_p_15_normal_approximation": 0.0317
+          }
+        },
+        "Claude Opus 5.5 minus GPT-6.1 Terra (no reasoning)": {
+          "rmse": {
+            "value": -0.111,
+            "interval": [
+              -0.166,
+              -0.059
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 5.78e-05,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0006
+          },
+          "mae": {
+            "value": -0.089,
+            "interval": [
+              -0.137,
+              -0.043
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 0.000221,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.002
+          }
+        },
+        "GPT-6.2 Sol minus GPT-6.1 Terra (medium reasoning)": {
+          "rmse": {
+            "value": -0.083,
+            "interval": [
+              -0.125,
+              -0.043
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 5.75e-05,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0006
+          },
+          "mae": {
+            "value": -0.083,
+            "interval": [
+              -0.121,
+              -0.048
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 8.56e-06,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0001
+          }
+        },
+        "Claude Opus 5.5 minus GPT-6.1 Terra (medium reasoning)": {
+          "rmse": {
+            "value": -0.143,
+            "interval": [
+              -0.2,
+              -0.09
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 5.11e-07,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          },
+          "mae": {
+            "value": -0.123,
+            "interval": [
+              -0.174,
+              -0.075
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.17e-06,
+            "holm_p_15": 0.003,
+            "holm_p_15_normal_approximation": 0.0
+          }
+        },
+        "Claude Opus 5.5 minus GPT-6.2 Sol": {
+          "rmse": {
+            "value": -0.06,
+            "interval": [
+              -0.104,
+              -0.018
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0062,
+            "normal_approximation_p": 0.00565,
+            "holm_p_15": 0.0372,
+            "holm_p_15_normal_approximation": 0.0395
+          },
+          "mae": {
+            "value": -0.04,
+            "interval": [
+              -0.079,
+              -0.003
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0358,
+            "normal_approximation_p": 0.0387,
+            "holm_p_15": 0.1074,
+            "holm_p_15_normal_approximation": 0.1161
+          }
+        }
+      }
+    }
+  },
+  "error_by_peoples_rating": {
+    "what": "mean absolute error (mae) and mean error (rating given minus people's rating) among the test images whose people's rating falls in each bin. Intervals resample scenes; a resample in which a bin is empty is left out for that bin.",
+    "bins": [
+      "[1,2)",
+      "[2,3)",
+      "[3,4)",
+      "[4,5)",
+      "[5,6)",
+      "[6,7)",
+      "[7,8)",
+      "[8,10]"
+    ],
+    "images": [
+      94,
+      57,
+      98,
+      135,
+      147,
+      117,
+      47,
+      11
+    ],
+    "scenes": [
+      92,
+      57,
+      89,
+      126,
+      135,
+      116,
+      47,
+      11
+    ],
+    "edited_copies": [
+      89,
+      43,
+      66,
+      64,
+      45,
+      21,
+      2,
+      0
+    ],
+    "peoples_mean_rating": [
+      1.254,
+      2.334,
+      3.466,
+      4.418,
+      5.441,
+      6.381,
+      7.328,
+      8.55
+    ],
+    "resamples_in_which_the_bin_was_empty": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "as_given": {
+      "CLIP + ridge": [
+        {
+          "mae": 2.733,
+          "mae_interval": [
+            2.622,
+            2.845
+          ],
+          "mean_error": 2.733,
+          "mean_error_interval": [
+            2.622,
+            2.845
+          ],
+          "mean_rating_given": 3.987,
+          "images_rated_above_people": 94
+        },
+        {
+          "mae": 1.942,
+          "mae_interval": [
+            1.797,
+            2.089
+          ],
+          "mean_error": 1.942,
+          "mean_error_interval": [
+            1.797,
+            2.089
+          ],
+          "mean_rating_given": 4.276,
+          "images_rated_above_people": 57
+        },
+        {
+          "mae": 1.002,
+          "mae_interval": [
+            0.9,
+            1.105
+          ],
+          "mean_error": 0.99,
+          "mean_error_interval": [
+            0.884,
+            1.097
+          ],
+          "mean_rating_given": 4.456,
+          "images_rated_above_people": 96
+        },
+        {
+          "mae": 0.501,
+          "mae_interval": [
+            0.429,
+            0.574
+          ],
+          "mean_error": 0.105,
+          "mean_error_interval": [
+            -0.008,
+            0.217
+          ],
+          "mean_rating_given": 4.522,
+          "images_rated_above_people": 75
+        },
+        {
+          "mae": 0.745,
+          "mae_interval": [
+            0.665,
+            0.828
+          ],
+          "mean_error": -0.651,
+          "mean_error_interval": [
+            -0.752,
+            -0.547
+          ],
+          "mean_rating_given": 4.79,
+          "images_rated_above_people": 24
+        },
+        {
+          "mae": 1.458,
+          "mae_interval": [
+            1.344,
+            1.571
+          ],
+          "mean_error": -1.448,
+          "mean_error_interval": [
+            -1.565,
+            -1.331
+          ],
+          "mean_rating_given": 4.932,
+          "images_rated_above_people": 2
+        },
+        {
+          "mae": 2.229,
+          "mae_interval": [
+            2.039,
+            2.419
+          ],
+          "mean_error": -2.229,
+          "mean_error_interval": [
+            -2.419,
+            -2.039
+          ],
+          "mean_rating_given": 5.1,
+          "images_rated_above_people": 0
+        },
+        {
+          "mae": 3.469,
+          "mae_interval": [
+            3.009,
+            3.935
+          ],
+          "mean_error": -3.469,
+          "mean_error_interval": [
+            -3.935,
+            -3.009
+          ],
+          "mean_rating_given": 5.081,
+          "images_rated_above_people": 0
+        }
+      ],
+      "SigLIP 2 + ridge": [
+        {
+          "mae": 2.648,
+          "mae_interval": [
+            2.528,
+            2.768
+          ],
+          "mean_error": 2.648,
+          "mean_error_interval": [
+            2.528,
+            2.768
+          ],
+          "mean_rating_given": 3.902,
+          "images_rated_above_people": 94
+        },
+        {
+          "mae": 1.892,
+          "mae_interval": [
+            1.722,
+            2.057
+          ],
+          "mean_error": 1.892,
+          "mean_error_interval": [
+            1.722,
+            2.057
+          ],
+          "mean_rating_given": 4.226,
+          "images_rated_above_people": 57
+        },
+        {
+          "mae": 0.97,
+          "mae_interval": [
+            0.871,
+            1.068
+          ],
+          "mean_error": 0.939,
+          "mean_error_interval": [
+            0.825,
+            1.047
+          ],
+          "mean_rating_given": 4.404,
+          "images_rated_above_people": 94
+        },
+        {
+          "mae": 0.569,
+          "mae_interval": [
+            0.495,
+            0.647
+          ],
+          "mean_error": 0.137,
+          "mean_error_interval": [
+            0.009,
+            0.264
+          ],
+          "mean_rating_given": 4.554,
+          "images_rated_above_people": 70
+        },
+        {
+          "mae": 0.718,
+          "mae_interval": [
+            0.639,
+            0.797
+          ],
+          "mean_error": -0.627,
+          "mean_error_interval": [
+            -0.725,
+            -0.526
+          ],
+          "mean_rating_given": 4.814,
+          "images_rated_above_people": 26
+        },
+        {
+          "mae": 1.402,
+          "mae_interval": [
+            1.29,
+            1.52
+          ],
+          "mean_error": -1.396,
+          "mean_error_interval": [
+            -1.515,
+            -1.279
+          ],
+          "mean_rating_given": 4.985,
+          "images_rated_above_people": 1
+        },
+        {
+          "mae": 2.171,
+          "mae_interval": [
+            1.989,
+            2.357
+          ],
+          "mean_error": -2.171,
+          "mean_error_interval": [
+            -2.357,
+            -1.989
+          ],
+          "mean_rating_given": 5.157,
+          "images_rated_above_people": 0
+        },
+        {
+          "mae": 3.58,
+          "mae_interval": [
+            3.081,
+            4.056
+          ],
+          "mean_error": -3.58,
+          "mean_error_interval": [
+            -4.056,
+            -3.081
+          ],
+          "mean_rating_given": 4.97,
+          "images_rated_above_people": 0
+        }
+      ],
+      "GPT-6.1 Terra (no reasoning)": [
+        {
+          "mae": 1.177,
+          "mae_interval": [
+            0.954,
+            1.422
+          ],
+          "mean_error": 1.069,
+          "mean_error_interval": [
+            0.823,
+            1.334
+          ],
+          "mean_rating_given": 2.323,
+          "images_rated_above_people": 68
+        },
+        {
+          "mae": 1.133,
+          "mae_interval": [
+            0.842,
+            1.452
+          ],
+          "mean_error": 0.455,
+          "mean_error_interval": [
+            0.065,
+            0.883
+          ],
+          "mean_rating_given": 2.789,
+          "images_rated_above_people": 29
+        },
+        {
+          "mae": 1.313,
+          "mae_interval": [
+            1.145,
+            1.489
+          ],
+          "mean_error": -0.213,
+          "mean_error_interval": [
+            -0.533,
+            0.1
+          ],
+          "mean_rating_given": 3.253,
+          "images_rated_above_people": 37
+        },
+        {
+          "mae": 1.52,
+          "mae_interval": [
+            1.362,
+            1.675
+          ],
+          "mean_error": -0.612,
+          "mean_error_interval": [
+            -0.901,
+            -0.324
+          ],
+          "mean_rating_given": 3.805,
+          "images_rated_above_people": 44
+        },
+        {
+          "mae": 1.495,
+          "mae_interval": [
+            1.33,
+            1.66
+          ],
+          "mean_error": -0.822,
+          "mean_error_interval": [
+            -1.091,
+            -0.546
+          ],
+          "mean_rating_given": 4.619,
+          "images_rated_above_people": 56
+        },
+        {
+          "mae": 1.339,
+          "mae_interval": [
+            1.106,
+            1.587
+          ],
+          "mean_error": -1.081,
+          "mean_error_interval": [
+            -1.363,
+            -0.807
+          ],
+          "mean_rating_given": 5.299,
+          "images_rated_above_people": 32
+        },
+        {
+          "mae": 1.252,
+          "mae_interval": [
+            0.967,
+            1.561
+          ],
+          "mean_error": -1.137,
+          "mean_error_interval": [
+            -1.479,
+            -0.818
+          ],
+          "mean_rating_given": 6.191,
+          "images_rated_above_people": 7
+        },
+        {
+          "mae": 2.64,
+          "mae_interval": [
+            1.995,
+            3.343
+          ],
+          "mean_error": -2.64,
+          "mean_error_interval": [
+            -3.343,
+            -1.995
+          ],
+          "mean_rating_given": 5.909,
+          "images_rated_above_people": 0
+        }
+      ],
+      "GPT-6.1 Terra (medium reasoning)": [
+        {
+          "mae": 1.163,
+          "mae_interval": [
+            0.935,
+            1.406
+          ],
+          "mean_error": 1.046,
+          "mean_error_interval": [
+            0.794,
+            1.308
+          ],
+          "mean_rating_given": 2.3,
+          "images_rated_above_people": 67
+        },
+        {
+          "mae": 1.274,
+          "mae_interval": [
+            1.019,
+            1.553
+          ],
+          "mean_error": 0.482,
+          "mean_error_interval": [
+            0.093,
+            0.906
+          ],
+          "mean_rating_given": 2.816,
+          "images_rated_above_people": 31
+        },
+        {
+          "mae": 1.175,
+          "mae_interval": [
+            1.008,
+            1.354
+          ],
+          "mean_error": -0.326,
+          "mean_error_interval": [
+            -0.608,
+            -0.049
+          ],
+          "mean_rating_given": 3.14,
+          "images_rated_above_people": 41
+        },
+        {
+          "mae": 1.456,
+          "mae_interval": [
+            1.304,
+            1.609
+          ],
+          "mean_error": -0.686,
+          "mean_error_interval": [
+            -0.957,
+            -0.415
+          ],
+          "mean_rating_given": 3.732,
+          "images_rated_above_people": 41
+        },
+        {
+          "mae": 1.564,
+          "mae_interval": [
+            1.383,
+            1.744
+          ],
+          "mean_error": -1.162,
+          "mean_error_interval": [
+            -1.413,
+            -0.904
+          ],
+          "mean_rating_given": 4.279,
+          "images_rated_above_people": 41
+        },
+        {
+          "mae": 1.626,
+          "mae_interval": [
+            1.414,
+            1.849
+          ],
+          "mean_error": -1.457,
+          "mean_error_interval": [
+            -1.711,
+            -1.21
+          ],
+          "mean_rating_given": 4.923,
+          "images_rated_above_people": 19
+        },
+        {
+          "mae": 1.418,
+          "mae_interval": [
+            1.126,
+            1.738
+          ],
+          "mean_error": -1.371,
+          "mean_error_interval": [
+            -1.709,
+            -1.059
+          ],
+          "mean_rating_given": 5.957,
+          "images_rated_above_people": 3
+        },
+        {
+          "mae": 2.913,
+          "mae_interval": [
+            2.321,
+            3.519
+          ],
+          "mean_error": -2.913,
+          "mean_error_interval": [
+            -3.519,
+            -2.321
+          ],
+          "mean_rating_given": 5.636,
+          "images_rated_above_people": 0
+        }
+      ],
+      "GPT-6.2 Sol": [
+        {
+          "mae": 1.202,
+          "mae_interval": [
+            0.991,
+            1.426
+          ],
+          "mean_error": 1.125,
+          "mean_error_interval": [
+            0.9,
+            1.365
+          ],
+          "mean_rating_given": 2.38,
+          "images_rated_above_people": 76
+        },
+        {
+          "mae": 1.177,
+          "mae_interval": [
+            0.884,
+            1.494
+          ],
+          "mean_error": 0.669,
+          "mean_error_interval": [
+            0.29,
+            1.08
+          ],
+          "mean_rating_given": 3.004,
+          "images_rated_above_people": 36
+        },
+        {
+          "mae": 1.152,
+          "mae_interval": [
+            0.985,
+            1.33
+          ],
+          "mean_error": -0.095,
+          "mean_error_interval": [
+            -0.372,
+            0.183
+          ],
+          "mean_rating_given": 3.37,
+          "images_rated_above_people": 37
+        },
+        {
+          "mae": 1.328,
+          "mae_interval": [
+            1.185,
+            1.472
+          ],
+          "mean_error": -0.454,
+          "mean_error_interval": [
+            -0.709,
+            -0.197
+          ],
+          "mean_rating_given": 3.964,
+          "images_rated_above_people": 52
+        },
+        {
+          "mae": 1.184,
+          "mae_interval": [
+            1.049,
+            1.322
+          ],
+          "mean_error": -0.659,
+          "mean_error_interval": [
+            -0.877,
+            -0.445
+          ],
+          "mean_rating_given": 4.782,
+          "images_rated_above_people": 54
+        },
+        {
+          "mae": 1.287,
+          "mae_interval": [
+            1.085,
+            1.497
+          ],
+          "mean_error": -1.073,
+          "mean_error_interval": [
+            -1.317,
+            -0.838
+          ],
+          "mean_rating_given": 5.308,
+          "images_rated_above_people": 27
+        },
+        {
+          "mae": 1.209,
+          "mae_interval": [
+            0.983,
+            1.461
+          ],
+          "mean_error": -1.135,
+          "mean_error_interval": [
+            -1.413,
+            -0.877
+          ],
+          "mean_rating_given": 6.194,
+          "images_rated_above_people": 5
+        },
+        {
+          "mae": 2.904,
+          "mae_interval": [
+            2.31,
+            3.484
+          ],
+          "mean_error": -2.904,
+          "mean_error_interval": [
+            -3.484,
+            -2.31
+          ],
+          "mean_rating_given": 5.645,
+          "images_rated_above_people": 0
+        }
+      ],
+      "Claude Opus 5.5": [
+        {
+          "mae": 1.2,
+          "mae_interval": [
+            0.997,
+            1.406
+          ],
+          "mean_error": 1.164,
+          "mean_error_interval": [
+            0.952,
+            1.375
+          ],
+          "mean_rating_given": 2.418,
+          "images_rated_above_people": 86
+        },
+        {
+          "mae": 1.24,
+          "mae_interval": [
+            0.944,
+            1.565
+          ],
+          "mean_error": 0.857,
+          "mean_error_interval": [
+            0.48,
+            1.257
+          ],
+          "mean_rating_given": 3.191,
+          "images_rated_above_people": 33
+        },
+        {
+          "mae": 1.218,
+          "mae_interval": [
+            1.053,
+            1.387
+          ],
+          "mean_error": 0.227,
+          "mean_error_interval": [
+            -0.075,
+            0.523
+          ],
+          "mean_rating_given": 3.693,
+          "images_rated_above_people": 49
+        },
+        {
+          "mae": 1.348,
+          "mae_interval": [
+            1.21,
+            1.484
+          ],
+          "mean_error": -0.125,
+          "mean_error_interval": [
+            -0.391,
+            0.142
+          ],
+          "mean_rating_given": 4.293,
+          "images_rated_above_people": 63
+        },
+        {
+          "mae": 1.226,
+          "mae_interval": [
+            1.097,
+            1.358
+          ],
+          "mean_error": -0.317,
+          "mean_error_interval": [
+            -0.548,
+            -0.078
+          ],
+          "mean_rating_given": 5.124,
+          "images_rated_above_people": 63
+        },
+        {
+          "mae": 1.053,
+          "mae_interval": [
+            0.879,
+            1.235
+          ],
+          "mean_error": -0.513,
+          "mean_error_interval": [
+            -0.767,
+            -0.272
+          ],
+          "mean_rating_given": 5.868,
+          "images_rated_above_people": 46
+        },
+        {
+          "mae": 0.893,
+          "mae_interval": [
+            0.693,
+            1.116
+          ],
+          "mean_error": -0.594,
+          "mean_error_interval": [
+            -0.884,
+            -0.312
+          ],
+          "mean_rating_given": 6.734,
+          "images_rated_above_people": 14
+        },
+        {
+          "mae": 2.031,
+          "mae_interval": [
+            1.484,
+            2.651
+          ],
+          "mean_error": -2.031,
+          "mean_error_interval": [
+            -2.651,
+            -1.484
+          ],
+          "mean_rating_given": 6.518,
+          "images_rated_above_people": 0
+        }
+      ],
+      "Training-mean baseline": [
+        {
+          "mae": 3.418,
+          "mae_interval": [
+            3.354,
+            3.479
+          ],
+          "mean_error": 3.418,
+          "mean_error_interval": [
+            3.354,
+            3.479
+          ],
+          "mean_rating_given": 4.673,
+          "images_rated_above_people": 94
+        },
+        {
+          "mae": 2.338,
+          "mae_interval": [
+            2.265,
+            2.411
+          ],
+          "mean_error": 2.338,
+          "mean_error_interval": [
+            2.265,
+            2.411
+          ],
+          "mean_rating_given": 4.673,
+          "images_rated_above_people": 57
+        },
+        {
+          "mae": 1.207,
+          "mae_interval": [
+            1.153,
+            1.26
+          ],
+          "mean_error": 1.207,
+          "mean_error_interval": [
+            1.153,
+            1.26
+          ],
+          "mean_rating_given": 4.673,
+          "images_rated_above_people": 98
+        },
+        {
+          "mae": 0.321,
+          "mae_interval": [
+            0.281,
+            0.359
+          ],
+          "mean_error": 0.255,
+          "mean_error_interval": [
+            0.203,
+            0.306
+          ],
+          "mean_rating_given": 4.673,
+          "images_rated_above_people": 104
+        },
+        {
+          "mae": 0.769,
+          "mae_interval": [
+            0.726,
+            0.813
+          ],
+          "mean_error": -0.769,
+          "mean_error_interval": [
+            -0.813,
+            -0.726
+          ],
+          "mean_rating_given": 4.673,
+          "images_rated_above_people": 0
+        },
+        {
+          "mae": 1.708,
+          "mae_interval": [
+            1.662,
+            1.755
+          ],
+          "mean_error": -1.708,
+          "mean_error_interval": [
+            -1.755,
+            -1.662
+          ],
+          "mean_rating_given": 4.673,
+          "images_rated_above_people": 0
+        },
+        {
+          "mae": 2.656,
+          "mae_interval": [
+            2.585,
+            2.73
+          ],
+          "mean_error": -2.656,
+          "mean_error_interval": [
+            -2.73,
+            -2.585
+          ],
+          "mean_rating_given": 4.673,
+          "images_rated_above_people": 0
+        },
+        {
+          "mae": 3.877,
+          "mae_interval": [
+            3.598,
+            4.262
+          ],
+          "mean_error": -3.877,
+          "mean_error_interval": [
+            -4.262,
+            -3.598
+          ],
+          "mean_rating_given": 4.673,
+          "images_rated_above_people": 0
+        }
+      ]
+    },
+    "after_cross_validated_rescaling": {
+      "CLIP + ridge": [
+        {
+          "mae": 2.357,
+          "mae_interval": [
+            2.149,
+            2.57
+          ],
+          "mean_error": 2.357,
+          "mean_error_interval": [
+            2.148,
+            2.57
+          ],
+          "mean_rating_given": 3.612,
+          "images_rated_above_people": 94
+        },
+        {
+          "mae": 1.698,
+          "mae_interval": [
+            1.464,
+            1.928
+          ],
+          "mean_error": 1.698,
+          "mean_error_interval": [
+            1.464,
+            1.928
+          ],
+          "mean_rating_given": 4.032,
+          "images_rated_above_people": 57
+        },
+        {
+          "mae": 0.923,
+          "mae_interval": [
+            0.792,
+            1.065
+          ],
+          "mean_error": 0.832,
+          "mean_error_interval": [
+            0.66,
+            1.003
+          ],
+          "mean_rating_given": 4.298,
+          "images_rated_above_people": 87
+        },
+        {
+          "mae": 0.695,
+          "mae_interval": [
+            0.607,
+            0.796
+          ],
+          "mean_error": -0.029,
+          "mean_error_interval": [
+            -0.196,
+            0.131
+          ],
+          "mean_rating_given": 4.388,
+          "images_rated_above_people": 65
+        },
+        {
+          "mae": 0.9,
+          "mae_interval": [
+            0.802,
+            1.016
+          ],
+          "mean_error": -0.661,
+          "mean_error_interval": [
+            -0.822,
+            -0.502
+          ],
+          "mean_rating_given": 4.78,
+          "images_rated_above_people": 35
+        },
+        {
+          "mae": 1.443,
+          "mae_interval": [
+            1.282,
+            1.618
+          ],
+          "mean_error": -1.391,
+          "mean_error_interval": [
+            -1.583,
+            -1.197
+          ],
+          "mean_rating_given": 4.989,
+          "images_rated_above_people": 7
+        },
+        {
+          "mae": 2.111,
+          "mae_interval": [
+            1.84,
+            2.396
+          ],
+          "mean_error": -2.094,
+          "mean_error_interval": [
+            -2.39,
+            -1.809
+          ],
+          "mean_rating_given": 5.235,
+          "images_rated_above_people": 1
+        },
+        {
+          "mae": 3.349,
+          "mae_interval": [
+            2.771,
+            3.923
+          ],
+          "mean_error": -3.349,
+          "mean_error_interval": [
+            -3.923,
+            -2.771
+          ],
+          "mean_rating_given": 5.201,
+          "images_rated_above_people": 0
+        }
+      ],
+      "SigLIP 2 + ridge": [
+        {
+          "mae": 2.281,
+          "mae_interval": [
+            2.079,
+            2.492
+          ],
+          "mean_error": 2.277,
+          "mean_error_interval": [
+            2.071,
+            2.492
+          ],
+          "mean_rating_given": 3.531,
+          "images_rated_above_people": 93
+        },
+        {
+          "mae": 1.681,
+          "mae_interval": [
+            1.457,
+            1.915
+          ],
+          "mean_error": 1.65,
+          "mean_error_interval": [
+            1.394,
+            1.904
+          ],
+          "mean_rating_given": 3.985,
+          "images_rated_above_people": 54
+        },
+        {
+          "mae": 0.887,
+          "mae_interval": [
+            0.763,
+            1.022
+          ],
+          "mean_error": 0.769,
+          "mean_error_interval": [
+            0.599,
+            0.934
+          ],
+          "mean_rating_given": 4.234,
+          "images_rated_above_people": 86
+        },
+        {
+          "mae": 0.774,
+          "mae_interval": [
+            0.683,
+            0.876
+          ],
+          "mean_error": 0.022,
+          "mean_error_interval": [
+            -0.15,
+            0.189
+          ],
+          "mean_rating_given": 4.439,
+          "images_rated_above_people": 60
+        },
+        {
+          "mae": 0.863,
+          "mae_interval": [
+            0.769,
+            0.972
+          ],
+          "mean_error": -0.64,
+          "mean_error_interval": [
+            -0.792,
+            -0.483
+          ],
+          "mean_rating_given": 4.801,
+          "images_rated_above_people": 35
+        },
+        {
+          "mae": 1.378,
+          "mae_interval": [
+            1.218,
+            1.55
+          ],
+          "mean_error": -1.339,
+          "mean_error_interval": [
+            -1.527,
+            -1.153
+          ],
+          "mean_rating_given": 5.041,
+          "images_rated_above_people": 7
+        },
+        {
+          "mae": 2.045,
+          "mae_interval": [
+            1.775,
+            2.33
+          ],
+          "mean_error": -2.045,
+          "mean_error_interval": [
+            -2.33,
+            -1.773
+          ],
+          "mean_rating_given": 5.283,
+          "images_rated_above_people": 0
+        },
+        {
+          "mae": 3.542,
+          "mae_interval": [
+            2.9,
+            4.173
+          ],
+          "mean_error": -3.542,
+          "mean_error_interval": [
+            -4.173,
+            -2.9
+          ],
+          "mean_rating_given": 5.007,
+          "images_rated_above_people": 0
+        }
+      ],
+      "GPT-6.1 Terra (no reasoning)": [
+        {
+          "mae": 2.217,
+          "mae_interval": [
+            2.003,
+            2.445
+          ],
+          "mean_error": 2.217,
+          "mean_error_interval": [
+            2.003,
+            2.445
+          ],
+          "mean_rating_given": 3.472,
+          "images_rated_above_people": 94
+        },
+        {
+          "mae": 1.416,
+          "mae_interval": [
+            1.165,
+            1.689
+          ],
+          "mean_error": 1.407,
+          "mean_error_interval": [
+            1.138,
+            1.688
+          ],
+          "mean_rating_given": 3.741,
+          "images_rated_above_people": 54
+        },
+        {
+          "mae": 0.853,
+          "mae_interval": [
+            0.729,
+            0.992
+          ],
+          "mean_error": 0.553,
+          "mean_error_interval": [
+            0.346,
+            0.752
+          ],
+          "mean_rating_given": 4.018,
+          "images_rated_above_people": 65
+        },
+        {
+          "mae": 0.837,
+          "mae_interval": [
+            0.737,
+            0.944
+          ],
+          "mean_error": -0.077,
+          "mean_error_interval": [
+            -0.248,
+            0.09
+          ],
+          "mean_rating_given": 4.341,
+          "images_rated_above_people": 59
+        },
+        {
+          "mae": 0.903,
+          "mae_interval": [
+            0.801,
+            1.016
+          ],
+          "mean_error": -0.619,
+          "mean_error_interval": [
+            -0.78,
+            -0.454
+          ],
+          "mean_rating_given": 4.822,
+          "images_rated_above_people": 52
+        },
+        {
+          "mae": 1.2,
+          "mae_interval": [
+            1.034,
+            1.371
+          ],
+          "mean_error": -1.155,
+          "mean_error_interval": [
+            -1.346,
+            -0.969
+          ],
+          "mean_rating_given": 5.226,
+          "images_rated_above_people": 7
+        },
+        {
+          "mae": 1.576,
+          "mae_interval": [
+            1.343,
+            1.831
+          ],
+          "mean_error": -1.576,
+          "mean_error_interval": [
+            -1.831,
+            -1.343
+          ],
+          "mean_rating_given": 5.753,
+          "images_rated_above_people": 0
+        },
+        {
+          "mae": 2.968,
+          "mae_interval": [
+            2.554,
+            3.43
+          ],
+          "mean_error": -2.968,
+          "mean_error_interval": [
+            -3.43,
+            -2.554
+          ],
+          "mean_rating_given": 5.581,
+          "images_rated_above_people": 0
+        }
+      ],
+      "GPT-6.1 Terra (medium reasoning)": [
+        {
+          "mae": 2.276,
+          "mae_interval": [
+            2.058,
+            2.511
+          ],
+          "mean_error": 2.276,
+          "mean_error_interval": [
+            2.058,
+            2.511
+          ],
+          "mean_rating_given": 3.531,
+          "images_rated_above_people": 94
+        },
+        {
+          "mae": 1.515,
+          "mae_interval": [
+            1.26,
+            1.791
+          ],
+          "mean_error": 1.506,
+          "mean_error_interval": [
+            1.232,
+            1.787
+          ],
+          "mean_rating_given": 3.841,
+          "images_rated_above_people": 54
+        },
+        {
+          "mae": 0.847,
+          "mae_interval": [
+            0.727,
+            0.981
+          ],
+          "mean_error": 0.577,
+          "mean_error_interval": [
+            0.38,
+            0.769
+          ],
+          "mean_rating_given": 4.043,
+          "images_rated_above_people": 71
+        },
+        {
+          "mae": 0.806,
+          "mae_interval": [
+            0.707,
+            0.912
+          ],
+          "mean_error": -0.014,
+          "mean_error_interval": [
+            -0.184,
+            0.155
+          ],
+          "mean_rating_given": 4.404,
+          "images_rated_above_people": 60
+        },
+        {
+          "mae": 0.952,
+          "mae_interval": [
+            0.846,
+            1.064
+          ],
+          "mean_error": -0.702,
+          "mean_error_interval": [
+            -0.863,
+            -0.538
+          ],
+          "mean_rating_given": 4.74,
+          "images_rated_above_people": 40
+        },
+        {
+          "mae": 1.292,
+          "mae_interval": [
+            1.146,
+            1.455
+          ],
+          "mean_error": -1.244,
+          "mean_error_interval": [
+            -1.426,
+            -1.067
+          ],
+          "mean_rating_given": 5.137,
+          "images_rated_above_people": 8
+        },
+        {
+          "mae": 1.558,
+          "mae_interval": [
+            1.312,
+            1.82
+          ],
+          "mean_error": -1.558,
+          "mean_error_interval": [
+            -1.82,
+            -1.311
+          ],
+          "mean_rating_given": 5.77,
+          "images_rated_above_people": 0
+        },
+        {
+          "mae": 2.982,
+          "mae_interval": [
+            2.573,
+            3.431
+          ],
+          "mean_error": -2.982,
+          "mean_error_interval": [
+            -3.431,
+            -2.573
+          ],
+          "mean_rating_given": 5.567,
+          "images_rated_above_people": 0
+        }
+      ],
+      "GPT-6.2 Sol": [
+        {
+          "mae": 2.028,
+          "mae_interval": [
+            1.818,
+            2.256
+          ],
+          "mean_error": 2.028,
+          "mean_error_interval": [
+            1.818,
+            2.256
+          ],
+          "mean_rating_given": 3.283,
+          "images_rated_above_people": 94
+        },
+        {
+          "mae": 1.399,
+          "mae_interval": [
+            1.131,
+            1.68
+          ],
+          "mean_error": 1.369,
+          "mean_error_interval": [
+            1.077,
+            1.665
+          ],
+          "mean_rating_given": 3.703,
+          "images_rated_above_people": 54
+        },
+        {
+          "mae": 0.845,
+          "mae_interval": [
+            0.714,
+            0.986
+          ],
+          "mean_error": 0.488,
+          "mean_error_interval": [
+            0.281,
+            0.694
+          ],
+          "mean_rating_given": 3.954,
+          "images_rated_above_people": 65
+        },
+        {
+          "mae": 0.881,
+          "mae_interval": [
+            0.787,
+            0.985
+          ],
+          "mean_error": -0.062,
+          "mean_error_interval": [
+            -0.232,
+            0.101
+          ],
+          "mean_rating_given": 4.356,
+          "images_rated_above_people": 66
+        },
+        {
+          "mae": 0.82,
+          "mae_interval": [
+            0.727,
+            0.924
+          ],
+          "mean_error": -0.525,
+          "mean_error_interval": [
+            -0.688,
+            -0.365
+          ],
+          "mean_rating_given": 4.916,
+          "images_rated_above_people": 51
+        },
+        {
+          "mae": 1.166,
+          "mae_interval": [
+            1.008,
+            1.338
+          ],
+          "mean_error": -1.107,
+          "mean_error_interval": [
+            -1.301,
+            -0.919
+          ],
+          "mean_rating_given": 5.273,
+          "images_rated_above_people": 8
+        },
+        {
+          "mae": 1.452,
+          "mae_interval": [
+            1.226,
+            1.698
+          ],
+          "mean_error": -1.452,
+          "mean_error_interval": [
+            -1.698,
+            -1.225
+          ],
+          "mean_rating_given": 5.876,
+          "images_rated_above_people": 0
+        },
+        {
+          "mae": 3.045,
+          "mae_interval": [
+            2.602,
+            3.521
+          ],
+          "mean_error": -3.045,
+          "mean_error_interval": [
+            -3.521,
+            -2.602
+          ],
+          "mean_rating_given": 5.505,
+          "images_rated_above_people": 0
+        }
+      ],
+      "Claude Opus 5.5": [
+        {
+          "mae": 1.85,
+          "mae_interval": [
+            1.647,
+            2.076
+          ],
+          "mean_error": 1.85,
+          "mean_error_interval": [
+            1.647,
+            2.076
+          ],
+          "mean_rating_given": 3.105,
+          "images_rated_above_people": 94
+        },
+        {
+          "mae": 1.299,
+          "mae_interval": [
+            1.031,
+            1.579
+          ],
+          "mean_error": 1.283,
+          "mean_error_interval": [
+            0.998,
+            1.57
+          ],
+          "mean_rating_given": 3.617,
+          "images_rated_above_people": 55
+        },
+        {
+          "mae": 0.88,
+          "mae_interval": [
+            0.755,
+            1.013
+          ],
+          "mean_error": 0.487,
+          "mean_error_interval": [
+            0.276,
+            0.692
+          ],
+          "mean_rating_given": 3.953,
+          "images_rated_above_people": 63
+        },
+        {
+          "mae": 0.902,
+          "mae_interval": [
+            0.806,
+            1.005
+          ],
+          "mean_error": -0.066,
+          "mean_error_interval": [
+            -0.241,
+            0.103
+          ],
+          "mean_rating_given": 4.351,
+          "images_rated_above_people": 65
+        },
+        {
+          "mae": 0.899,
+          "mae_interval": [
+            0.802,
+            1.005
+          ],
+          "mean_error": -0.532,
+          "mean_error_interval": [
+            -0.691,
+            -0.374
+          ],
+          "mean_rating_given": 4.91,
+          "images_rated_above_people": 45
+        },
+        {
+          "mae": 1.033,
+          "mae_interval": [
+            0.886,
+            1.204
+          ],
+          "mean_error": -0.977,
+          "mean_error_interval": [
+            -1.177,
+            -0.787
+          ],
+          "mean_rating_given": 5.404,
+          "images_rated_above_people": 17
+        },
+        {
+          "mae": 1.356,
+          "mae_interval": [
+            1.147,
+            1.593
+          ],
+          "mean_error": -1.343,
+          "mean_error_interval": [
+            -1.587,
+            -1.117
+          ],
+          "mean_rating_given": 5.985,
+          "images_rated_above_people": 1
+        },
+        {
+          "mae": 2.71,
+          "mae_interval": [
+            2.294,
+            3.209
+          ],
+          "mean_error": -2.71,
+          "mean_error_interval": [
+            -3.209,
+            -2.294
+          ],
+          "mean_rating_given": 5.839,
+          "images_rated_above_people": 0
+        }
+      ]
+    }
+  },
+  "combining": {
+    "what": "new rating = a + b1 x frontier rating + b2 x SigLIP 2 ridge rating, fitted on nine folds of scenes and applied to the tenth (same folds as the rescaling), against the cross-validated rescaling of the frontier run alone. Fitted on test ratings, so descriptive.",
+    "runs": {
+      "GPT-6.1 Terra (no reasoning)": {
+        "frontier_run_alone_rescaled": {
+          "rmse": {
+            "value": 1.513,
+            "interval": [
+              1.441,
+              1.589
+            ]
+          },
+          "mae": {
+            "value": 1.226,
+            "interval": [
+              1.163,
+              1.295
+            ]
+          },
+          "pearson_r": {
+            "value": 0.599,
+            "interval": [
+              0.549,
+              0.641
+            ]
+          }
+        },
+        "with_siglip2": {
+          "rmse": {
+            "value": 1.467,
+            "interval": [
+              1.399,
+              1.542
+            ]
+          },
+          "mae": {
+            "value": 1.185,
+            "interval": [
+              1.124,
+              1.254
+            ]
+          },
+          "pearson_r": {
+            "value": 0.63,
+            "interval": [
+              0.583,
+              0.667
+            ]
+          }
+        },
+        "change_with_siglip2_minus_alone": {
+          "rmse": {
+            "value": -0.045,
+            "interval": [
+              -0.076,
+              -0.019
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0004,
+            "normal_approximation_p": 0.00174
+          },
+          "mae": {
+            "value": -0.041,
+            "interval": [
+              -0.071,
+              -0.013
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.001,
+            "normal_approximation_p": 0.00611
+          },
+          "pearson_r": {
+            "value": 0.031,
+            "interval": [
+              0.013,
+              0.052
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0004,
+            "normal_approximation_p": 0.00216
+          }
+        },
+        "change_with_siglip2_minus_siglip2_alone_rescaled": {
+          "rmse": {
+            "value": -0.141,
+            "interval": [
+              -0.192,
+              -0.093
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.71e-08
+          },
+          "pearson_r": {
+            "value": 0.106,
+            "interval": [
+              0.071,
+              0.144
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.08e-08
+          }
+        },
+        "weights_fitted_on_all_test_images": {
+          "intercept_a": {
+            "value": -0.361,
+            "interval": [
+              -1.107,
+              0.347
+            ]
+          },
+          "frontier_b1": {
+            "value": 0.438,
+            "interval": [
+              0.363,
+              0.511
+            ]
+          },
+          "siglip2_b2": {
+            "value": 0.67,
+            "interval": [
+              0.478,
+              0.866
+            ]
+          },
+          "siglip2_b2_bootstrap_p": 0.0002,
+          "rmse_in_sample": 1.463,
+          "r_in_sample": 0.633
+        },
+        "correlation_between_the_two_sets_of_ratings": 0.618
+      },
+      "GPT-6.1 Terra (medium reasoning)": {
+        "frontier_run_alone_rescaled": {
+          "rmse": {
+            "value": 1.545,
+            "interval": [
+              1.474,
+              1.622
+            ]
+          },
+          "mae": {
+            "value": 1.259,
+            "interval": [
+              1.196,
+              1.328
+            ]
+          },
+          "pearson_r": {
+            "value": 0.576,
+            "interval": [
+              0.523,
+              0.618
+            ]
+          }
+        },
+        "with_siglip2": {
+          "rmse": {
+            "value": 1.489,
+            "interval": [
+              1.419,
+              1.564
+            ]
+          },
+          "mae": {
+            "value": 1.212,
+            "interval": [
+              1.149,
+              1.28
+            ]
+          },
+          "pearson_r": {
+            "value": 0.616,
+            "interval": [
+              0.568,
+              0.654
+            ]
+          }
+        },
+        "change_with_siglip2_minus_alone": {
+          "rmse": {
+            "value": -0.056,
+            "interval": [
+              -0.088,
+              -0.028
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 0.000342
+          },
+          "mae": {
+            "value": -0.047,
+            "interval": [
+              -0.082,
+              -0.018
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0008,
+            "normal_approximation_p": 0.00409
+          },
+          "pearson_r": {
+            "value": 0.04,
+            "interval": [
+              0.02,
+              0.064
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 0.000459
+          }
+        },
+        "change_with_siglip2_minus_siglip2_alone_rescaled": {
+          "rmse": {
+            "value": -0.12,
+            "interval": [
+              -0.167,
+              -0.076
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 2.7e-07
+          },
+          "pearson_r": {
+            "value": 0.091,
+            "interval": [
+              0.059,
+              0.129
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 3.22e-07
+          }
+        },
+        "weights_fitted_on_all_test_images": {
+          "intercept_a": {
+            "value": -0.59,
+            "interval": [
+              -1.32,
+              0.106
+            ]
+          },
+          "frontier_b1": {
+            "value": 0.434,
+            "interval": [
+              0.353,
+              0.514
+            ]
+          },
+          "siglip2_b2": {
+            "value": 0.741,
+            "interval": [
+              0.555,
+              0.931
+            ]
+          },
+          "siglip2_b2_bootstrap_p": 0.0002,
+          "rmse_in_sample": 1.484,
+          "r_in_sample": 0.619
+        },
+        "correlation_between_the_two_sets_of_ratings": 0.609
+      },
+      "GPT-6.2 Sol": {
+        "frontier_run_alone_rescaled": {
+          "rmse": {
+            "value": 1.462,
+            "interval": [
+              1.392,
+              1.537
+            ]
+          },
+          "mae": {
+            "value": 1.177,
+            "interval": [
+              1.115,
+              1.243
+            ]
+          },
+          "pearson_r": {
+            "value": 0.634,
+            "interval": [
+              0.585,
+              0.674
+            ]
+          }
+        },
+        "with_siglip2": {
+          "rmse": {
+            "value": 1.438,
+            "interval": [
+              1.369,
+              1.514
+            ]
+          },
+          "mae": {
+            "value": 1.156,
+            "interval": [
+              1.094,
+              1.223
+            ]
+          },
+          "pearson_r": {
+            "value": 0.649,
+            "interval": [
+              0.601,
+              0.686
+            ]
+          }
+        },
+        "change_with_siglip2_minus_alone": {
+          "rmse": {
+            "value": -0.023,
+            "interval": [
+              -0.045,
+              -0.006
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.004,
+            "normal_approximation_p": 0.0232
+          },
+          "mae": {
+            "value": -0.021,
+            "interval": [
+              -0.043,
+              -0.002
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.0192,
+            "normal_approximation_p": 0.0501
+          },
+          "pearson_r": {
+            "value": 0.015,
+            "interval": [
+              0.004,
+              0.029
+            ],
+            "interval_excludes_zero": true,
+            "borderline": true,
+            "bootstrap_p": 0.004,
+            "normal_approximation_p": 0.0262
+          }
+        },
+        "change_with_siglip2_minus_siglip2_alone_rescaled": {
+          "rmse": {
+            "value": -0.17,
+            "interval": [
+              -0.227,
+              -0.117
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 1.24e-09
+          },
+          "pearson_r": {
+            "value": 0.124,
+            "interval": [
+              0.087,
+              0.165
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 6.73e-10
+          }
+        },
+        "weights_fitted_on_all_test_images": {
+          "intercept_a": {
+            "value": -0.093,
+            "interval": [
+              -0.832,
+              0.619
+            ]
+          },
+          "frontier_b1": {
+            "value": 0.547,
+            "interval": [
+              0.463,
+              0.629
+            ]
+          },
+          "siglip2_b2": {
+            "value": 0.503,
+            "interval": [
+              0.307,
+              0.705
+            ]
+          },
+          "siglip2_b2_bootstrap_p": 0.0002,
+          "rmse_in_sample": 1.434,
+          "r_in_sample": 0.651
+        },
+        "correlation_between_the_two_sets_of_ratings": 0.663
+      },
+      "Claude Opus 5.5": {
+        "frontier_run_alone_rescaled": {
+          "rmse": {
+            "value": 1.402,
+            "interval": [
+              1.335,
+              1.473
+            ]
+          },
+          "mae": {
+            "value": 1.137,
+            "interval": [
+              1.077,
+              1.201
+            ]
+          },
+          "pearson_r": {
+            "value": 0.671,
+            "interval": [
+              0.625,
+              0.708
+            ]
+          }
+        },
+        "with_siglip2": {
+          "rmse": {
+            "value": 1.391,
+            "interval": [
+              1.326,
+              1.464
+            ]
+          },
+          "mae": {
+            "value": 1.125,
+            "interval": [
+              1.065,
+              1.191
+            ]
+          },
+          "pearson_r": {
+            "value": 0.676,
+            "interval": [
+              0.631,
+              0.713
+            ]
+          }
+        },
+        "change_with_siglip2_minus_alone": {
+          "rmse": {
+            "value": -0.01,
+            "interval": [
+              -0.025,
+              0.002
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.162,
+            "normal_approximation_p": 0.162
+          },
+          "mae": {
+            "value": -0.012,
+            "interval": [
+              -0.029,
+              0.001
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.1002,
+            "normal_approximation_p": 0.14
+          },
+          "pearson_r": {
+            "value": 0.006,
+            "interval": [
+              -0.001,
+              0.015
+            ],
+            "interval_excludes_zero": false,
+            "borderline": true,
+            "bootstrap_p": 0.1582,
+            "normal_approximation_p": 0.167
+          }
+        },
+        "change_with_siglip2_minus_siglip2_alone_rescaled": {
+          "rmse": {
+            "value": -0.217,
+            "interval": [
+              -0.277,
+              -0.16
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 4.46e-13
+          },
+          "pearson_r": {
+            "value": 0.152,
+            "interval": [
+              0.115,
+              0.193
+            ],
+            "interval_excludes_zero": true,
+            "borderline": false,
+            "bootstrap_p": 0.0002,
+            "normal_approximation_p": 7.3e-14
+          }
+        },
+        "weights_fitted_on_all_test_images": {
+          "intercept_a": {
+            "value": 0.289,
+            "interval": [
+              -0.393,
+              0.978
+            ]
+          },
+          "frontier_b1": {
+            "value": 0.58,
+            "interval": [
+              0.506,
+              0.654
+            ]
+          },
+          "siglip2_b2": {
+            "value": 0.347,
+            "interval": [
+              0.157,
+              0.532
+            ]
+          },
+          "siglip2_b2_bootstrap_p": 0.0004,
+          "rmse_in_sample": 1.387,
+          "r_in_sample": 0.679
+        },
+        "correlation_between_the_two_sets_of_ratings": 0.68
+      }
+    }
+  },
+  "reproducing_score_claude_py": {
+    "what": "score_claude.py fits its line on the 240 validation images that Claude rated in its practice round and applies it to the test ratings; it never uses a test rating. Intervals resample test scenes with the line or weights held fixed.",
+    "Claude, rescaled": {
+      "rmse": {
+        "value": 1.412,
+        "interval": [
+          1.344,
+          1.481
+        ]
+      },
+      "mae": 1.14,
+      "pearson_r": 0.672,
+      "score_claude_py_reported": {
+        "RMSE": 1.412,
+        "MAE": 1.14,
+        "r": 0.672
+      }
+    },
+    "Claude + SigLIP 2": {
+      "rmse": {
+        "value": 1.402,
+        "interval": [
+          1.335,
+          1.471
+        ]
+      },
+      "mae": 1.131,
+      "pearson_r": 0.679,
+      "weights": {
+        "intercept_a": 1.149,
+        "claude_b1": 0.538,
+        "siglip2_b2": 0.231
+      },
+      "score_claude_py_reported": {
+        "RMSE": 1.402,
+        "MAE": 1.131,
+        "r": 0.679
+      }
+    },
+    "change_with_siglip2_minus_alone": {
+      "rmse": {
+        "value": -0.01,
+        "interval": [
+          -0.019,
+          -0.001
+        ],
+        "interval_excludes_zero": true,
+        "borderline": true,
+        "bootstrap_p": 0.0246,
+        "normal_approximation_p": 0.0251
+      },
+      "pearson_r": {
+        "value": 0.006,
+        "interval": [
+          0.001,
+          0.012
+        ],
+        "interval_excludes_zero": true,
+        "borderline": true,
+        "bootstrap_p": 0.0268,
+        "normal_approximation_p": 0.0275
+      }
+    },
+    "claude_rescaled_three_ways_rmse": {
+      "line fitted on 240 validation images (score_claude.py)": 1.412,
+      "line fitted on all 706 test images (in-sample)": 1.399,
+      "line fitted on nine folds of test scenes (cross-validated)": 1.402
+    }
+  },
+  "claude_practice_round_mse_parts": {
+    "what": "the split of step 1 on the 240 validation images of Claude's practice round; intervals from 10,000 resamples of the 240 images (seed 242, as in paper_numbers.py)",
+    "people": {
+      "images": 240,
+      "mean": 4.675,
+      "sd_population": 1.853
+    },
+    "ways": {
+      "Claude Fable 5.2, no examples": {
+        "mse": {
+          "value": 3.419,
+          "interval": [
+            2.836,
+            4.046
+          ]
+        },
+        "rmse": {
+          "value": 1.849,
+          "interval": [
+            1.684,
+            2.012
+          ]
+        },
+        "mean_of_ratings": 3.914,
+        "sd_of_ratings_population": 1.796,
+        "pearson_r": 0.574,
+        "bias2": {
+          "value": 0.579,
+          "interval": [
+            0.301,
+            0.95
+          ],
+          "share_of_mse": {
+            "value": 0.169,
+            "interval": [
+              0.092,
+              0.263
+            ]
+          }
+        },
+        "scale": {
+          "value": 0.003,
+          "interval": [
+            0.0,
+            0.036
+          ],
+          "share_of_mse": {
+            "value": 0.001,
+            "interval": [
+              0.0,
+              0.011
+            ]
+          }
+        },
+        "ranking": {
+          "value": 2.837,
+          "interval": [
+            2.299,
+            3.381
+          ],
+          "share_of_mse": {
+            "value": 0.83,
+            "interval": [
+              0.735,
+              0.905
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.303,
+          "interval": [
+            1.915,
+            2.666
+          ],
+          "share_of_mse": {
+            "value": 0.673,
+            "interval": [
+              0.58,
+              0.755
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.538,
+          "interval": [
+            0.294,
+            0.865
+          ],
+          "share_of_mse": {
+            "value": 0.157,
+            "interval": [
+              0.095,
+              0.229
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 1.063,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 2.927,
+          "interval": [
+            2.342,
+            3.534
+          ]
+        }
+      },
+      "Claude Opus 5.5, no examples": {
+        "mse": {
+          "value": 3.366,
+          "interval": [
+            2.831,
+            3.921
+          ]
+        },
+        "rmse": {
+          "value": 1.835,
+          "interval": [
+            1.683,
+            1.98
+          ]
+        },
+        "mean_of_ratings": 3.728,
+        "sd_of_ratings_population": 1.708,
+        "pearson_r": 0.613,
+        "bias2": {
+          "value": 0.896,
+          "interval": [
+            0.561,
+            1.313
+          ],
+          "share_of_mse": {
+            "value": 0.266,
+            "interval": [
+              0.176,
+              0.369
+            ]
+          }
+        },
+        "scale": {
+          "value": 0.021,
+          "interval": [
+            0.0,
+            0.079
+          ],
+          "share_of_mse": {
+            "value": 0.006,
+            "interval": [
+              0.0,
+              0.024
+            ]
+          }
+        },
+        "ranking": {
+          "value": 2.449,
+          "interval": [
+            1.977,
+            2.929
+          ],
+          "share_of_mse": {
+            "value": 0.728,
+            "interval": [
+              0.625,
+              0.818
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.143,
+          "interval": [
+            1.773,
+            2.493
+          ],
+          "share_of_mse": {
+            "value": 0.637,
+            "interval": [
+              0.542,
+              0.719
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.327,
+          "interval": [
+            0.147,
+            0.572
+          ],
+          "share_of_mse": {
+            "value": 0.097,
+            "interval": [
+              0.047,
+              0.159
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 1.136,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 2.657,
+          "interval": [
+            2.122,
+            3.209
+          ]
+        }
+      },
+      "Claude Fable 5.2, 24 examples": {
+        "mse": {
+          "value": 2.755,
+          "interval": [
+            2.208,
+            3.365
+          ]
+        },
+        "rmse": {
+          "value": 1.66,
+          "interval": [
+            1.486,
+            1.834
+          ]
+        },
+        "mean_of_ratings": 4.702,
+        "sd_of_ratings_population": 1.943,
+        "pearson_r": 0.619,
+        "bias2": {
+          "value": 0.001,
+          "interval": [
+            0.0,
+            0.063
+          ],
+          "share_of_mse": {
+            "value": 0.0,
+            "interval": [
+              0.0,
+              0.023
+            ]
+          }
+        },
+        "scale": {
+          "value": 0.008,
+          "interval": [
+            0.0,
+            0.053
+          ],
+          "share_of_mse": {
+            "value": 0.003,
+            "interval": [
+              0.0,
+              0.019
+            ]
+          }
+        },
+        "ranking": {
+          "value": 2.746,
+          "interval": [
+            2.181,
+            3.338
+          ],
+          "share_of_mse": {
+            "value": 0.997,
+            "interval": [
+              0.97,
+              1.0
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.119,
+          "interval": [
+            1.723,
+            2.5
+          ],
+          "share_of_mse": {
+            "value": 0.769,
+            "interval": [
+              0.685,
+              0.839
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.635,
+          "interval": [
+            0.374,
+            0.974
+          ],
+          "share_of_mse": {
+            "value": 0.23,
+            "interval": [
+              0.156,
+              0.311
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 1.146,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 2.619,
+          "interval": [
+            2.056,
+            3.217
+          ]
+        }
+      },
+      "Claude Opus 5.5, 24 examples": {
+        "mse": {
+          "value": 2.662,
+          "interval": [
+            2.169,
+            3.186
+          ]
+        },
+        "rmse": {
+          "value": 1.632,
+          "interval": [
+            1.473,
+            1.785
+          ]
+        },
+        "mean_of_ratings": 4.551,
+        "sd_of_ratings_population": 1.926,
+        "pearson_r": 0.63,
+        "bias2": {
+          "value": 0.015,
+          "interval": [
+            0.0,
+            0.108
+          ],
+          "share_of_mse": {
+            "value": 0.006,
+            "interval": [
+              0.0,
+              0.041
+            ]
+          }
+        },
+        "scale": {
+          "value": 0.005,
+          "interval": [
+            0.0,
+            0.046
+          ],
+          "share_of_mse": {
+            "value": 0.002,
+            "interval": [
+              0.0,
+              0.018
+            ]
+          }
+        },
+        "ranking": {
+          "value": 2.641,
+          "interval": [
+            2.136,
+            3.153
+          ],
+          "share_of_mse": {
+            "value": 0.992,
+            "interval": [
+              0.952,
+              1.0
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.071,
+          "interval": [
+            1.707,
+            2.415
+          ],
+          "share_of_mse": {
+            "value": 0.778,
+            "interval": [
+              0.691,
+              0.851
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.576,
+          "interval": [
+            0.329,
+            0.885
+          ],
+          "share_of_mse": {
+            "value": 0.216,
+            "interval": [
+              0.14,
+              0.297
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 1.167,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 2.541,
+          "interval": [
+            2.032,
+            3.074
+          ]
+        }
+      },
+      "SigLIP 2 + ridge": {
+        "mse": {
+          "value": 2.571,
+          "interval": [
+            2.187,
+            2.959
+          ]
+        },
+        "rmse": {
+          "value": 1.603,
+          "interval": [
+            1.479,
+            1.72
+          ]
+        },
+        "mean_of_ratings": 4.655,
+        "sd_of_ratings_population": 0.755,
+        "pearson_r": 0.512,
+        "bias2": {
+          "value": 0.0,
+          "interval": [
+            0.0,
+            0.056
+          ],
+          "share_of_mse": {
+            "value": 0.0,
+            "interval": [
+              0.0,
+              0.022
+            ]
+          }
+        },
+        "scale": {
+          "value": 1.206,
+          "interval": [
+            0.915,
+            1.502
+          ],
+          "share_of_mse": {
+            "value": 0.469,
+            "interval": [
+              0.392,
+              0.542
+            ]
+          }
+        },
+        "ranking": {
+          "value": 1.364,
+          "interval": [
+            1.115,
+            1.612
+          ],
+          "share_of_mse": {
+            "value": 0.531,
+            "interval": [
+              0.454,
+              0.604
+            ]
+          }
+        },
+        "not_removable_by_a_straight_line": {
+          "value": 2.532,
+          "interval": [
+            2.121,
+            2.915
+          ],
+          "share_of_mse": {
+            "value": 0.985,
+            "interval": [
+              0.935,
+              0.999
+            ]
+          }
+        },
+        "wrong_spread_for_this_r": {
+          "value": 0.038,
+          "interval": [
+            0.001,
+            0.15
+          ],
+          "share_of_mse": {
+            "value": 0.015,
+            "interval": [
+              0.0,
+              0.058
+            ]
+          }
+        },
+        "spread_that_would_minimize_error_r_times_sd_people": 0.949,
+        "mse_if_the_run_had_peoples_mean_and_spread": {
+          "value": 3.349,
+          "interval": [
+            2.701,
+            4.018
+          ]
+        }
+      }
+    },
+    "opus_24_examples_minus_no_examples": {
+      "mse": {
+        "value": -0.704,
+        "interval": [
+          -1.08,
+          -0.329
+        ],
+        "interval_excludes_zero": true,
+        "borderline": false,
+        "bootstrap_p": 0.0002,
+        "normal_approximation_p": 0.000227
+      },
+      "pearson_r": {
+        "value": 0.017,
+        "interval": [
+          -0.008,
+          0.043
+        ],
+        "interval_excludes_zero": false,
+        "borderline": false,
+        "bootstrap_p": 0.183,
+        "normal_approximation_p": 0.187
+      },
+      "bias2": {
+        "value": -0.881,
+        "interval": [
+          -1.214,
+          -0.555
+        ],
+        "interval_excludes_zero": true,
+        "borderline": false,
+        "bootstrap_p": 0.0002,
+        "normal_approximation_p": 1.59e-07
+      },
+      "scale": {
+        "value": -0.016,
+        "interval": [
+          -0.074,
+          0.045
+        ],
+        "interval_excludes_zero": false,
+        "borderline": false,
+        "bootstrap_p": 0.6161,
+        "normal_approximation_p": 0.61
+      },
+      "ranking": {
+        "value": 0.192,
+        "interval": [
+          0.005,
+          0.382
+        ],
+        "interval_excludes_zero": true,
+        "borderline": false,
+        "bootstrap_p": 0.0458,
+        "normal_approximation_p": 0.0467
+      },
+      "not_removable_by_a_straight_line": {
+        "value": -0.072,
+        "interval": [
+          -0.177,
+          0.034
+        ],
+        "interval_excludes_zero": false,
+        "borderline": false,
+        "bootstrap_p": 0.183,
+        "normal_approximation_p": 0.178
+      },
+      "wrong_spread_for_this_r": {
+        "value": 0.249,
+        "interval": [
+          0.137,
+          0.374
+        ],
+        "interval_excludes_zero": true,
+        "borderline": false,
+        "bootstrap_p": 0.0002,
+        "normal_approximation_p": 3.81e-05
+      }
+    }
+  },
+  "dans_api_runs_from_his_reported_numbers": {
+    "what": "worked out from the RMSE, r, mean error and SD that Dan reported for his API runs, which are rounded to three decimals; in-sample, no intervals. rerun_on_this_machine is the run of the same model and setting used everywhere else in this file.",
+    "runs": {
+      "GPT-6.1 Terra (no reasoning)": {
+        "rmse_reported": 1.756,
+        "pearson_r_reported": 0.601,
+        "mean_error_reported": -0.435,
+        "sd_of_ratings_reported": null,
+        "mse": 3.084,
+        "rmse_after_best_straight_line": 1.51,
+        "bias2": 0.189,
+        "bias2_share_of_mse": 0.061,
+        "rerun_on_this_machine": {
+          "rmse": 1.756,
+          "pearson_r": 0.601,
+          "mean_error": -0.435,
+          "bias2": 0.189,
+          "rmse_after_best_straight_line": 1.51,
+          "rmse_gap_rerun_minus_dans": 0.0,
+          "gap_after_best_straight_line_rerun_minus_dans": 0.0
+        }
+      },
+      "GPT-6.1 Terra (medium reasoning)": {
+        "rmse_reported": 1.797,
+        "pearson_r_reported": 0.578,
+        "mean_error_reported": -0.618,
+        "sd_of_ratings_reported": null,
+        "mse": 3.229,
+        "rmse_after_best_straight_line": 1.542,
+        "bias2": 0.382,
+        "bias2_share_of_mse": 0.118,
+        "rerun_on_this_machine": {
+          "rmse": 1.797,
+          "pearson_r": 0.578,
+          "mean_error": -0.618,
+          "bias2": 0.382,
+          "rmse_after_best_straight_line": 1.542,
+          "rmse_gap_rerun_minus_dans": 0.0,
+          "gap_after_best_straight_line_rerun_minus_dans": 0.0
+        }
+      },
+      "GPT-6.2 Sol": {
+        "rmse_reported": 1.597,
+        "pearson_r_reported": 0.635,
+        "mean_error_reported": -0.332,
+        "sd_of_ratings_reported": 1.76,
+        "mse": 2.55,
+        "rmse_after_best_straight_line": 1.46,
+        "bias2": 0.11,
+        "bias2_share_of_mse": 0.043,
+        "scale": 0.017,
+        "ranking": 2.427,
+        "sum_of_the_three_parts": 2.554,
+        "rerun_on_this_machine": {
+          "rmse": 1.597,
+          "pearson_r": 0.635,
+          "mean_error": -0.332,
+          "bias2": 0.11,
+          "rmse_after_best_straight_line": 1.459,
+          "rmse_gap_rerun_minus_dans": 0.0,
+          "gap_after_best_straight_line_rerun_minus_dans": -0.0
+        }
+      },
+      "GPT-6.2 Sol (high reasoning)": {
+        "rmse_reported": 1.592,
+        "pearson_r_reported": 0.639,
+        "mean_error_reported": null,
+        "sd_of_ratings_reported": null,
+        "mse": 2.534,
+        "rmse_after_best_straight_line": 1.453
+      }
+    }
+  },
+  "checks": {
+    "claude_file_is_in_test_row_order_with_the_same_filenames_and_labels": true,
+    "scenes_match_the_ones_in_score_claude_py": true,
+    "scenes": 405,
+    "scenes_with_two_images": 301,
+    "weighted_formulas_vs_scoring_the_drawn_images_largest_gap": 7.771561172376096e-15,
+    "largest_gap_to_paper_numbers_json_values_and_intervals": 0.0,
+    "mse_minus_sum_of_three_parts_largest_gap_test_set_and_all_resamples": 2.0872192862952943e-14,
+    "mse_minus_sum_of_second_split_largest_gap": 8.881784197001252e-15,
+    "images_per_fold": [
+      74,
+      70,
+      75,
+      70,
+      74,
+      66,
+      72,
+      68,
+      73,
+      64
+    ],
+    "scenes_per_fold": [
+      41,
+      41,
+      41,
+      41,
+      41,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "fast_cross_validation_vs_one_resample_at_a_time_largest_gap_in_rmse": 6.661338147750939e-16,
+    "in_sample_rescaled_rmse_minus_sd_people_sqrt_1_minus_r2_largest_gap_test_set_and_all_resamples": 1.2212453270876722e-14,
+    "CLIP + ridge: refitted readout vs its saved test ratings, largest gap": 2.3730468790006398e-07,
+    "SigLIP 2 + ridge: refitted readout vs its saved test ratings, largest gap": 2.3797607440201318e-07,
+    "score_claude_py_numbers_reproduced": true
+  }
+}

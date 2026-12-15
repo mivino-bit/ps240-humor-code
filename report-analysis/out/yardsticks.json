@@ -1,0 +1,717 @@
+{
+  "how_intervals_were_made": "10000 resamples of scenes (pairs for pair statistics), 95% percentile",
+  "training_means": {
+    "edited copies": 3.493,
+    "unedited images": 5.484,
+    "funny": 5.743,
+    "not funny": 3.602,
+    "all": 4.673
+  },
+  "variance_of_peoples_test_ratings_explained_by": {
+    "edited or not": 0.315,
+    "funny label": 0.335
+  },
+  "one_fact_predictors": {
+    "Edited copy or not (one fact)": {
+      "mae": {
+        "value": 1.283,
+        "interval": [
+          1.218,
+          1.349
+        ]
+      },
+      "rmse": {
+        "value": 1.566,
+        "interval": [
+          1.496,
+          1.638
+        ]
+      },
+      "pearson_r": {
+        "value": 0.562,
+        "interval": [
+          0.515,
+          0.608
+        ]
+      },
+      "spearman_rho": 0.562,
+      "r2_vs_test_mean": 0.313,
+      "sd": 0.99
+    },
+    "Funny label only (one fact)": {
+      "mae": {
+        "value": 1.26,
+        "interval": [
+          1.195,
+          1.326
+        ]
+      },
+      "rmse": {
+        "value": 1.551,
+        "interval": [
+          1.48,
+          1.623
+        ]
+      },
+      "pearson_r": {
+        "value": 0.579,
+        "interval": [
+          0.534,
+          0.622
+        ]
+      },
+      "spearman_rho": 0.586,
+      "r2_vs_test_mean": 0.326,
+      "sd": 1.07
+    }
+  },
+  "peoples_comparison_score": {
+    "anchors": [
+      "M319.jpg",
+      "M37.jpg",
+      "O1058.jpg",
+      "M637.jpg",
+      "O1709.jpg",
+      "O1360.jpg",
+      "O1748.jpg",
+      "O8.jpg"
+    ],
+    "values_filled_per_image": {
+      "min": 8,
+      "median": 8.0,
+      "max": 8,
+      "images_with_fewer_than_6": 0
+    },
+    "r_with_mean_rating_all": {
+      "value": 0.621,
+      "interval": [
+        0.576,
+        0.664
+      ]
+    },
+    "r_with_mean_rating_funny": {
+      "value": 0.341,
+      "interval": [
+        0.251,
+        0.43
+      ]
+    },
+    "r_with_mean_rating_not_funny": {
+      "value": 0.387,
+      "interval": [
+        0.295,
+        0.473
+      ]
+    },
+    "r_with_mean_rating_unedited": {
+      "value": 0.409,
+      "interval": [
+        0.319,
+        0.494
+      ]
+    },
+    "r_with_mean_rating_edited": {
+      "value": 0.395,
+      "interval": [
+        0.301,
+        0.484
+      ]
+    },
+    "spearman_with_mean_rating_all": {
+      "value": 0.63,
+      "interval": [
+        0.583,
+        0.675
+      ]
+    },
+    "auc_for_funny_label_all": {
+      "value": 0.916,
+      "interval": [
+        0.897,
+        0.935
+      ]
+    },
+    "auc_for_funny_label_unedited": {
+      "value": 0.874,
+      "interval": [
+        0.824,
+        0.918
+      ]
+    },
+    "pair_drops_vs_rating_drops_spearman": {
+      "value": 0.365,
+      "interval": [
+        0.265,
+        0.456
+      ]
+    },
+    "pair_original_higher_share": 0.93
+  },
+  "runs": {
+    "CLIP + ridge": {
+      "r_unedited_images": {
+        "value": 0.276,
+        "interval": [
+          0.189,
+          0.362
+        ]
+      },
+      "r_edited_copies": {
+        "value": 0.425,
+        "interval": [
+          0.335,
+          0.508
+        ]
+      },
+      "r_with_edited_or_not_held_fixed": {
+        "value": 0.35,
+        "interval": [
+          0.286,
+          0.415
+        ]
+      },
+      "r_with_comparison_score_all": {
+        "value": 0.593,
+        "interval": [
+          0.55,
+          0.635
+        ]
+      },
+      "r_with_comparison_score_funny": {
+        "value": 0.44,
+        "interval": [
+          0.356,
+          0.519
+        ]
+      },
+      "minus_edited_or_not_yardstick": {
+        "rmse": {
+          "value": 0.093,
+          "interval": [
+            0.032,
+            0.155
+          ]
+        },
+        "mae": {
+          "value": 0.072,
+          "interval": [
+            0.011,
+            0.133
+          ]
+        },
+        "pearson_r": {
+          "value": -0.054,
+          "interval": [
+            -0.115,
+            0.006
+          ]
+        }
+      },
+      "minus_funny_label_yardstick": {
+        "rmse": {
+          "value": 0.108,
+          "interval": [
+            0.045,
+            0.171
+          ]
+        },
+        "mae": {
+          "value": 0.094,
+          "interval": [
+            0.031,
+            0.159
+          ]
+        },
+        "pearson_r": {
+          "value": -0.071,
+          "interval": [
+            -0.132,
+            -0.012
+          ]
+        }
+      },
+      "mean_drop_in_own_sds": 0.92,
+      "r_with_edited_or_not": 0.44,
+      "mean_rating_images_rated_below_2": 3.99
+    },
+    "SigLIP 2 + ridge": {
+      "r_unedited_images": {
+        "value": 0.242,
+        "interval": [
+          0.149,
+          0.333
+        ]
+      },
+      "r_edited_copies": {
+        "value": 0.432,
+        "interval": [
+          0.341,
+          0.513
+        ]
+      },
+      "r_with_edited_or_not_held_fixed": {
+        "value": 0.337,
+        "interval": [
+          0.27,
+          0.4
+        ]
+      },
+      "r_with_comparison_score_all": {
+        "value": 0.597,
+        "interval": [
+          0.556,
+          0.638
+        ]
+      },
+      "r_with_comparison_score_funny": {
+        "value": 0.382,
+        "interval": [
+          0.292,
+          0.468
+        ]
+      },
+      "minus_edited_or_not_yardstick": {
+        "rmse": {
+          "value": 0.067,
+          "interval": [
+            0.008,
+            0.127
+          ]
+        },
+        "mae": {
+          "value": 0.048,
+          "interval": [
+            -0.008,
+            0.105
+          ]
+        },
+        "pearson_r": {
+          "value": -0.034,
+          "interval": [
+            -0.092,
+            0.022
+          ]
+        }
+      },
+      "minus_funny_label_yardstick": {
+        "rmse": {
+          "value": 0.082,
+          "interval": [
+            0.017,
+            0.146
+          ]
+        },
+        "mae": {
+          "value": 0.071,
+          "interval": [
+            0.009,
+            0.132
+          ]
+        },
+        "pearson_r": {
+          "value": -0.051,
+          "interval": [
+            -0.109,
+            0.006
+          ]
+        }
+      },
+      "mean_drop_in_own_sds": 1.05,
+      "r_with_edited_or_not": 0.514,
+      "mean_rating_images_rated_below_2": 3.9
+    },
+    "GPT-6.1 Terra (no reasoning)": {
+      "r_unedited_images": {
+        "value": 0.432,
+        "interval": [
+          0.346,
+          0.511
+        ]
+      },
+      "r_edited_copies": {
+        "value": 0.378,
+        "interval": [
+          0.277,
+          0.473
+        ]
+      },
+      "r_with_edited_or_not_held_fixed": {
+        "value": 0.403,
+        "interval": [
+          0.338,
+          0.465
+        ]
+      },
+      "r_with_comparison_score_all": {
+        "value": 0.724,
+        "interval": [
+          0.689,
+          0.756
+        ]
+      },
+      "r_with_comparison_score_funny": {
+        "value": 0.567,
+        "interval": [
+          0.491,
+          0.634
+        ]
+      },
+      "minus_edited_or_not_yardstick": {
+        "rmse": {
+          "value": 0.19,
+          "interval": [
+            0.087,
+            0.296
+          ]
+        },
+        "mae": {
+          "value": 0.096,
+          "interval": [
+            -0.003,
+            0.197
+          ]
+        },
+        "pearson_r": {
+          "value": 0.039,
+          "interval": [
+            -0.013,
+            0.091
+          ]
+        }
+      },
+      "minus_funny_label_yardstick": {
+        "rmse": {
+          "value": 0.205,
+          "interval": [
+            0.101,
+            0.31
+          ]
+        },
+        "mae": {
+          "value": 0.118,
+          "interval": [
+            0.02,
+            0.219
+          ]
+        },
+        "pearson_r": {
+          "value": 0.022,
+          "interval": [
+            -0.028,
+            0.072
+          ]
+        }
+      },
+      "mean_drop_in_own_sds": 1.31,
+      "r_with_edited_or_not": 0.59,
+      "mean_rating_images_rated_below_2": 2.32
+    },
+    "GPT-6.1 Terra (medium reasoning)": {
+      "r_unedited_images": {
+        "value": 0.429,
+        "interval": [
+          0.347,
+          0.505
+        ]
+      },
+      "r_edited_copies": {
+        "value": 0.346,
+        "interval": [
+          0.239,
+          0.444
+        ]
+      },
+      "r_with_edited_or_not_held_fixed": {
+        "value": 0.386,
+        "interval": [
+          0.321,
+          0.446
+        ]
+      },
+      "r_with_comparison_score_all": {
+        "value": 0.72,
+        "interval": [
+          0.686,
+          0.752
+        ]
+      },
+      "r_with_comparison_score_funny": {
+        "value": 0.572,
+        "interval": [
+          0.497,
+          0.638
+        ]
+      },
+      "minus_edited_or_not_yardstick": {
+        "rmse": {
+          "value": 0.231,
+          "interval": [
+            0.131,
+            0.336
+          ]
+        },
+        "mae": {
+          "value": 0.151,
+          "interval": [
+            0.057,
+            0.249
+          ]
+        },
+        "pearson_r": {
+          "value": 0.016,
+          "interval": [
+            -0.039,
+            0.07
+          ]
+        }
+      },
+      "minus_funny_label_yardstick": {
+        "rmse": {
+          "value": 0.246,
+          "interval": [
+            0.145,
+            0.35
+          ]
+        },
+        "mae": {
+          "value": 0.174,
+          "interval": [
+            0.078,
+            0.274
+          ]
+        },
+        "pearson_r": {
+          "value": -0.001,
+          "interval": [
+            -0.054,
+            0.051
+          ]
+        }
+      },
+      "mean_drop_in_own_sds": 1.25,
+      "r_with_edited_or_not": 0.555,
+      "mean_rating_images_rated_below_2": 2.3
+    },
+    "GPT-6.2 Sol": {
+      "r_unedited_images": {
+        "value": 0.407,
+        "interval": [
+          0.316,
+          0.49
+        ]
+      },
+      "r_edited_copies": {
+        "value": 0.452,
+        "interval": [
+          0.355,
+          0.54
+        ]
+      },
+      "r_with_edited_or_not_held_fixed": {
+        "value": 0.428,
+        "interval": [
+          0.361,
+          0.489
+        ]
+      },
+      "r_with_comparison_score_all": {
+        "value": 0.771,
+        "interval": [
+          0.744,
+          0.797
+        ]
+      },
+      "r_with_comparison_score_funny": {
+        "value": 0.575,
+        "interval": [
+          0.502,
+          0.641
+        ]
+      },
+      "minus_edited_or_not_yardstick": {
+        "rmse": {
+          "value": 0.032,
+          "interval": [
+            -0.06,
+            0.125
+          ]
+        },
+        "mae": {
+          "value": -0.028,
+          "interval": [
+            -0.113,
+            0.061
+          ]
+        },
+        "pearson_r": {
+          "value": 0.074,
+          "interval": [
+            0.026,
+            0.12
+          ]
+        }
+      },
+      "minus_funny_label_yardstick": {
+        "rmse": {
+          "value": 0.046,
+          "interval": [
+            -0.042,
+            0.138
+          ]
+        },
+        "mae": {
+          "value": -0.006,
+          "interval": [
+            -0.092,
+            0.083
+          ]
+        },
+        "pearson_r": {
+          "value": 0.057,
+          "interval": [
+            0.012,
+            0.101
+          ]
+        }
+      },
+      "mean_drop_in_own_sds": 1.43,
+      "r_with_edited_or_not": 0.655,
+      "mean_rating_images_rated_below_2": 2.38
+    },
+    "Claude Opus 5.5": {
+      "r_unedited_images": {
+        "value": 0.38,
+        "interval": [
+          0.291,
+          0.465
+        ]
+      },
+      "r_edited_copies": {
+        "value": 0.399,
+        "interval": [
+          0.298,
+          0.492
+        ]
+      },
+      "r_with_edited_or_not_held_fixed": {
+        "value": 0.388,
+        "interval": [
+          0.319,
+          0.453
+        ]
+      },
+      "r_with_comparison_score_all": {
+        "value": 0.699,
+        "interval": [
+          0.66,
+          0.734
+        ]
+      },
+      "r_with_comparison_score_funny": {
+        "value": 0.539,
+        "interval": [
+          0.453,
+          0.615
+        ]
+      },
+      "minus_edited_or_not_yardstick": {
+        "rmse": {
+          "value": 0.137,
+          "interval": [
+            0.04,
+            0.232
+          ]
+        },
+        "mae": {
+          "value": 0.061,
+          "interval": [
+            -0.027,
+            0.149
+          ]
+        },
+        "pearson_r": {
+          "value": 0.018,
+          "interval": [
+            -0.038,
+            0.073
+          ]
+        }
+      },
+      "minus_funny_label_yardstick": {
+        "rmse": {
+          "value": 0.152,
+          "interval": [
+            0.057,
+            0.247
+          ]
+        },
+        "mae": {
+          "value": 0.084,
+          "interval": [
+            -0.004,
+            0.172
+          ]
+        },
+        "pearson_r": {
+          "value": 0.001,
+          "interval": [
+            -0.052,
+            0.054
+          ]
+        }
+      },
+      "mean_drop_in_own_sds": 1.24,
+      "r_with_edited_or_not": 0.559,
+      "mean_rating_images_rated_below_2": 2.77
+    },
+    "Edited copy or not (one fact)": {
+      "r_with_comparison_score_all": {
+        "value": 0.666,
+        "interval": [
+          0.625,
+          0.705
+        ]
+      },
+      "mean_drop_in_own_sds": 2.0,
+      "r_with_edited_or_not": 1.0,
+      "mean_rating_images_rated_below_2": 3.6
+    },
+    "Funny label only (one fact)": {
+      "r_with_comparison_score_all": {
+        "value": 0.717,
+        "interval": [
+          0.684,
+          0.749
+        ]
+      },
+      "mean_drop_in_own_sds": 1.83,
+      "r_with_edited_or_not": 0.809,
+      "mean_rating_images_rated_below_2": 3.65
+    }
+  },
+  "images_rated_below_2": {
+    "images": 94,
+    "labelled_not_funny": 92,
+    "edited_copies": 89
+  },
+  "people": {
+    "mean_drop_in_own_sds": 1.22,
+    "r_with_edited_or_not": 0.562
+  },
+  "siglip2_readout_with_and_without_edited_training_images": {
+    "all training images": {
+      "training_images": 2136,
+      "sd_of_test_ratings": 0.713,
+      "mean_pair_drop": 0.747,
+      "mean_pair_drop_in_own_sds": 1.05,
+      "original_rated_higher_share": 0.953
+    },
+    "unedited training images only": {
+      "training_images": 1265,
+      "sd_of_test_ratings": 0.426,
+      "mean_pair_drop": 0.266,
+      "mean_pair_drop_in_own_sds": 0.62,
+      "original_rated_higher_share": 0.87
+    }
+  }
+}

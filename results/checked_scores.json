@@ -1,0 +1,13 @@
+{
+  "n": 706,
+  "independent_resampling_units": 405,
+  "train_mean": 4.672553540450517,
+  "baseline_rmse": 1.8978466199594441,
+  "model_rmse": 1.6330927573252831,
+  "baseline_mae": 1.5530297960339943,
+  "model_mae": 1.3309730586402266,
+  "rmse_improvement_95ci": [
+    0.21913944364170138,
+    0.30954694297193985
+  ]
+}
